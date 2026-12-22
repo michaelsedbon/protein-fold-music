@@ -11,6 +11,8 @@ There is no build step and no server code.
 ## Run it
 
 Open `index.html` in Chrome, Edge or Firefox. Double-clicking the file works.
+Nothing is installed, no account is needed, and it runs offline: every file it
+uses is in this folder.
 
 You can also serve the folder (`python3 -m http.server 8000`) or enable GitHub
 Pages for this repository (Settings → Pages → deploy from the main branch, root
@@ -49,9 +51,10 @@ folder) and open the Pages URL.
 | `index.html` | The whole app: markup, styles and script |
 | `structures.json` | Cα/Cβ coordinates, sequence and pLDDT for the bundled models |
 | `structures.js` | The same data as a script, so the page also loads from disk |
+| `vendor/` | three.js and its orbit controls, for the 3D view |
 | `tools/build_structures.py` | Rebuilds `structures.json` from AlphaFold DB |
 
-three.js r128 is loaded from a CDN, so the page needs an internet connection.
+three.js r128 (MIT licence, see `vendor/THREE-LICENSE`) is bundled in `vendor/`.
 
 ## Limits
 
