@@ -33,6 +33,10 @@ folder) and open the Pages URL.
   loosens, pitch drifts and reverb increases.
 - **Moving through the fold.** Sweep a cutting plane across the 3D view to play
   residues in spatial order, click a residue to jump there, or loop a segment.
+- **Looping.** Loop the whole chain, one structural element, or any residue
+  range: type the range, set start and end at the playhead, drag the loop's
+  edges, step segment by segment, halve or double it. "Snap to whole bars"
+  pads the loop to a whole number of 4-beat bars so it stays aligned in a DAW.
 - **Fold space.** 61 bundled models grouped by fold class, plus Human health,
   Disordered and Seven-helix family groups. Load any other AlphaFold `.pdb` or
   `.cif` file from the page.

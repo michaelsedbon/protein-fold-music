@@ -172,7 +172,10 @@ header p{max-width:62ch}
 #scoreHead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
 #rollLegend{display:flex;gap:14px;font-size:12px;color:var(--mute);flex-wrap:wrap}
 #rollLegend i{display:inline-block;width:16px;height:8px;border-radius:2px;margin-right:5px}
-#over{width:100%;height:40px;cursor:pointer;border-radius:5px}
+#over{width:100%;height:40px;cursor:pointer;border-radius:5px;touch-action:none}
+#loopBar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+#loopBar input[type=number]{width:74px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:5px 7px;font-family:var(--mono)}
+#loopBar .btn{padding:5px 10px}
 #roll{width:100%;height:300px;cursor:pointer;border-radius:6px;background:#0d0f15}
 #keys{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}
 @media (max-width:760px){#keys{grid-template-columns:repeat(10,minmax(0,1fr))}}
@@ -185,13 +188,26 @@ header p{max-width:62ch}
 </style>
 <section class="panel" id="score">
   <div id="scoreHead">
-    <div><h2>Score</h2><p class="mute small">Time runs left to right along the chain, from N-terminus to C-terminus. Click anywhere to jump. Shift-drag on the top strip to loop any stretch.</p></div>
+    <div><h2>Score</h2><p class="mute small">Time runs left to right along the chain, from N-terminus to C-terminus. Click anywhere to jump. Shift-drag on the top strip to loop any stretch, then drag the loop's edges to resize it.</p></div>
     <div id="rollLegend">
       <span><i style="background:var(--accent)"></i>Melody: the residue itself</span>
       <span><i style="background:transparent;border:1.5px solid var(--ink)"></i>Chord: residues touching it</span>
       <span><i style="background:#585e7a"></i>Bass: helix or strand</span>
       <span id="lgB" hidden><i style="background:#fff;height:4px"></i>Second voice: <b id="lgBname"></b></span>
     </div>
+  </div>
+  <div id="loopBar">
+    <strong>Loop</strong>
+    <label class="c">from residue <input type="number" id="numLoopA" min="1" value="1"></label>
+    <label class="c">to <input type="number" id="numLoopB" min="1" value="1"></label>
+    <button class="btn" id="btnLoopIn" title="Start the loop at the playhead">Start here</button>
+    <button class="btn" id="btnLoopOut" title="End the loop at the playhead">End here</button>
+    <button class="btn" id="btnLoopPrev" title="Move the loop to the previous helix, strand or loop">◀ Segment</button>
+    <button class="btn" id="btnLoopNext" title="Move the loop to the next helix, strand or loop">Segment ▶</button>
+    <button class="btn" id="btnLoopHalf" title="Halve the loop length">÷2</button>
+    <button class="btn" id="btnLoopDouble" title="Double the loop length">×2</button>
+    <label class="c" title="Pads the loop with silence up to the next whole 4-beat bar, so it stays lined up with clips in a DAW"><input type="checkbox" id="chkSnap"> Snap to whole bars</label>
+    <span class="mute small" id="loopInfo"></span>
   </div>
   <canvas id="over" aria-label="Whole-chain overview"></canvas>
   <canvas id="roll" aria-label="Piano roll"></canvas>
@@ -323,11 +339,21 @@ let LIB=[], cur=null;
 let S={scale:"Major pentatonic",root:0,order:Object.keys(ORDERS)[0],inst:"pluck",tempo:132,cut:8,sep:6,voices:3,rhythm:true,bass:true,wander:true,loop:false,color:"ss",spin:true,vol:70,id:"P01542",cls:"All"};
 let aaIdx={}, pitch=[], events=[], startBeat=new Float32Array(1), total=0, partners=[], ncont=[], pMin=40, pMax=80;
 let region=null; // [first residue, last residue] to loop, or null for the whole chain
-const loopBegin=()=>region?startBeat[region[0]]:0, loopEnd=()=>region?startBeat[region[1]+1]:total+0.5;
+const loopBegin=()=>region?startBeat[region[0]]:0, noteEnd=()=>region?startBeat[region[1]+1]:total;
+const loopEnd=()=>{const a=loopBegin(),len=noteEnd()-a; return S.snapBars?a+Math.max(4,Math.ceil((len-1e-6)/4)*4):a+Math.max(0.5,len);};
+let preWrap=false, wrapPeriod=0; // the scheduler wraps a little before the listener does
+function livePos(){ const sp=(ctx.currentTime-t0)/spb(); if(preWrap){ if(sp>=loopBegin()) preWrap=false; else return sp+wrapPeriod; } return Math.max(0,sp); }
+function loopUI(){
+  const n=cur?cur.n:1,a=region?region[0]:0,b=region?region[1]:n-1,A=$("numLoopA"),B=$("numLoopB");
+  A.max=B.max=n; if(document.activeElement!==A) A.value=a+1; if(document.activeElement!==B) B.value=b+1;
+  const len=noteEnd()-loopBegin(),per=loopEnd()-loopBegin(),f=v=>(+v.toFixed(2)).toString();
+  $("loopInfo").textContent=(b-a+1)+" residues · "+f(len)+" beats"+(S.snapBars&&per-len>0.01?" + "+f(per-len)+" rest = "+f(per/4)+(per===4?" bar":" bars"):"")+" · "+f(per*spb())+" s"+(S.loop?"":" · tick Loop to repeat");
+}
+function segOf(i){ const k=kind(i); let a=i,b=i; while(a>0&&kind(a-1)===k)a--; while(b<cur.n-1&&kind(b+1)===k)b++; return [a,b]; }
 function setRegion(a,b){
   if(a==null){region=null;}else{region=[Math.max(0,Math.min(a,b)),Math.min(cur.n-1,Math.max(a,b))]; S.loop=true; $("chkLoop").checked=true;
     if(pos<loopBegin()||pos>=loopEnd()){pos=loopBegin()+0.001;resync();lastRes=-1;}}
-  $("btnLoopClear").hidden=!region; $("btnLoopSeg").textContent=region?"Looping "+(region[0]+1)+" to "+(region[1]+1):"Loop this segment"; lastPos=-1;
+  $("btnLoopClear").hidden=!region; $("btnLoopSeg").textContent=region?"Looping "+(region[0]+1)+" to "+(region[1]+1):"Loop this segment"; lastPos=-1; preWrap=false; loopUI();
 }
 const kind=i=>cur.plddt[i]<70?"D":cur.ss[i];
 let playing=false, pos=0, t0=0, evPtr=0, lastRes=-1;
@@ -417,7 +443,7 @@ function compose(){
   pMin=1e9;pMax=-1e9; for(const e of events){if(e.p<pMin)pMin=e.p;if(e.p>pMax)pMax=e.p;}
   pMin-=1;pMax+=1;
   if(pos>total) pos=0;
-  resync(); buildCmap(); buildKeys(); drawAll(); recolorBase();
+  resync(); buildCmap(); buildKeys(); drawAll(); recolorBase(); loopUI();
 }
 function resAt(b){ // residue index playing at beat b
   const n=cur.n; if(b<=0) return 0; if(b>=total) return n-1;
@@ -493,17 +519,19 @@ function voice(midi,t,dur,vel,tr,dis){
   oscs[0].onended=()=>{out.disconnect();w.disconnect();};
 }
 const spb=()=>60/S.tempo;
-function resync(){ if(ctx&&playing) t0=ctx.currentTime-pos*spb(); evPtr=0; while(evPtr<events.length&&events[evPtr].b<pos-0.01) evPtr++; }
+function resync(){ preWrap=false; if(ctx&&playing) t0=ctx.currentTime-pos*spb(); evPtr=0; while(evPtr<events.length&&events[evPtr].b<pos-0.01) evPtr++; }
 function tick(){
   if(!playing) return;
-  const now=ctx.currentTime, s=spb(); pos=(now-t0)/s; clockTick(now,s);
-  const horizon=pos+0.18/s;
-  const lim=S.loop?Math.min(horizon,loopEnd()):horizon;
-  while(evPtr<events.length&&events[evPtr].b<lim){
-    const e=events[evPtr++]; voice(e.p,Math.max(now,t0+e.b*s),e.d*s,e.v,e.tr,e.dis);
+  const now=ctx.currentTime, s=spb(); clockTick(now,s); pos=livePos();
+  const emit=lim=>{ while(evPtr<events.length&&events[evPtr].b<lim){ const e=events[evPtr++]; voice(e.p,Math.max(now,t0+e.b*s),e.d*s,e.v,e.tr,e.dis); } };
+  let sp=(now-t0)/s, horizon=sp+0.18/s;
+  if(!S.loop){ emit(horizon); if(sp>=total+0.5) stop(false); return; }
+  emit(Math.min(horizon,noteEnd()));
+  if(!preWrap&&horizon>=loopEnd()){ // schedule the start of the next pass before this one ends, so the loop is seamless
+    wrapPeriod=loopEnd()-loopBegin(); t0+=wrapPeriod*s; preWrap=true;
+    const a=loopBegin()-0.2; evPtr=0; while(evPtr<events.length&&events[evPtr].b<a) evPtr++;
+    emit(Math.min(horizon-wrapPeriod,noteEnd()));
   }
-  if(S.loop&&pos>=loopEnd()){ pos=loopBegin(); t0=ctx.currentTime+0.03-pos*s; resync(); t0=ctx.currentTime+0.03-pos*s; lastRes=-1; }
-  else if(pos>=total+0.5) stop(false);
 }
 setInterval(tick,25);
 function play(){ audio(); ctx.resume(); if(sw.active) endSweep(); if(pos>=total) pos=0; if(S.loop&&region&&(pos<loopBegin()||pos>=loopEnd())) pos=loopBegin(); playing=true; t0=ctx.currentTime+0.06-pos*spb(); resync(); t0=ctx.currentTime+0.06-pos*spb(); clockStart(ctx.currentTime+0.06); $("btnPlay").textContent="❚❚ Pause"; }
@@ -674,7 +702,7 @@ function drawOver(){
     g.fillStyle=ssc[P.ss[i]]; const hh=P.ss[i]==="C"?5:13; g.fillRect(x,10-hh/2,ww,hh);
     g.fillStyle=PLDDT(P.plddt[i]); g.fillRect(x,23,ww,5);
     g.fillStyle="rgba(255,180,84,.8)"; const ch=Math.min(9,ncont[i]*0.9); g.fillRect(x,h-ch,ww,ch);}
-  if(region){const a=loopBegin()*k,b=loopEnd()*k; g.fillStyle="rgba(13,15,21,.72)"; g.fillRect(0,0,a,h); g.fillRect(b,0,w-b,h); g.strokeStyle=css("--accent"); g.lineWidth=2; g.strokeRect(a+1,1,b-a-2,h-2); g.lineWidth=1;}
+  if(region){const a=loopBegin()*k,b=loopEnd()*k; g.fillStyle="rgba(13,15,21,.72)"; g.fillRect(0,0,a,h); g.fillRect(b,0,w-b,h); g.strokeStyle=css("--accent"); g.lineWidth=2; g.strokeRect(a+1,1,b-a-2,h-2); g.lineWidth=1; g.fillStyle=css("--accent"); g.fillRect(a-2,0,5,h); g.fillRect(b-3,0,5,h);}
   const vw=$("roll").getBoundingClientRect().width/PXB;
   g.strokeStyle="rgba(255,255,255,.5)"; g.strokeRect(viewStart*k+0.5,0.5,Math.min(w-1,vw*k),h-1);
   g.fillStyle="#fff";
@@ -704,7 +732,7 @@ function drawRoll(){
     else if(e.tr===0){g.fillStyle=pitchHue(aaIdx[P.seq[e.i]]??10);g.globalAlpha=act?1:0.35+0.6*e.v;g.fillRect(x,y,ww,hh);g.globalAlpha=1;if(act){g.strokeStyle="#fff";g.lineWidth=1.5;g.strokeRect(x-0.5,y-0.5,ww+1,hh+1);}}
     else{g.strokeStyle=pitchHue(aaIdx[P.seq[e.j]]??10);g.lineWidth=act?2:1.2;g.globalAlpha=act?1:0.75;g.strokeRect(x+0.6,y+0.6,ww-1.2,hh-1.2);if(act){g.fillStyle=g.strokeStyle;g.globalAlpha=0.45;g.fillRect(x,y,ww,hh);}g.globalAlpha=1;}
   }
-  if(region){const a=X(loopBegin()),b=X(loopEnd()); g.fillStyle="rgba(13,15,21,.66)"; if(a>0) g.fillRect(0,0,a,h); if(b<w) g.fillRect(Math.max(0,b),0,w,h); g.fillStyle=css("--accent"); g.globalAlpha=0.7; g.fillRect(a-1,0,1.5,h); g.fillRect(b,0,1.5,h); g.globalAlpha=1;}
+  if(region){const a=X(loopBegin()),b=X(noteEnd()),c=X(loopEnd()); g.fillStyle="rgba(13,15,21,.66)"; if(a>0) g.fillRect(0,0,a,h); if(b<w) g.fillRect(Math.max(0,b),0,w,h); g.fillStyle=css("--accent"); g.globalAlpha=0.7; g.fillRect(a-1,0,1.5,h); g.fillRect(c,0,1.5,h); g.globalAlpha=1;}
   if(!sw.active){g.fillStyle=css("--accent"); g.fillRect(X(pos)-1,0,2,h);}
 }
 function drawAll(){ if(!cur) return; drawCmap(); drawOver(); drawRoll(); }
@@ -1027,7 +1055,7 @@ function fillControls(){
 function syncControls(){
   $("selScale").value=S.scale;$("selRoot").value=S.root;$("selOrder").value=S.order;$("selInst").value=S.inst;$("selVoices").value=S.voices;$("selColor").value=S.color;
   $("rngTempo").value=S.tempo;$("rngCut").value=S.cut;$("rngSep").value=S.sep;$("rngVol").value=S.vol;
-  $("chkLoop").checked=S.loop;$("chkRhythm").checked=S.rhythm;$("chkBass").checked=S.bass;$("chkWander").checked=S.wander;$("chkSpin").checked=S.spin;$("chkTouch").checked=!!S.touch;$("chkMidiMute").checked=!!S.midiMute;$("chkMidiClock").checked=!!S.midiClock;
+  $("chkLoop").checked=S.loop;$("chkRhythm").checked=S.rhythm;$("chkBass").checked=S.bass;$("chkWander").checked=S.wander;$("chkSpin").checked=S.spin;$("chkTouch").checked=!!S.touch;$("chkSnap").checked=!!S.snapBars;$("chkMidiMute").checked=!!S.midiMute;$("chkMidiClock").checked=!!S.midiClock;
   $("outTempo").textContent=S.tempo;$("outCut").textContent=S.cut+" Å";$("outSep").textContent=S.sep;
 }
 function recompose(){ const frac=total?pos/total:0, i=cur?resAt(pos):0; compose(); if(cur){pos=Math.min(total-0.01,startBeat[i]+(frac>0?0.001:0)); if(!frac) pos=0; resync(); showStats(); lastRes=-1;} }
@@ -1039,11 +1067,11 @@ on("selRoot","change",e=>{S.root=+e.target.value;recompose();});
 on("selOrder","change",e=>{S.order=e.target.value;recompose();});
 on("selInst","change",e=>{S.inst=e.target.value;});
 on("selVoices","change",e=>{S.voices=+e.target.value;recompose();});
-on("rngTempo","input",e=>{S.tempo=+e.target.value;$("outTempo").textContent=S.tempo;resync();showStats();});
+on("rngTempo","input",e=>{S.tempo=+e.target.value;$("outTempo").textContent=S.tempo;resync();showStats();loopUI();});
 on("rngCut","input",e=>{S.cut=+e.target.value;$("outCut").textContent=S.cut+" Å";recompose();});
 on("rngSep","input",e=>{S.sep=+e.target.value;$("outSep").textContent=S.sep;recompose();});
 on("rngVol","input",e=>{S.vol=+e.target.value;if(master)master.gain.value=S.vol/100*0.9;});
-on("chkLoop","change",e=>{S.loop=e.target.checked;});
+on("chkLoop","change",e=>{S.loop=e.target.checked; preWrap=false; loopUI();});
 on("chkRhythm","change",e=>{S.rhythm=e.target.checked;recompose();});
 on("chkBass","change",e=>{S.bass=e.target.checked;recompose();});
 on("chkWander","change",e=>{S.wander=e.target.checked;recompose();});
@@ -1064,13 +1092,25 @@ on("chkTouch","change",e=>{S.touch=e.target.checked; if(S.touch){audio();ctx.res
 on("selColor","change",e=>{S.color=e.target.value;recolorBase();});
 on("roll","click",e=>{audio();const r=e.target.getBoundingClientRect();seek(viewStart+(e.clientX-r.left)/PXB);});
 on("cmap","click",e=>{audio();const r=e.target.getBoundingClientRect();seek(startBeat[Math.max(0,Math.min(cur.n-1,Math.floor((e.clientX-r.left)/r.width*cur.n)))]+0.001);});
-on("btnLoopSeg","click",()=>{ const i=resAt(Math.min(pos,total-0.001)),k=kind(i); let a=i,b=i; while(a>0&&kind(a-1)===k)a--; while(b<cur.n-1&&kind(b+1)===k)b++; setRegion(a,b); });
+on("btnLoopSeg","click",()=>{ const g=segOf(resAt(Math.min(pos,total-0.001))); setRegion(g[0],g[1]); });
 on("btnLoopClear","click",()=>setRegion(null));
 let overDrag=false, selFrom=-1; const overRes=e=>{const r=$("over").getBoundingClientRect();return resAt(Math.max(0,Math.min(total-0.001,(e.clientX-r.left)/r.width*total)));};
 const overSeek=e=>{const r=$("over").getBoundingClientRect();seek((e.clientX-r.left)/r.width*total);};
-on("over","pointerdown",e=>{audio();e.target.setPointerCapture(e.pointerId); if(e.shiftKey){selFrom=overRes(e);setRegion(selFrom,selFrom);return;} overDrag=true;overSeek(e);});
-on("over","pointermove",e=>{if(selFrom>=0){setRegion(selFrom,overRes(e));return;} if(overDrag){const r=$("over").getBoundingClientRect();pos=Math.max(0,Math.min(total-0.01,(e.clientX-r.left)/r.width*total));resync();lastRes=-1;}});
-on("over","pointerup",()=>{overDrag=false;selFrom=-1;});
+let edge=null; const nearEdge=e=>{ if(!region) return null; const r=$("over").getBoundingClientRect(),x=e.clientX-r.left,xa=loopBegin()/total*r.width,xb=noteEnd()/total*r.width; return Math.abs(x-xa)<8?"a":Math.abs(x-xb)<8?"b":null; };
+on("over","pointerdown",e=>{audio();e.target.setPointerCapture(e.pointerId); if(e.shiftKey){selFrom=overRes(e);setRegion(selFrom,selFrom);return;} edge=nearEdge(e); if(edge) return; overDrag=true;overSeek(e);});
+on("over","pointermove",e=>{ if(edge){const i=overRes(e); if(edge==="a") setRegion(Math.min(i,region[1]),region[1]); else setRegion(region[0],Math.max(i,region[0])); return;} if(!overDrag&&selFrom<0) $("over").style.cursor=nearEdge(e)?"ew-resize":"pointer";
+  if(selFrom>=0){setRegion(selFrom,overRes(e));return;} if(overDrag){const r=$("over").getBoundingClientRect();pos=Math.max(0,Math.min(total-0.01,(e.clientX-r.left)/r.width*total));resync();lastRes=-1;}});
+on("over","pointerup",()=>{overDrag=false;selFrom=-1;edge=null;});
+const hereRes=()=>resAt(Math.min(pos,total-0.001));
+on("numLoopA","change",e=>{const a=Math.round(+e.target.value)-1,b=region?region[1]:cur.n-1; if(a>=0&&a<cur.n) setRegion(a,Math.max(a,b)); loopUI();});
+on("numLoopB","change",e=>{const b=Math.round(+e.target.value)-1,a=region?region[0]:0; if(b>=0&&b<cur.n) setRegion(Math.min(a,b),b); loopUI();});
+on("btnLoopIn","click",()=>{const i=hereRes(); setRegion(i,region&&region[1]>=i?region[1]:Math.min(cur.n-1,i+7));});
+on("btnLoopOut","click",()=>{const i=hereRes(); setRegion(region&&region[0]<=i?region[0]:Math.max(0,i-7),i);});
+on("btnLoopNext","click",()=>{const i=region?Math.min(cur.n-1,region[1]+1):hereRes(),g=segOf(i); setRegion(g[0],g[1]); pos=loopBegin()+0.001; resync(); lastRes=-1;});
+on("btnLoopPrev","click",()=>{const i=region?Math.max(0,region[0]-1):hereRes(),g=segOf(i); setRegion(g[0],g[1]); pos=loopBegin()+0.001; resync(); lastRes=-1;});
+on("btnLoopHalf","click",()=>{const a=region?region[0]:0,b=region?region[1]:cur.n-1; setRegion(a,a+Math.max(0,Math.ceil((b-a+1)/2)-1));});
+on("btnLoopDouble","click",()=>{const a=region?region[0]:0,b=region?region[1]:cur.n-1; setRegion(a,Math.min(cur.n-1,a+(b-a+1)*2-1));});
+on("chkSnap","change",e=>{S.snapBars=e.target.checked; preWrap=false; loopUI();});
 on("scatter","mousemove",e=>{const q=scPick(e);if(q!==scHover){scHover=q;drawScatter();}});
 on("scatter","mouseleave",()=>{scHover=null;drawScatter();});
 on("scatter","click",e=>{const q=scPick(e);if(q)load(q.P.id,true);});
@@ -1094,8 +1134,8 @@ let lastT=0, lastPos=-1;
 function frame(t){
   requestAnimationFrame(frame); if(!cur||!renderer) return;
   const dt=Math.min(0.1,(t-lastT)/1000); lastT=t;
-  if(playing&&ctx) pos=Math.max(0,(ctx.currentTime-t0)/spb());
-  const i=resAt(Math.min(pos,total-0.001));
+  if(playing&&ctx) pos=livePos();
+  const i=resAt(Math.min(pos,(S.loop&&playing?noteEnd():total)-0.001));
   if(sw.active){
     if(sw.auto){ const dur=Math.max(9,Math.min(40,cur.n*0.09)); let d=sw.d+(sw.hi-sw.lo)*dt/dur;
       if(d>=sw.hi){ movePlane(sw.hi); if(S.loop){sw.d=sw.lo;d=sw.lo;} else {sw.auto=false;$("btnSweep").textContent="Close the plane";} }
