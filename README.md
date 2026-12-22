@@ -43,8 +43,18 @@ folder) and open the Pages URL.
 - **Same fold, different sequence.** Superpose two proteins, get a TM-score and
   sequence identity, rank the whole library against one protein, and play the
   second protein as an aligned second voice.
-- **MIDI.** Web MIDI output on four channels (melody, chords, bass, second
-  protein), with optional MIDI clock, start and stop so a DAW follows the tempo
+- **Synth, effects and routing.** Each voice has its own subtractive synth
+  (two oscillators, resonant filter with envelope, ADSR, presets) and a channel
+  strip with level, pan, mute, solo and sends to a shared delay and reverb.
+  Drive and chorus sit on the mix. Each voice can go to the synth, MIDI or both.
+- **Drums from the fold.** One step per residue. Fold groove: kick on buried
+  residues, snare where a helix or strand begins, clap on long-range contacts,
+  hats elsewhere. Hydrophobic pulse: kick on greasy residues, snare on charged
+  ones, which follows the 3.6-residue period of helices and the 2-residue
+  period of strands.
+- **MIDI.** Web MIDI output on channels 1 to 4 (melody, chords, bass, second
+  protein) and channel 10 for drums (General MIDI notes 36, 38, 39, 42, 46),
+  with optional MIDI clock, start and stop so a DAW follows the tempo
   and transport. Use a virtual or network MIDI port (IAC or Network Session on
   macOS, loopMIDI or rtpMIDI on Windows).
 
