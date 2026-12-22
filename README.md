@@ -1,0 +1,81 @@
+# Protein fold music
+
+Turn AlphaFold protein structures into music. Each residue is a note; residues
+that touch in the folded structure sound together as chords, so the fold shapes
+the harmony. A 3D model, a piano roll and a contact map light up together as it
+plays.
+
+It is one static page (`index.html`) plus one data file (`structures.json`).
+There is no build step and no server code.
+
+## Run it
+
+Any static web server works:
+
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000 in Chrome, Edge or Firefox
+```
+
+Or enable GitHub Pages for this repository (Settings → Pages → deploy from the
+main branch, root folder) and open the Pages URL.
+
+Opening `index.html` directly from disk does not work, because the browser
+blocks loading `structures.json` from a `file://` page.
+
+## What it does
+
+- **Pitch.** The 20 amino acids are sorted by a property (hydrophobicity, size,
+  abundance or alphabetical) and laid on 20 consecutive steps of a scale
+  (12 scales, any root).
+- **Chords from contacts.** For each residue, the nearest residues within the
+  contact distance (Cβ–Cβ, default 8 Å) that are far apart along the chain play
+  their notes underneath.
+- **Rhythm and bass.** Helix residues are half beats, strand residues full
+  beats, loops three quarters. Each helix holds the root in the bass, each
+  strand the fifth. Helix and strand are estimated from Cα geometry.
+- **Disorder.** Where AlphaFold's confidence (pLDDT) is under 70, timing
+  loosens, pitch drifts and reverb increases.
+- **Moving through the fold.** Sweep a cutting plane across the 3D view to play
+  residues in spatial order, click a residue to jump there, or loop a segment.
+- **Fold space.** 61 bundled models grouped by fold class, plus Human health,
+  Disordered and Seven-helix family groups. Load any other AlphaFold `.pdb` or
+  `.cif` file from the page.
+- **Same fold, different sequence.** Superpose two proteins, get a TM-score and
+  sequence identity, rank the whole library against one protein, and play the
+  second protein as an aligned second voice.
+- **MIDI.** Web MIDI output on four channels (melody, chords, bass, second
+  protein), with optional MIDI clock, start and stop so a DAW follows the tempo
+  and transport. Use a virtual or network MIDI port (IAC or Network Session on
+  macOS, loopMIDI or rtpMIDI on Windows).
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `index.html` | The whole app: markup, styles and script |
+| `structures.json` | Cα/Cβ coordinates, sequence and pLDDT for the bundled models |
+| `tools/build_structures.py` | Rebuilds `structures.json` from AlphaFold DB |
+
+three.js r128 is loaded from a CDN, so the page needs an internet connection.
+
+## Limits
+
+- Secondary structure is a geometric estimate, not DSSP.
+- TM-scores come from a compact TM-align style method written for the page.
+  On eight test pairs they were within about 0.02 of the reference TM-align
+  program, with one pair 0.09 low. Very short proteins score misleadingly high.
+- AlphaFold's coordinates for disordered regions are not a real conformation.
+- Pitch drift in disordered regions is not sent over MIDI.
+- The MIDI file export button only works inside Claude; elsewhere use the live
+  MIDI output and record in your DAW.
+
+## Data and credits
+
+Structures come from the [AlphaFold Protein Structure Database](https://alphafold.ebi.ac.uk/)
+(EMBL-EBI and Google DeepMind), licensed CC BY 4.0. Cite Jumper et al., *Nature*
+2021 and Varadi et al., *Nucleic Acids Research* 2024 when you reuse them.
+
+Inspired by the protein sonification work of Markus Buehler's group at MIT
+([ACS Nano 2019](https://doi.org/10.1021/acsnano.9b02180)). The mapping here is
+a different, simpler scheme.
