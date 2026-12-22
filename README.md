@@ -10,18 +10,11 @@ There is no build step and no server code.
 
 ## Run it
 
-Any static web server works:
+Open `index.html` in Chrome, Edge or Firefox. Double-clicking the file works.
 
-```bash
-python3 -m http.server 8000
-# then open http://localhost:8000 in Chrome, Edge or Firefox
-```
-
-Or enable GitHub Pages for this repository (Settings → Pages → deploy from the
-main branch, root folder) and open the Pages URL.
-
-Opening `index.html` directly from disk does not work, because the browser
-blocks loading `structures.json` from a `file://` page.
+You can also serve the folder (`python3 -m http.server 8000`) or enable GitHub
+Pages for this repository (Settings → Pages → deploy from the main branch, root
+folder) and open the Pages URL.
 
 ## What it does
 
@@ -55,6 +48,7 @@ blocks loading `structures.json` from a `file://` page.
 |---|---|
 | `index.html` | The whole app: markup, styles and script |
 | `structures.json` | Cα/Cβ coordinates, sequence and pLDDT for the bundled models |
+| `structures.js` | The same data as a script, so the page also loads from disk |
 | `tools/build_structures.py` | Rebuilds `structures.json` from AlphaFold DB |
 
 three.js r128 is loaded from a CDN, so the page needs an internet connection.
