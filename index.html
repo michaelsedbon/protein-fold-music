@@ -11,7 +11,7 @@
   color-scheme:dark;
   --bg:#000000; --panel:#000000; --panel2:#0b0b0b; --line:#2a2a2a;
   --ink:#ffffff; --mute:#8c8c8c; --accent:#ff2a1a; --accent-ink:#000000;
-  --helix:#ffffff; --strand:#a6a6a6; --coil:#585858; --dis:#ff2a1a;
+  --helix:#ffe600; --strand:#00d5ff; --coil:#8a8a8a; --dis:#ff3bd4;
   --display:var(--mono);
   --body:var(--mono);
   --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -166,6 +166,7 @@ header p{max-width:62ch}
     <div>
       <h2>Contact map</h2>
       <p class="mute small">Every dot is a pair of residues close in space. The crosshair follows the note being played. Click to jump there.</p>
+      <div class="cmLegend"><span><i style="background:var(--helix)"></i>Helix on helix</span><span><i style="background:var(--strand)"></i>Strand on strand</span><span><i style="background:#fff"></i>Other contacts</span></div>
     </div>
     <div id="cmapWrap"><canvas id="cmap"></canvas></div>
     <div id="stats"></div>
@@ -469,6 +470,8 @@ a{color:var(--ink)}
 #tabs button:hover{color:var(--ink)}
 #tabs button[aria-selected=true]{background:#fff;color:#000}
 .tabhide{height:0!important;min-height:0!important;overflow:hidden!important;visibility:hidden;padding:0!important;border:0!important}
+.cmLegend{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cmLegend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
 #xh,#xv{position:absolute;background:var(--accent);pointer-events:none;opacity:.85}
 #xh{left:0;right:0;height:1px}
 #xv{top:0;bottom:0;width:1px}
@@ -902,11 +905,11 @@ function fit(cv){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio|
 let cmapImg=null;
 function buildCmap(){
   const P=cur,n=P.n,im=document.createElement("canvas"); im.width=im.height=n;
-  const g=im.getContext("2d"),d=g.createImageData(n,n),B=P.CB;
+  const g=im.getContext("2d"),d=g.createImageData(n,n),B=P.CB,hx=v=>{const c=new THREE.Color(css(v).trim());return [c.r*255,c.g*255,c.b*255];},CH=hx("--helix"),CE=hx("--strand"),CW=[255,255,255];
   for(let i=0;i<n;i++)for(let j=0;j<n;j++){
     const o=(i*n+j)*4,ds=dist(B,i,j); let v=ds<S.cut?1:Math.max(0,1-(ds-S.cut)/14)*0.35;
     const used=ds<S.cut&&Math.abs(i-j)>=S.sep;
-    if(used){d.data[o]=255;d.data[o+1]=255;d.data[o+2]=255;}
+    if(used){const c=P.ss[i]==="H"&&P.ss[j]==="H"?CH:P.ss[i]==="E"&&P.ss[j]==="E"?CE:CW;d.data[o]=c[0];d.data[o+1]=c[1];d.data[o+2]=c[2];}
     else{d.data[o]=d.data[o+1]=d.data[o+2]=70+v*90;}
     d.data[o+3]=Math.round(255*(used?1:v*0.9));
   }
