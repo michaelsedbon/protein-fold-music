@@ -1,0 +1,17 @@
+family,members,columns,ancestors,oldest,root_confidence,mean_ancestor_confidence,mean_dropped
+"Opsins, the light sensors of animals",26,488,25,Bilateria,0.648,0.867,4.1
+Microbial rhodopsins,26,391,25,all cellular life,0.602,0.797,8.9
+"Globins, the oxygen carriers",25,190,24,Eukaryota,0.514,0.795,5.6
+Insulin and its relatives,20,254,19,Eumetazoa,0.583,0.748,8.4
+Lysozyme C and alpha-lactalbumin,26,226,25,Eukaryota,0.727,0.899,6.0
+Cytochrome c,26,145,25,all cellular life,0.564,0.893,2.0
+Copper-zinc superoxide dismutase,26,206,25,all life,0.717,0.881,1.6
+Fluorescent proteins,13,289,12,Cnidaria,0.638,0.885,2.4
+Beta and gamma crystallins of the eye lens,26,291,25,all cellular life,0.619,0.907,0.6
+Ras-like small GTPases,26,293,25,Eukaryota,0.634,0.814,5.5
+Thioredoxins,26,143,25,all cellular life,0.725,0.849,2.0
+Trypsin-like proteases,26,404,25,all cellular life,0.499,0.775,9.2
+Fatty-acid-binding proteins,26,149,25,Bilateria,0.804,0.885,0.6
+"Ferritins, the iron stores",26,224,25,all cellular life,0.446,0.79,1.7
+"Aquaporins, the water channels",26,416,25,all cellular life,0.626,0.748,10.0
+Calmodulin and troponin C,26,176,25,Eukaryota,0.675,0.961,0.8

@@ -294,6 +294,7 @@ header p{max-width:62ch}
       </div>
       <div id="spLin"></div>
       <div style="display:flex;flex-direction:column;gap:3px">
+        <label class="c"><input type="checkbox" id="chkSpGrp"> Only proteins with look-alikes (the islands)</label>
         <label class="c"><input type="checkbox" id="chkSpOwn"> Only families confined to one lineage</label>
         <label class="c"><input type="checkbox" id="chkSpNovel"> Only those with no look-alike shape in other lineages</label>
         <label class="c"><input type="checkbox" id="chkSpOut"> Only composition outliers</label>
@@ -1151,6 +1152,7 @@ const ramp=t=>{const s=[[72,92,170],[40,140,160],[80,195,110],[190,222,60],[255,
 function spRange(key){const v=AT.p.map(a=>a[key]).filter(Number.isFinite).sort((a,b)=>a-b);return [v[Math.floor(v.length*0.02)],v[Math.floor(v.length*0.98)]];}
 function spPass(a){
   if(sp.off.has(a.lin)) return false;
+  if($("chkSpGrp").checked&&a.cl<0) return false;
   if($("chkSpOwn").checked&&!a.own) return false;
   if($("chkSpNovel").checked&&!(a.own&&a.xm<0.5)) return false;
   if($("chkSpOut").checked&&!(a.oz>=3)) return false;
@@ -1201,14 +1203,14 @@ function initSpace(){
   if(!AT||!renderer){ $("spLead").textContent=AT?"The 3D map needs WebGL, which this browser did not provide.":"The atlas data file (atlas.js) was not found next to this page, so the 3D map is unavailable."; $("spGrid").hidden=true; return; }
   $("spLead").textContent=AT.meta.lead;
   const box=$("spView"); sp.renderer=new THREE.WebGLRenderer({antialias:true,alpha:true}); sp.renderer.setPixelRatio(Math.min(devicePixelRatio,2)); box.append(sp.renderer.domElement);
-  sp.scene=new THREE.Scene(); sp.camera=new THREE.PerspectiveCamera(42,1,1,2000); sp.camera.position.set(0,0,175);
+  sp.scene=new THREE.Scene(); sp.camera=new THREE.PerspectiveCamera(42,1,1,2000); sp.camera.position.set(0,0,215);
   sp.controls=new THREE.OrbitControls(sp.camera,sp.renderer.domElement); sp.controls.enableDamping=true; sp.controls.autoRotateSpeed=0.6; sp.controls.minDistance=20; sp.controls.maxDistance=420;
   const n=AT.p.length,pos=new Float32Array(n*3),col=new Float32Array(n*3); AT.p.forEach((a,k)=>{pos[k*3]=a.x;pos[k*3+1]=a.y;pos[k*3+2]=a.z;});
   const g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.BufferAttribute(pos,3)); g.setAttribute("color",new THREE.BufferAttribute(col,3));
   const cv=document.createElement("canvas"); cv.width=cv.height=64; const c2=cv.getContext("2d"); c2.fillStyle="#fff"; c2.beginPath(); c2.arc(32,32,29,0,7); c2.fill();
-  sp.pts=new THREE.Points(g,new THREE.PointsMaterial({size:7.5,vertexColors:true,map:new THREE.CanvasTexture(cv),alphaTest:0.5,transparent:true,sizeAttenuation:true})); sp.pts.frustumCulled=false; sp.scene.add(sp.pts);
+  sp.pts=new THREE.Points(g,new THREE.PointsMaterial({size:n>1500?4.4:7.5,vertexColors:true,map:new THREE.CanvasTexture(cv),alphaTest:0.5,transparent:true,sizeAttenuation:true})); sp.pts.frustumCulled=false; sp.scene.add(sp.pts);
   const gd=new THREE.BufferGeometry(); gd.setAttribute("position",new THREE.BufferAttribute(new Float32Array(n*3),3));
-  sp.dim=new THREE.Points(gd,new THREE.PointsMaterial({size:4,color:0x8088a8,map:sp.pts.material.map,transparent:true,opacity:0.22,depthWrite:false,sizeAttenuation:true})); sp.dim.frustumCulled=false; sp.dim.renderOrder=-1; sp.scene.add(sp.dim);
+  sp.dim=new THREE.Points(gd,new THREE.PointsMaterial({size:n>1500?2.2:4,color:0x8088a8,map:sp.pts.material.map,transparent:true,opacity:0.22,depthWrite:false,sizeAttenuation:true})); sp.dim.frustumCulled=false; sp.dim.renderOrder=-1; sp.scene.add(sp.dim);
   sp.halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glow.material.map,color:0xffffff,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true})); sp.halo.scale.set(22,22,1); sp.halo.visible=false; sp.scene.add(sp.halo);
   const lg=new THREE.BufferGeometry(); lg.setAttribute("position",new THREE.BufferAttribute(new Float32Array(8*6),3)); sp.lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.55})); sp.lines.frustumCulled=false; sp.lines.visible=false; sp.scene.add(sp.lines);
   const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;sp.renderer.setSize(w,h,false);sp.camera.aspect=w/h;sp.camera.updateProjectionMatrix();}; new ResizeObserver(size).observe(box); size();
@@ -1218,7 +1220,7 @@ function initSpace(){
   el.addEventListener("pointermove",e=>{ if(e.buttons) return; const k=spPick(e),T=$("spTip"); if(k<0){T.style.display="none";el.style.cursor="grab";return;} const r=box.getBoundingClientRect(); T.textContent=AT.p[k].name+" · "+LN(AT.p[k].lin); T.style.display="block"; T.style.left=Math.min(r.width-180,e.clientX-r.left+12)+"px"; T.style.top=(e.clientY-r.top+12)+"px"; el.style.cursor="pointer"; });
   el.addEventListener("pointerleave",()=>{$("spTip").style.display="none";});
   const LB=$("spLin"); AT.lineages.forEach(l=>{const b=document.createElement("button"),i=document.createElement("i");b.className="chip";b.setAttribute("aria-pressed","true");i.style.background=LINCOL[l];b.append(i,LN(l));b.addEventListener("click",()=>{sp.off.has(l)?sp.off.delete(l):sp.off.add(l);b.setAttribute("aria-pressed",String(!sp.off.has(l)));spPaint();});LB.append(b);});
-  for(const id of ["selSpColor","chkSpOwn","chkSpNovel","chkSpOut"]) $(id).addEventListener("change",spPaint); $("txtSp").addEventListener("input",spPaint);
+  for(const id of ["selSpColor","chkSpGrp","chkSpOwn","chkSpNovel","chkSpOut"]) $(id).addEventListener("change",spPaint); $("txtSp").addEventListener("input",spPaint);
   const F=$("spFind"); for(const blk of AT.find){ const d=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p"),l=document.createElement("div"); h.textContent=blk.title; p.className="mute small"; p.textContent=blk.text; l.className="list"; for(const [k,x] of blk.rows) l.append(spRow(k,x)); d.append(h,p,l); F.append(d); }
   const NL=$("spNotes"); for(const t of AT.meta.notes){const li=document.createElement("li");li.textContent=t;NL.append(li);}
   spPaint();
@@ -1478,6 +1480,7 @@ const HELP={
   selSpColor:"What the colours of the points mean. Lineage is the branch of life the protein comes from. Where the family occurs shows whether its relatives are found in one branch only or all across life.",
   txtSp:"Shows only proteins whose name or species contains this text.",
   chkSpSpin:"Slowly rotates the map.",
+  chkSpGrp:"Hides every protein that has no similar shape in the atlas. What remains are the groups of look-alikes, which sit together as islands. Colour by Fold cluster to tell them apart.",
   chkSpOwn:"Shows only proteins whose family is found almost only (95% or more) in one branch of life, according to all sequences in UniProt.",
   chkSpNovel:"Of those, shows only proteins with no similar 3D shape in any other branch among the sampled proteins: candidates for a shape invented in that branch.",
   chkSpOut:"Shows only proteins whose mix of amino acids is unusual compared with others of the same helix and sheet content.",

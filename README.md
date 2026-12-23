@@ -46,13 +46,13 @@ folder) and open the Pages URL.
 - **Fold space.** 61 hand-picked models grouped by fold class, plus Human health,
   Disordered and Seven-helix family groups, and the atlas proteins by lineage. Load any other AlphaFold `.pdb` or
   `.cif` file from the page.
-- **Protein space.** A 3D map of 602 AlphaFold models sampled evenly from seven
-  lineages (bacteria, archaea, plants, fungi, insects, vertebrates, other
-  animals), laid out by all-against-all structural similarity. Colour by
-  lineage, by where the protein's family occurs across life, by shape group,
-  or by composition; filter to lineage-confined families or composition
-  outliers; click any point to load and play it. Methods, results and limits
-  are in `analysis/REPORT.md`.
+- **Protein space.** A 3D map of 2,788 AlphaFold models from seven lineages
+  (bacteria, archaea, plants, fungi, insects, vertebrates, other animals).
+  Each group of look-alike shapes is drawn as an island. Colour by lineage, by
+  where the protein's family occurs across life, by shape group or by
+  composition; filter to islands, lineage-confined families or composition
+  outliers; click any point to load and play it. Coordinates load on demand
+  from `atlas/`. Methods, results and limits are in `analysis/REPORT.md`.
 - **Same fold, different sequence.** Superpose two proteins, get a TM-score and
   sequence identity, rank the whole library against one protein, and play the
   second protein as an aligned second voice.
@@ -103,7 +103,9 @@ Edge, not inside Claude.
 | `structures.json` | Cα/Cβ coordinates, sequence and pLDDT for the bundled models |
 | `structures.js` | The same data as a script, so the page also loads from disk |
 | `vendor/` | three.js and its orbit controls, for the 3D view |
-| `atlas.js` | The 602 atlas proteins: coordinates, map positions, family ranges, neighbours |
+| `atlas.js` | Atlas annotations: map positions, family ranges, neighbours, tree index |
+| `atlas/` | Atlas coordinates, one file per lineage, loaded on demand |
+| `families/` | One file per family tree: members, ancestors, alignment columns |
 | `analysis/` | Report and tables behind the atlas |
 | `tools/build_structures.py` | Rebuilds `structures.json` from AlphaFold DB |
 
