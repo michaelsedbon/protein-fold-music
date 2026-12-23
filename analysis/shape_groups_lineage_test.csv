@@ -1,31 +1,78 @@
 group,proteins,families,units,top_lineage,units_in_top,p,mix,example,one_lineage,animals_only,q
-0,37,13,16,Bacteria,7,0.0034732789867781633,"7 Bacteria, 5 Archaea, 1 Other animals, 1 Vertebrates, 1 Insects, 1 Fungi",Glycerol uptake operon antiterminator regulatory protein,False,False,0.09733529161461661
-34,10,4,4,Archaea,3,0.008816447691216653,"3 Archaea, 1 Plants","7,8-didemethyl-8-hydroxy-5-deazariboflavin synthase",False,False,0.09733529161461661
-29,11,4,4,Vertebrates,3,0.01104296885161187,"3 Vertebrates, 1 Plants",CASP-like protein 2D1,False,False,0.09733529161461661
-62,8,4,4,Fungi,3,0.012978038881948881,"3 Fungi, 1 Insects",Methyltransferase tpcH,False,False,0.09733529161461661
-17,15,5,5,Archaea,3,0.019851899953364525,"3 Archaea, 1 Bacteria, 1 Fungi",Ribosomal RNA small subunit methyltransferase G,False,False,0.11911139972018717
-2,30,5,10,Archaea,4,0.03526731695636285,"4 Archaea, 2 Bacteria, 1 Other animals, 1 Plants, 1 Fungi, 1 Insects",Adenylate kinase,False,False,0.15165399016023617
-68,7,3,3,Bacteria,2,0.05289842066772017,"2 Bacteria, 1 Insects",Enolase-phosphatase E1,False,False,0.15165399016023617
-78,6,3,3,Bacteria,2,0.05289842066772017,"2 Bacteria, 1 Archaea",Processive diacylglycerol beta-glucosyltransferase,False,False,0.15165399016023617
-41,9,3,3,Bacteria,2,0.05289842066772017,"2 Bacteria, 1 Fungi",Phosphate acyltransferase,False,False,0.15165399016023617
-11,20,7,7,Archaea,3,0.0564964997163764,"3 Archaea, 2 Bacteria, 2 Plants",2-dehydro-3-deoxyphosphooctonate aldolase,False,False,0.15165399016023617
-102,6,3,3,Insects,2,0.07454231786834419,"2 Insects, 1 Other animals",Ecdysteroid-regulated 16 kDa protein,False,True,0.15165399016023617
-63,7,3,3,Insects,2,0.07454231786834419,"2 Insects, 1 Fungi",Ubiquitin-ribosomal protein eL40B fusion protein,False,False,0.15165399016023617
-5,23,4,9,Other animals,3,0.0761790505764728,"3 Other animals, 3 Insects, 2 Plants, 1 Vertebrates",Probable glutathione S-transferase GSTF2,False,False,0.15165399016023617
-10,20,3,8,Archaea,3,0.08160989992877155,"3 Archaea, 2 Bacteria, 1 Insects, 1 Vertebrates, 1 Other animals",7-methyl-GTP pyrophosphatase,False,False,0.15165399016023617
-7,21,4,8,Archaea,3,0.08160989992877155,"3 Archaea, 2 Bacteria, 1 Other animals, 1 Fungi, 1 Insects",Pyridoxal 5'-phosphate synthase subunit PdxT,False,False,0.15165399016023617
-12,18,5,8,Bacteria,3,0.08799178815317296,"3 Bacteria, 3 Archaea, 2 Fungi",Glycerol-3-phosphate dehydrogenase,False,False,0.15165399016023617
-57,8,3,4,Archaea,2,0.0909923940961417,"2 Archaea, 1 Other animals, 1 Insects",Thermostable carboxypeptidase 2,False,False,0.15165399016023617
-33,10,3,4,Archaea,2,0.0909923940961417,"2 Archaea, 1 Fungi, 1 Bacteria",DnaA regulatory inactivator Hda,False,False,0.15165399016023617
-124,5,3,5,Other animals,2,0.10587019677427609,"2 Other animals, 1 Insects, 1 Fungi, 1 Vertebrates",Calcineurin subunit B,False,False,0.16716346859096223
-8,20,4,8,Insects,3,0.13576960168352473,"3 Insects, 2 Fungi, 2 Plants, 1 Other animals",Dynein axonemal assembly factor 10,False,False,0.2036544025252871
-20,13,4,5,Bacteria,2,0.1458560694684468,"2 Bacteria, 2 Archaea, 1 Insects",Acetylornithine aminotransferase,False,False,0.20836581352635256
-4,25,5,10,Bacteria,3,0.15309765522041,"3 Bacteria, 2 Insects, 2 Fungi, 2 Vertebrates, 1 Other animals",Hydrogenase maturation factor HypB,False,False,0.2087695298460136
-3,26,4,10,Vertebrates,3,0.1699706001777227,"3 Vertebrates, 2 Other animals, 2 Fungi, 1 Plants, 1 Insects, 1 Bacteria",Probable GTP-binding protein EngB,False,False,0.22170078284050784
-13,17,4,7,Other animals,2,0.19073145298767244,"2 Other animals, 1 Vertebrates, 1 Bacteria, 1 Plants, 1 Insects, 1 Fungi",L-rhamnose-proton symporter,False,False,0.23841431623459056
-15,16,5,6,Plants,2,0.19936254984077412,"2 Plants, 1 Fungi, 1 Vertebrates, 1 Bacteria, 1 Archaea",Protein RecA,False,False,0.23886260124995035
-1,31,6,11,Vertebrates,3,0.20985497603293415,"3 Vertebrates, 2 Insects, 2 Plants, 2 Fungi, 1 Other animals, 1 Bacteria",NADP-dependent 3-hydroxy acid dehydrogenase YdfG,False,False,0.23886260124995035
-9,12,4,6,Vertebrates,2,0.2149763411249553,"2 Vertebrates, 2 Insects, 1 Other animals, 1 Fungi",Sphingoid long-chain base transporter RSB1,False,False,0.23886260124995035
-21,13,3,6,Fungi,2,0.23481037742433386,"2 Fungi, 2 Plants, 1 Vertebrates, 1 Archaea",Arylesterase,False,False,0.2515825472403577
-82,6,3,3,Fungi,1,0.3966761153001636,"1 Fungi, 1 Bacteria, 1 Archaea",Heme oxygenase,False,False,0.410354602034652
-6,23,4,10,Vertebrates,2,0.4431321976046937,"2 Vertebrates, 2 Other animals, 2 Plants, 2 Insects, 2 Fungi",Histone H4,False,False,0.4431321976046937
+120,10,8,8,Bacteria,8,1.3253522356055482e-06,8 Bacteria,HTH-type transcriptional regulator EthR,True,False,0.00010205212214162721
+26,42,6,6,Bacteria,6,3.957507353696448e-05,6 Bacteria,Chaperone protein AfaB,True,False,0.0015236403311731325
+32,33,12,16,Archaea,8,0.00024836957198960083,"8 Archaea, 6 Bacteria, 1 Plants, 1 Vertebrates",Glycerol uptake operon antiterminator regulatory protein,False,False,0.006374819014399755
+13,51,10,12,Other animals,6,0.0013263943775578622,"6 Other animals, 2 Insects, 2 Vertebrates, 1 Fungi, 1 Plants",RYamide receptor,False,False,0.025533091767988847
+549,3,3,3,Fungi,3,0.004501497037300982,3 Fungi,Probable oxidoreductase patJ,True,False,0.059164964466487016
+39,30,3,3,Bacteria,3,0.006352482102156695,3 Bacteria,Sensor protein kinase GraS,True,False,0.059164964466487016
+229,6,3,3,Bacteria,3,0.006352482102156695,3 Bacteria,Transcriptional regulator HilD,True,False,0.059164964466487016
+103,12,6,7,Insects,4,0.006663989863833023,"4 Insects, 2 Other animals, 1 Vertebrates",Bursicon,False,True,0.059164964466487016
+276,5,3,4,Plants,3,0.006915385457121859,"3 Plants, 1 Other animals",Dynein axonemal light chain 1,False,False,0.059164964466487016
+111,11,4,4,Vertebrates,3,0.01301181422662007,"3 Vertebrates, 1 Plants",CASP-like protein 2D1,False,False,0.09168626674327146
+36,32,8,14,Vertebrates,6,0.013098038106181637,"6 Vertebrates, 3 Fungi, 2 Plants, 2 Insects, 1 Other animals",Putative MO25-like protein At5g47540,False,False,0.09168626674327146
+174,8,3,4,Bacteria,3,0.021895656799390515,"3 Bacteria, 1 Archaea",Basic membrane protein A2,False,False,0.1296896595040823
+195,7,4,4,Bacteria,3,0.021895656799390515,"3 Bacteria, 1 Plants","Protease Do-like 5, chloroplastic",False,False,0.1296896595040823
+116,11,3,6,Other animals,3,0.02531036024241137,"3 Other animals, 2 Vertebrates, 1 Insects","Myosin regulatory light chain 2, smooth muscle major isoform",False,True,0.13920698133326254
+131,10,3,5,Vertebrates,3,0.028815489969177238,"3 Vertebrates, 1 Plants, 1 Fungi",Beta-soluble NSF attachment protein,False,False,0.14070614979735335
+38,31,5,10,Insects,4,0.029237641516333165,"4 Insects, 3 Other animals, 2 Plants, 1 Vertebrates",Probable glutathione S-transferase GSTF2,False,False,0.14070614979735335
+327,4,3,3,Other animals,2,0.038995797026881975,"2 Other animals, 1 Bacteria",Sarcoplasmic calcium-binding protein,False,False,0.1597483536428717
+58,21,4,7,Other animals,3,0.04045594631366353,"3 Other animals, 1 Insects, 1 Vertebrates, 1 Plants, 1 Fungi",Acidic leucine-rich nuclear phosphoprotein 32-related protein,False,False,0.1597483536428717
+168,8,4,7,Other animals,3,0.04045594631366353,"3 Other animals, 2 Insects, 1 Fungi, 1 Plants","Myosin, essential light chain",False,False,0.1597483536428717
+83,14,3,3,Archaea,2,0.04149307886827837,"2 Archaea, 1 Bacteria",Pyrimidine/purine nucleoside phosphorylase,False,False,0.1597483536428717
+124,10,3,7,Archaea,3,0.044041448463012806,"3 Archaea, 2 Bacteria, 1 Plants, 1 Fungi",Glyoxylate reductase,False,False,0.16148531103104696
+171,8,3,5,Bacteria,3,0.04724674251754812,"3 Bacteria, 1 Archaea, 1 Other animals",Beta-lysine N(6)-acetyltransferase,False,False,0.1653635988114184
+21,43,6,12,Archaea,4,0.049566657858753804,"4 Archaea, 3 Bacteria, 2 Other animals, 1 Fungi, 1 Insects, 1 Plants",Adenylate kinase,False,False,0.16594055022278448
+14,59,5,10,Vertebrates,4,0.05475772043983946,"4 Vertebrates, 2 Bacteria, 1 Plants, 1 Fungi, 1 Other animals, 1 Archaea",Diphosphoinositol polyphosphate phosphohydrolase aps1,False,False,0.17568101974448494
+53,21,4,8,Archaea,3,0.06420652453828721,"3 Archaea, 2 Bacteria, 1 Fungi, 1 Other animals, 1 Insects",Pyridoxal 5'-phosphate synthase subunit PdxT,False,False,0.17851671495159543
+59,20,3,8,Archaea,3,0.06420652453828721,"3 Archaea, 2 Bacteria, 1 Other animals, 1 Insects, 1 Vertebrates",7-methyl-GTP pyrophosphatase,False,False,0.17851671495159543
+4,92,7,10,Fungi,4,0.06777199752813466,"4 Fungi, 3 Bacteria, 1 Plants, 1 Archaea, 1 Vertebrates",Probable sugar efflux transporter,False,False,0.17851671495159543
+17,54,5,15,Vertebrates,5,0.0683444732609622,"5 Vertebrates, 3 Insects, 3 Fungi, 3 Other animals, 1 Plants",Ubiquitin-fold modifier 1,False,False,0.17851671495159543
+158,8,3,4,Archaea,2,0.0763057595075063,"2 Archaea, 1 Other animals, 1 Insects",Thermostable carboxypeptidase 2,False,False,0.17851671495159543
+20,44,8,17,Bacteria,6,0.07784858370406111,"6 Bacteria, 3 Fungi, 2 Archaea, 2 Other animals, 2 Insects, 2 Vertebrates",Hydrogenase maturation factor HypB,False,False,0.17851671495159543
+24,43,4,6,Bacteria,3,0.08169949442219529,"3 Bacteria, 2 Archaea, 1 Fungi",4-amino-5-hydroxymethyl-2-methylpyrimidine phosphate synthase,False,False,0.17851671495159543
+95,12,5,6,Bacteria,3,0.08169949442219529,"3 Bacteria, 2 Archaea, 1 Fungi",DnaA regulatory inactivator Hda,False,False,0.17851671495159543
+50,23,6,9,Plants,3,0.09037822918670549,"3 Plants, 2 Vertebrates, 2 Fungi, 1 Archaea, 1 Insects",Isoflavone reductase,False,False,0.17851671495159543
+176,7,3,3,Bacteria,2,0.09041755692353536,"2 Bacteria, 1 Insects",Enolase-phosphatase E1,False,False,0.17851671495159543
+237,5,3,3,Bacteria,2,0.09041755692353536,"2 Bacteria, 1 Other animals",Methylthioribose kinase,False,False,0.17851671495159543
+198,6,3,3,Bacteria,2,0.09041755692353536,"2 Bacteria, 1 Archaea",Processive diacylglycerol beta-glucosyltransferase,False,False,0.17851671495159543
+138,9,3,3,Bacteria,2,0.09041755692353536,"2 Bacteria, 1 Fungi",Phosphate acyltransferase,False,False,0.17851671495159543
+199,6,3,3,Bacteria,2,0.09041755692353536,"2 Bacteria, 1 Archaea",Organic hydroperoxide resistance transcriptional regulator,False,False,0.17851671495159543
+241,5,3,3,Bacteria,2,0.09041755692353536,"2 Bacteria, 1 Archaea",Tyrosine recombinase XerD,False,False,0.17851671495159543
+33,33,7,10,Bacteria,4,0.09639086102264743,"4 Bacteria, 2 Other animals, 2 Insects, 1 Plants, 1 Vertebrates",Photosystem I assembly protein Ycf3,False,False,0.1855524074685963
+1,104,11,27,Bacteria,8,0.11085252677482209,"8 Bacteria, 8 Archaea, 4 Fungi, 2 Plants, 2 Other animals, 2 Vertebrates, 1 Insects",Acetylornithine aminotransferase,False,False,0.20818645272344635
+93,12,3,5,Archaea,2,0.11705151394884014,"2 Archaea, 2 Bacteria, 1 Fungi",Ketol-acid reductoisomerase,False,False,0.20861579695773552
+121,10,3,5,Archaea,2,0.11705151394884014,"2 Archaea, 1 Fungi, 1 Other animals, 1 Bacteria",Glycerol-3-phosphate dehydrogenase,False,False,0.20861579695773552
+30,39,11,21,Fungi,6,0.11920902683299173,"6 Fungi, 4 Bacteria, 3 Plants, 3 Insects, 3 Other animals, 1 Vertebrates, 1 Archaea",Methyltransferase tpcH,False,False,0.20861579695773552
+44,24,8,11,Bacteria,4,0.13017402322760385,"4 Bacteria, 3 Archaea, 2 Plants, 2 Vertebrates",Ribosomal RNA small subunit methyltransferase G,False,False,0.22274221752278883
+16,55,4,17,Plants,4,0.1514426930944486,"4 Plants, 4 Fungi, 3 Bacteria, 2 Vertebrates, 2 Other animals, 1 Insects, 1 Archaea",1-Cys peroxiredoxin PER1,False,False,0.24422260265425874
+40,28,4,4,Bacteria,2,0.1589394570476802,"2 Bacteria, 2 Archaea",3-deoxy-D-manno-octulosonic acid kinase,False,False,0.24422260265425874
+122,10,4,4,Bacteria,2,0.1589394570476802,"2 Bacteria, 1 Fungi, 1 Archaea",Ribosomal RNA small subunit methyltransferase A,False,False,0.24422260265425874
+279,5,4,4,Bacteria,2,0.1589394570476802,"2 Bacteria, 1 Vertebrates, 1 Fungi",Probable assembly chaperone of rpl4,False,False,0.24422260265425874
+11,68,7,16,Bacteria,5,0.15978189997290101,"5 Bacteria, 4 Fungi, 2 Vertebrates, 2 Other animals, 1 Archaea, 1 Plants, 1 Insects",[Ribosomal protein bS18]-alanine N-acetyltransferase,False,False,0.24422260265425874
+130,10,5,6,Archaea,2,0.1617578277320415,"2 Archaea, 1 Plants, 1 Bacteria, 1 Vertebrates, 1 Fungi",TPR repeat-containing protein MJ0941,False,False,0.24422260265425874
+51,23,6,9,Fungi,3,0.17520096452636102,"3 Fungi, 2 Other animals, 2 Bacteria, 1 Vertebrates, 1 Plants",Endoglucanase gh5-1,False,False,0.2594321974717269
+37,31,8,14,Fungi,4,0.1896881080030914,"4 Fungi, 4 Vertebrates, 3 Bacteria, 1 Insects, 1 Archaea, 1 Plants",Arylesterase,False,False,0.2714377315211489
+22,43,6,15,Vertebrates,4,0.1915795276011123,"4 Vertebrates, 3 Other animals, 3 Bacteria, 2 Plants, 1 Fungi, 1 Archaea, 1 Insects",Strigolactone esterase D14,False,False,0.2714377315211489
+214,5,5,5,Fungi,2,0.1938840939436778,"2 Fungi, 2 Vertebrates, 1 Plants",Dynein regulatory complex subunit 5,False,False,0.2714377315211489
+68,17,4,7,Other animals,2,0.19838481684086964,"2 Other animals, 1 Insects, 1 Plants, 1 Bacteria, 1 Vertebrates, 1 Fungi",L-rhamnose-proton symporter,False,False,0.27277912315619574
+2,98,3,7,Insects,2,0.22205909779802024,"2 Insects, 2 Bacteria, 1 Vertebrates, 1 Fungi, 1 Other animals",Serine protease grass,False,False,0.29763400092594905
+47,22,3,9,Bacteria,3,0.22419184485331228,"3 Bacteria, 1 Plants, 1 Vertebrates, 1 Fungi, 1 Other animals, 1 Insects, 1 Archaea",Pyridoxal phosphate homeostasis protein,False,False,0.29763400092594905
+110,11,3,5,Bacteria,2,0.23340126673443493,"2 Bacteria, 2 Fungi, 1 Archaea",Sulfide dehydrogenase subunit beta,False,False,0.2995316256425248
+113,11,3,5,Bacteria,2,0.23340126673443493,"2 Bacteria, 2 Plants, 1 Fungi",RuBisCO-associated protein,False,False,0.2995316256425248
+5,88,3,8,Other animals,2,0.24479339894173907,"2 Other animals, 2 Insects, 2 Vertebrates, 1 Plants, 1 Fungi",Secreted aspartic protease 3,False,False,0.3090015035821952
+90,13,3,6,Fungi,2,0.2603690473754347,"2 Fungi, 2 Other animals, 1 Insects, 1 Vertebrates",Calcineurin subunit B,False,False,0.31325651012356986
+100,12,5,6,Fungi,2,0.2603690473754347,"2 Fungi, 2 Archaea, 1 Plants, 1 Bacteria",Cupin-domain-containing oxidoreductase srdD,False,False,0.31325651012356986
+115,11,3,6,Fungi,2,0.2603690473754347,"2 Fungi, 1 Other animals, 1 Insects, 1 Plants, 1 Archaea",Acyl-protein thioesterase 1,False,False,0.31325651012356986
+57,21,4,7,Vertebrates,2,0.29666725333100036,"2 Vertebrates, 2 Plants, 1 Other animals, 1 Bacteria, 1 Fungi",Tsukushi,False,False,0.34841442686503266
+0,115,18,33,Fungi,7,0.2986409373128851,"7 Fungi, 6 Vertebrates, 6 Other animals, 6 Insects, 4 Plants, 3 Bacteria, 1 Archaea",Dynein axonemal assembly factor 10,False,False,0.34841442686503266
+18,54,3,12,Fungi,3,0.3183596611213643,"3 Fungi, 2 Other animals, 2 Vertebrates, 2 Insects, 1 Plants, 1 Archaea, 1 Bacteria",Ubiquitin-related modifier 1,False,False,0.36587602845291123
+317,4,3,3,Insects,1,0.3366679828509506,"1 Insects, 1 Other animals, 1 Bacteria",Gamma-interferon-inducible lysosomal thiol reductase-like protein,False,False,0.3812269805812235
+54,21,3,8,Vertebrates,2,0.357913374894387,"2 Vertebrates, 2 Archaea, 2 Bacteria, 1 Plants, 1 Other animals",Dihydroorotate dehydrogenase B,False,False,0.3994105777806927
+15,53,3,10,Insects,2,0.3721104738168714,"2 Insects, 2 Fungi, 2 Other animals, 2 Vertebrates, 1 Plants, 1 Bacteria",Probable GTP-binding protein EngB,False,False,0.4093215211985586
+66,18,7,8,Fungi,2,0.39187069657734747,"2 Fungi, 2 Plants, 1 Archaea, 1 Other animals, 1 Vertebrates, 1 Bacteria",Protein RecA,False,False,0.4249865300909261
+106,12,3,4,Other animals,1,0.39781612151216816,"1 Other animals, 1 Archaea, 1 Plants, 1 Bacteria",Major sperm protein 19/31/40/45/50/51/53/59/61/65/81/113/142,False,False,0.42544224106162426
+203,6,3,3,Fungi,1,0.4190819321047071,"1 Fungi, 1 Bacteria, 1 Archaea",Heme oxygenase,False,False,0.4420453256446911
+48,23,4,9,Fungi,2,0.45377633430620057,"2 Fungi, 2 Other animals, 2 Archaea, 1 Plants, 1 Vertebrates, 1 Insects","7,8-didemethyl-8-hydroxy-5-deazariboflavin synthase",False,False,0.4658770365543659
+45,24,4,9,Fungi,2,0.45377633430620057,"2 Fungi, 2 Archaea, 1 Insects, 1 Plants, 1 Vertebrates, 1 Bacteria, 1 Other animals",Thioredoxin 1,False,False,0.4658770365543659
+49,23,4,10,Vertebrates,2,0.4734073087973289,"2 Vertebrates, 2 Other animals, 2 Insects, 2 Plants, 2 Fungi",Histone H4,False,False,0.4796363523341359
+216,6,3,4,Fungi,1,0.5153792871555208,"1 Fungi, 1 Vertebrates, 1 Other animals, 1 Plants",Homocysteine S-methyltransferase 2,False,False,0.5153792871555208

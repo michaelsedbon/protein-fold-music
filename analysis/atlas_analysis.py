@@ -4,18 +4,21 @@ from scipy.stats import fisher_exact
 from sklearn.manifold import TSNE, trustworthiness
 C = "/root/claude-science-work/claude-042486f3/.cache/atlas"; t0 = time.time()
 pd.set_option("display.width", 250); pd.set_option("display.max_columns", 30)
-big = pickle.load(open(os.path.join(C, "big_raw.pkl"), "rb")); ids = json.load(open(os.path.join(C, "big_ids.json"))); N = len(ids); ix = {a: i for i, a in enumerate(ids)}
+big = pickle.load(open(os.path.join(C, "big_raw.pkl"), "rb")); _old = {b["acc"] for b in big}; dense = pickle.load(open(os.path.join(C, "dense_raw.pkl"), "rb")); FOLD = {d["acc"]: d["foldname"] for d in dense}; big += [d for d in dense if d["acc"] not in _old]; ids = json.load(open(os.path.join(C, "dense", "all_ids.json"))); OLDIDS = json.load(open(os.path.join(C, "big_ids.json"))); N = len(ids); ix = {a: i for i, a in enumerate(ids)}
 cur_lib = {d["id"]: d for d in (json.loads(l.rstrip(",\n")) for l in open("/home/claude/protein-fold-music/structures.json") if l.startswith("{"))}
 bigd = {b["acc"]: b for b in big}; E = []
 for a in ids:
-    if a in bigd: b = bigd[a]; E.append(dict(id=a, name=b["name"], org=b["org"], lin=b["lineage"], pfam=b["pfam"], seq=b["seq"], ca=b["ca"], cb=b["cb"], plddt=b["plddt"], cur=a if a in cur_lib else None))
+    if a in bigd: b = bigd[a]; E.append(dict(id=a, name=b["name"], org=b["org"], lin=b["lineage"], pfam=b["pfam"], seq=b["seq"], ca=b["ca"], cb=b["cb"], plddt=b["plddt"], cur=a if a in cur_lib else None, fold=FOLD.get(a)))
     else:
         d = cur_lib[a]; n = len(d["seq"]); E.append(dict(id=a, name=d["name"], org=d["org"], lin="Curated set", pfam=[], seq=d["seq"], ca=np.array(d["ca"], np.float32).reshape(n, 3) / 10, cb=np.array(d["cb"], np.float32).reshape(n, 3) / 10, plddt=np.array(d["plddt"], np.float32), cur=a))
 samp = np.array([e["lin"] != "Curated set" for e in E]); lin = np.array([e["lin"] for e in E]); S = [i for i in range(N) if samp[i]]
 print(N, "structures;", int(samp.sum()), "sampled;", dict(collections.Counter(lin[samp])), flush=True)
 
 # ---- similarity: TM-align mode on each structure's top candidates, fast-mode value as a fallback
-t = pd.read_csv(os.path.join(C, "big_tm.m8"), sep="\t", header=None, names=["q", "t", "qtm", "ttm", "alntm", "fident"])
+import glob
+NM = ["q", "t", "qtm", "ttm", "alntm", "fident"]; t = pd.concat([pd.read_csv(f, sep="\t", header=None, names=NM) for f in [os.path.join(C, "big_tm.m8")] + sorted(glob.glob(os.path.join(C, "dense", "q*.m8")))], ignore_index=True)
+for c_ in ("q", "t"): t[c_] = t[c_].astype(str).str.replace(r"\.pdb$", "", regex=True)
+t = t[t.q.isin(ix) & t.t.isin(ix)]; print(len(t), "aligned pairs read", flush=True)
 A = np.full((N, N), np.nan, np.float32); qi = t.q.map(ix).values; ti = t.t.map(ix).values
 np.fmax.at(A, (qi, ti), t.qtm.values.astype(np.float32)); np.fmax.at(A, (ti, qi), t.ttm.values.astype(np.float32)); np.fill_diagonal(A, 1)
 off = ~np.eye(N, dtype=bool); cov = (~np.isnan(A[off])).mean()
@@ -23,7 +26,7 @@ ref = pd.read_csv(os.path.join(C, "all_tm.m8"), sep="\t", header=None, names=["q
 got = A[ref.q.map(ix).values, ref.t.map(ix).values]; rv = ref.qtm.values; has = ~np.isnan(got)
 chk = dict(n=len(rv), n05=int((rv >= 0.5).sum()), found05=int(((rv >= 0.5) & has).sum()), n06=int((rv >= 0.6).sum()), found06=int(((rv >= 0.6) & has).sum()), r=float(np.corrcoef(rv[has], got[has])[0, 1]), mad=float(np.abs(rv[has] - got[has]).mean()))
 print(f"pairs aligned in TM-align mode: {cov:.1%} of all. Check on the 663-structure set that was aligned exhaustively: of {chk['n05']} pairs at TM >= 0.5, {chk['found05']} were aligned here ({chk['found05']/chk['n05']:.0%}); of {chk['n06']} at >= 0.6, {chk['found06']} ({chk['found06']/chk['n06']:.0%}); where both exist r = {chk['r']:.3f}, mean abs diff {chk['mad']:.3f}", flush=True)
-Af = np.load(os.path.join(C, "big_A_fast.npy")); FLOOR = 0.14
+_af = np.load(os.path.join(C, "big_A_fast.npy")); Af = np.full((N, N), np.nan, np.float32); _oi = np.array([ix[a] for a in OLDIDS]); Af[np.ix_(_oi, _oi)] = _af; del _af; FLOOR = 0.14
 A = np.where(np.isnan(A), np.where(np.isnan(Af), FLOOR, np.minimum(Af, 0.45)), A); del Af
 Smin = np.minimum(A, A.T); Sav = (A + A.T) / 2
 
@@ -66,7 +69,7 @@ for e in E:
     for pf in e["pfam"]:
         r = pf_range(pf)
         if r and (best is None or r[2] < best[1][2]): best = (pf, r)
-    if best is None: e["rg"] = "Unassigned"; e["own"] = False; e["fam"] = "No Pfam family assigned" if not e["pfam"] else "Family too small to judge: " + ", ".join(e["pfam"]); continue
+    if best is None: e["rg"] = "Unassigned"; e["own"] = False; e["fam"] = "No Pfam family assigned" if not e["pfam"] else ("Family range not looked up: " if any(p_ not in pftax for p_ in e["pfam"]) else "Family too small to judge: ") + ", ".join(e["pfam"]); continue
     pf, (g, tot, _) = best; t_ = pftax[pf]; L = e["lin"]
     if g in ("Insects", "Vertebrates") and L in ANIMAL and g != L: g = "Animals"
     elif g in ("Bacteria", "Archaea") and L in ("Bacteria", "Archaea") and g != L: g = "Prokaryotes"
@@ -97,8 +100,17 @@ sig = cld[cld.q < 0.05]; print(f"{m} shape groups with 3+ families tested (unit 
 print(cld.drop(columns="members").head(25).to_string())
 
 # ---- map, neighbours, best match in other lineages
-X = TSNE(n_components=3, metric="precomputed", init="random", perplexity=12, early_exaggeration=24, random_state=0, learning_rate="auto").fit_transform(1 - Sav)   # low perplexity: tight local groups; X = X - np.median(X, 0); X = X / np.percentile(np.abs(X), 98) * 60
-tw = float(trustworthiness(1 - Sav, X, n_neighbors=15, metric="precomputed")); print("map trustworthiness (15 neighbours):", round(tw, 3), round(time.time() - t0), "s", flush=True)
+groups = sorted(sizes); gi = {g: k for k, g in enumerate(groups)}; G = len(groups); memb = [np.nonzero(cl == g)[0] for g in groups]
+onehot = np.zeros((N, G), np.float32); onehot[np.arange(N), [gi[c] for c in cl]] = 1; cntg = onehot.sum(0)
+GS = (onehot.T @ (Sav @ onehot)) / np.outer(cntg, cntg); np.fill_diagonal(GS, 1); GD = np.clip(1 - (GS + GS.T) / 2, 0, 1)
+Y = TSNE(n_components=3, metric="precomputed", init="random", perplexity=25, random_state=0, learning_rate="auto").fit_transform(GD); Y = Y - np.median(Y, 0); Y = Y / np.percentile(np.abs(Y), 98) * 80
+tw = float(trustworthiness(GD, Y, n_neighbors=10, metric="precomputed")); X = np.zeros((N, 3))
+for k, mm in enumerate(memb):      # inside an island: classical scaling of the members' distances, for display only
+    if len(mm) == 1: X[mm[0]] = Y[k]; continue
+    D2 = (1 - Sav[np.ix_(mm, mm)]) ** 2; J = np.eye(len(mm)) - 1 / len(mm); w_, v_ = np.linalg.eigh(-J @ D2 @ J / 2); o_ = np.argsort(-w_)[:3]; off = v_[:, o_] * np.sqrt(np.clip(w_[o_], 0, None))
+    if off.shape[1] < 3: off = np.pad(off, ((0, 0), (0, 3 - off.shape[1])))
+    r_ = np.linalg.norm(off, axis=1).max() or 1; X[mm] = Y[k] + off / r_ * 1.6 * len(mm) ** (1 / 3)
+print("island layout: group-level trustworthiness (10 neighbours):", round(tw, 3), round(time.time() - t0), "s", flush=True)
 for i, e in enumerate(E):
     e["x"], e["y"], e["z"] = [round(float(v), 2) for v in X[i]]; e["cl"] = order[cl[i]] if sizes[cl[i]] >= 2 else -1; e["cs"] = sizes[cl[i]]
     o = [int(j) for j in np.argsort(-Sav[i])[:8] if j != i][:6]; e["nb"] = [[j, round(float(Sav[i, j]), 2)] for k, j in enumerate(o) if Sav[i, j] >= 0.4 or k < 3]
@@ -126,7 +138,13 @@ for c in sorted({e["ssc"] for e in E}):
 oz = np.array([e["oz"] for e in E]); n_out = int(((oz >= 3) & samp).sum()); print("composition outliers (score >= 3):", n_out, "of", int(samp.sum()), dict(collections.Counter(lin[(oz >= 3) & samp])))
 comp = pd.DataFrame([e["comp"] for e in E if e["lin"] != "Curated set"], columns=list(AAS)); comp["lin"] = lin[samp]; dev = comp.groupby("lin").mean() * 100 - comp.drop(columns="lin").mean() * 100
 for L in LINS: s_ = dev.loc[L].sort_values(); print(f"  {L}: " + ", ".join(f"{a} {v:+.1f}" for a, v in list(s_.items())[-3:][::-1]) + " | " + ", ".join(f"{a} {v:+.1f}" for a, v in list(s_.items())[:3]))
-pickle.dump(dict(E=E, cl=cl, cld=cld, sh=sh, X=X, dev=dev, chk=chk, cov=cov, tw=tw, sizes=sizes, order=order, n_out=n_out), open(os.path.join(C, "big_analysis.pkl"), "wb")); print("saved", round(time.time() - t0), "s")
+fr = []
+for fn_ in sorted(set(FOLD.values())):
+    mm = [i for i, e in enumerate(E) if e.get("fold") == fn_]; cc = collections.Counter(cl[mm]); top, k_ = cc.most_common(1)[0]; lc = collections.Counter(lin[mm])
+    fr.append(dict(fold=fn_, proteins=len(mm), shape_groups=len(cc), largest_group_share=round(k_ / len(mm), 2), largest_group_size_in_atlas=int(sizes[top]), lineages=", ".join(f"{v} {kk}" for kk, v in lc.most_common())))
+fold_tab = pd.DataFrame(fr).sort_values("largest_group_share", ascending=False); fold_tab.to_csv("dense_folds_summary.csv", index=False); print(fold_tab.drop(columns="lineages").to_string())
+print("island sizes: 2-4:", sum(2 <= v <= 4 for v in sizes.values()), "5-9:", sum(5 <= v <= 9 for v in sizes.values()), "10-29:", sum(10 <= v <= 29 for v in sizes.values()), "30+:", sum(v >= 30 for v in sizes.values()), "largest", max(sizes.values()))
+pickle.dump(dict(cl=cl, cld=cld, sh=sh, X=X, chk=chk, cov=cov, tw=tw, sizes=sizes, order=order, n_out=n_out, fold_tab=fold_tab), open(os.path.join(C, "dense_analysis.pkl"), "wb")); print("saved", round(time.time() - t0), "s")
 
 # ================= export for the app =================
 import shutil
@@ -137,6 +155,7 @@ for i, e in enumerate(E):
     d = dict(id=e["id"], name=e["name"], org=e["org"], lin=e["lin"], n=e["n"], pm=round(e["pm"], 1), x=e["x"], y=e["y"], z=e["z"], cl=e["cl"], cm=e["cm"], rg=e["rg"], own=bool(e["own"]),
              xm=(round(e["xm"], 3) if e["xm"] == e["xm"] else 0), xn=e["xn"], fam=e["fam"], ssc=e["ssc"], oz=e["oz"], cn=e["cn"], hy=round(e["hy"], 3), ch=round(e["ch"], 3), nb=e["nb"])
     if e["cur"]: d["cur"] = e["cur"]
+    if e.get("fold"): d["fd"] = e["fold"]
     if e["lin"] != "Curated set": chunks[e["lin"]][e["id"]] = [e["seq"], b64(np.clip(np.rint(e["plddt"]), 0, 100).astype(np.uint8)), b64(np.rint(e["ca"] * 10).astype("<i2")), b64(np.rint(e["cb"] * 10).astype("<i2"))]
     P.append(d)
 novel = sorted([i for i in S if E[i]["own"] and E[i]["xm"] < 0.5], key=lambda i: E[i]["xm"]); shared = sorted([i for i in S if E[i]["own"] and E[i]["xm"] >= 0.5], key=lambda i: -E[i]["xm"]); outl = sorted(S, key=lambda i: -E[i]["oz"])[:20]
@@ -149,14 +168,14 @@ find = [
  dict(title="Shapes shared across the most lineages", text="Groups of look-alike shapes whose families come from many lineages: the old, universal folds.", rows=[[int(r.members[0]), f"{r.families} families, {r.nl} lineages"] for r in span.head(14).itertuples()]),
 ]
 cnts = collections.Counter(lin[samp])
-meta = dict(n=len(S), lead=f"A 3D map of protein shapes: {len(S):,} AlphaFold models from seven lineages, plus the hand-picked proteins. Proteins with similar folds sit close together. The axes have no meaning; only nearby distances do. Drag to rotate, scroll to zoom, click a point to load and play that protein.",
+meta = dict(n=len(S), lead=f"A 3D map of protein shapes: {len(S):,} AlphaFold models from seven lineages, plus the hand-picked proteins. Each island is a group of proteins with the same fold; lone points have no look-alike in the atlas. The axes have no meaning. Drag to rotate, scroll to zoom, click a point to load and play that protein.",
  notes=[
-  f"Sample: {len(S):,} reviewed UniProt proteins of 80 to 400 residues from {n_org} species and {n_fam:,} families, with up to three members of a family in each lineage. Per lineage: " + ", ".join(f"{L} {cnts[L]}" for L in LINS) + ". Only confident AlphaFold models were kept (mean pLDDT 70 or more), which removes far more eukaryote than bacterial or archaeal proteins.",
+  f"Sample: {len(S):,} reviewed UniProt proteins of 80 to 400 residues from {n_org} species and {n_fam:,} families, in two parts: a broad sample with up to three members of a family per lineage, and a dense sample of 44 common folds (CATH topologies) with up to 95 members each. Per lineage: " + ", ".join(f"{L} {cnts[L]}" for L in LINS) + ". Only confident AlphaFold models were kept (mean pLDDT 70 or more), which removes far more eukaryote than bacterial or archaeal proteins.",
   f"Shape similarity: each structure was aligned with Foldseek in TM-align mode against its 200 best candidates, {cov:.1%} of all pairs. On the 663 structures that were earlier aligned against everything, this shortlist contains {chk['found05']/chk['n05']:.0%} of the pairs scoring 0.5 or more and {chk['found06']/chk['n06']:.0%} of those scoring 0.6 or more, so some weak look-alikes are missed.",
   f"Shape groups: average-linkage clustering at TM 0.5 gives {len(sizes):,} groups, {sum(v == 1 for v in sizes.values()):,} of them a single protein.",
   f"Lineage tests count each family once per lineage, so three relatives from one lineage are not treated as three independent finds. Of {m} groups built by three or more families, {len(sig)} are enriched in one lineage (Fisher exact test, corrected for multiple testing, q below 0.05).",
   f"Family range: for each Pfam family, all UniProt sequences were counted by lineage; a family is confined when 95% or more fall in one lineage. {n_own} of {len(S):,} sampled proteins qualify. UniProt is dominated by bacterial sequences and unevenly sampled.",
-  f"The map is a t-SNE layout of the shape similarities (trustworthiness {tw:.2f} for 15 neighbours): close neighbours are mostly reliable, distances across the map are not.",
+  f"Map layout: every group of look-alike shapes is drawn as one island, and proteins with no look-alike as single points. Islands are placed by a t-SNE layout of the average similarity between groups (trustworthiness {tw:.2f} for 10 neighbours), so neighbouring islands tend to be related but distances across the map are not reliable. Positions inside an island are only for display. Family ranges were not looked up for families that entered with the dense sample.",
   "Helix and sheet content is estimated from backbone geometry, the same way as elsewhere in this app. Viruses are absent because AlphaFold DB barely covers them."])
 ATLAS = dict(lineages=LINS + ["Curated set"], meta=meta, p=P, find=find, fams=famidx, famOf=famof)
 dump = lambda o: json.dumps(o, separators=(",", ":"), ensure_ascii=False, default=lambda v: v.item()).replace("<", "\\u003c")
@@ -182,16 +201,16 @@ t_conf = conf[["proteins", "families", "mix", "example"]].head(20)
 nov = pd.DataFrame([dict(lineage=E[i]["lin"], protein=E[i]["name"], organism=E[i]["org"], best_TM_elsewhere=round(E[i]["xm"], 2), family=E[i]["fam"]) for i in novel[:25]])
 out = pd.DataFrame([dict(lineage=E[i]["lin"], protein=E[i]["name"], organism=E[i]["org"], score=E[i]["oz"], note=E[i]["cn"]) for i in outl[:12]])
 ft = pd.read_csv("family_trees_summary.csv") if os.path.exists("family_trees_summary.csv") else None
-rep = f"""# Protein shape atlas across seven lineages (scaled up)
+rep = f"""# Protein shape atlas across seven lineages (broad sample plus 44 densely sampled folds)
 
 ## What was done
 
-- **Sample.** {len(S):,} reviewed UniProt proteins, 80 to 400 residues, from {n_org} species and {n_fam:,} Pfam families, with up to three members of a family per lineage: {", ".join(f"{L} {cnts[L]}" for L in LINS)}. Only confident AlphaFold models were kept (mean pLDDT 70 or more, at most 25% of residues under 50). "Other animals" is smaller because fewer reviewed candidates were available.
+- **Sample.** {len(S):,} reviewed UniProt proteins, 80 to 400 residues, from {n_org} species and {n_fam:,} Pfam families, in a broad sample (up to three members of a family per lineage) plus a dense sample of 44 common CATH topologies (up to 95 members each, as many lineages as have reviewed entries); per lineage: {", ".join(f"{L} {cnts[L]}" for L in LINS)}. Only confident AlphaFold models were kept (mean pLDDT 70 or more, at most 25% of residues under 50). "Other animals" is smaller because fewer reviewed candidates were available.
 - **Shape comparison.** Foldseek 11 in TM-align mode, each structure against its 200 best candidates ({cov:.1%} of all pairs). Pairs outside the shortlist keep a capped fast-mode score, which never reaches the 0.5 threshold.
 - **Check of the shortlist.** On the 663 structures aligned exhaustively in the first atlas, the shortlist contains {chk['found05']} of {chk['n05']} pairs at TM 0.5 or more ({chk['found05']/chk['n05']:.0%}) and {chk['found06']} of {chk['n06']} at 0.6 or more ({chk['found06']/chk['n06']:.0%}); where both exist r = {chk['r']:.3f}.
 - **Shape groups.** Average-linkage clustering on TM-score normalised by the longer chain, cut at 0.5.
 - **Lineage test.** One unit is one family in one lineage. For each shape group built by three or more families: Fisher exact test of its most common lineage against all units, Benjamini-Hochberg correction.
-- **Family range, composition, map.** As in the first atlas: UniProt-wide Pfam counts with a 95% threshold; centred log-ratio composition distance within helix and sheet class; 3D t-SNE (trustworthiness {tw:.2f}).
+- **Family range, composition, map.** As in the first atlas: UniProt-wide Pfam counts with a 95% threshold; centred log-ratio composition distance within helix and sheet class; island layout (group-level t-SNE, trustworthiness {tw:.2f}). Family ranges were looked up only for families in the broad sample.
 
 ## Results
 
@@ -210,6 +229,10 @@ Groups whose families all come from one lineage, or all from animals (largest fi
 The 25 confined-family proteins with the weakest match in other lineages:
 
 {md_table(nov)}
+
+### Do the densely sampled folds form single islands?
+
+{md_table(fold_tab)}
 
 ### Composition outliers
 

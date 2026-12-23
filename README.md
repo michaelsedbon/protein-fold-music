@@ -46,7 +46,7 @@ folder) and open the Pages URL.
 - **Fold space.** 61 hand-picked models grouped by fold class, plus Human health,
   Disordered and Seven-helix family groups, and the atlas proteins by lineage. Load any other AlphaFold `.pdb` or
   `.cif` file from the page.
-- **Protein space.** A 3D map of 2,788 AlphaFold models from seven lineages
+- **Protein space.** A 3D map of 6,550 AlphaFold models from seven lineages: a broad sample plus 44 common folds sampled densely
   (bacteria, archaea, plants, fungi, insects, vertebrates, other animals).
   Each group of look-alike shapes is drawn as an island. Colour by lineage, by
   where the protein's family occurs across life, by shape group or by

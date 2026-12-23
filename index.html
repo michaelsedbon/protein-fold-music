@@ -1410,6 +1410,7 @@ function spInfo(k){
   const a=AT.p[k],I=$("spInfo"); I.textContent="";
   const h=document.createElement("h3"); h.textContent=a.name; const sub=document.createElement("div"); sub.className="mute small"; sub.textContent=a.org+" · "+LN(a.lin)+" · "+a.n+" residues · mean pLDDT "+Math.round(a.pm);
   const dl=document.createElement("dl"); const row=(t,v)=>{const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=t;dd.textContent=v;dl.append(dt,dd);};
+  if(a.fd) row("Fold class",a.fd+" (CATH topology it was sampled from)");
   row("Family",a.fam||"No Pfam family assigned"); row("Shape group",(a.cm||"No look-alike in the atlas: nothing scores 0.5 or more against it").replace("Curated set","hand-picked"));
   if(a.xn>=0) row("Other lineages","Closest shape outside "+(a.rg==="Animals"?"animals":a.lin)+": "+AT.p[a.xn].name+" ("+AT.p[a.xn].lin+"), TM "+a.xm.toFixed(2));
   row("Composition",a.cn||"");
@@ -1432,7 +1433,7 @@ function initSpace(){
   if(!AT||!renderer){ $("spLead").textContent=AT?"The 3D map needs WebGL, which this browser did not provide.":"The atlas data file (atlas.js) was not found next to this page, so the 3D map is unavailable."; $("spGrid").hidden=true; return; }
   $("spLead").textContent=AT.meta.lead;
   const box=$("spView"); sp.renderer=new THREE.WebGLRenderer({antialias:true,alpha:true}); sp.renderer.setPixelRatio(Math.min(devicePixelRatio,2)); box.append(sp.renderer.domElement);
-  sp.scene=new THREE.Scene(); sp.camera=new THREE.PerspectiveCamera(42,1,1,2000); sp.camera.position.set(0,0,215);
+  sp.scene=new THREE.Scene(); sp.camera=new THREE.PerspectiveCamera(42,1,1,2000); sp.camera.position.set(0,0,285);
   sp.controls=new THREE.OrbitControls(sp.camera,sp.renderer.domElement); sp.controls.enableDamping=true; sp.controls.autoRotateSpeed=0.6; sp.controls.minDistance=20; sp.controls.maxDistance=420;
   const n=AT.p.length,pos=new Float32Array(n*3),col=new Float32Array(n*3); AT.p.forEach((a,k)=>{pos[k*3]=a.x;pos[k*3+1]=a.y;pos[k*3+2]=a.z;});
   const g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.BufferAttribute(pos,3)); g.setAttribute("color",new THREE.BufferAttribute(col,3));
