@@ -11,6 +11,7 @@ struct SynthVoice
     int   note = 0, track = 0, residue = -1;
     double phase1 = 0.0, phase2 = 0.0, inc1 = 0.0, inc2 = 0.0;
     float env = 0.0f, level = 0.0f, pan = 0.0f;
+    // the comparison below is a plain identity check, not arithmetic
     float lp1 = 0.0f, lp2 = 0.0f, cutoff = 0.25f, reso = 0.2f;
     float attack = 0.004f, decay = 0.9995f, sustain = 0.5f, release = 0.9992f;
     bool  held = false;
@@ -121,7 +122,7 @@ struct SynthEngine
     static constexpr int kVoices = 48;
     std::array<SynthVoice, kVoices> voices;
     double sampleRate = 44100.0;
-    juce::dsp::Reverb reverb;
+    juce::Reverb reverb;
     juce::dsp::DelayLine<float> delayL { 192000 }, delayR { 192000 };
     float delaySamples = 11000.0f, feedback = 0.35f, delayMix = 0.25f;
     std::array<float, 5> trackGain { 0.80f, 0.55f, 0.50f, 0.50f, 0.55f };
@@ -136,7 +137,7 @@ struct SynthEngine
         juce::Reverb::Parameters rp;
         rp.roomSize = 0.78f; rp.damping = 0.35f; rp.wetLevel = 1.0f; rp.dryLevel = 0.0f; rp.width = 1.0f;
         reverb.setParameters (rp);
-        reverb.prepare (spec);
+        reverb.setSampleRate (sr);
         reverb.reset();
         for (auto& v : voices) v.active = false;
     }

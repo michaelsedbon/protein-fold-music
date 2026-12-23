@@ -1,6 +1,7 @@
 #pragma once
 #include "ProteinData.h"
 #include <vector>
+#include <cmath>
 
 // The same mapping the web app uses: each residue is a note, residues that
 // touch in the fold sound together, and the secondary structure sets the rhythm.
@@ -32,9 +33,11 @@ struct Settings
     bool affectsNotes (const Settings& o) const
     {
         return proteinIndex != o.proteinIndex || scale != o.scale || root != o.root
-            || order != o.order || cutoff != o.cutoff || separation != o.separation
+            || order != o.order || separation != o.separation
             || voices != o.voices || rhythm != o.rhythm || bass != o.bass
-            || wander != o.wander || drums != o.drums || density != o.density;
+            || wander != o.wander || drums != o.drums
+            || std::abs (cutoff - o.cutoff) > 1.0e-6f
+            || std::abs (density - o.density) > 1.0e-6f;
     }
 };
 
