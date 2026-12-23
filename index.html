@@ -1607,7 +1607,7 @@ function spFocus(){ // bring the loaded protein to the middle of the view
 function spFrame(){ if(!sp.renderer) return; sp.controls.autoRotate=$("chkSpSpin").checked&&!matchMedia("(prefers-reduced-motion:reduce)").matches; sp.controls.update(); if(sp.halo.visible){const s=20+3*Math.sin(performance.now()/260);sp.halo.scale.set(s,s,1);} sp.renderer.render(sp.scene,sp.camera); }
 
 /* ---------- family trees ---------- */
-const evo={F:null,node:-1,cache:{},pts:[],walk:0};
+const evo={F:null,node:-1,cache:{},pts:[],walk:0,shape:null};
 function loadScript(src){ return loadScript.c[src]||(loadScript.c[src]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=()=>ok();s.onerror=()=>{delete loadScript.c[src];no(new Error("could not load "+src));};document.head.append(s);})); } loadScript.c={};
 function needFam(key){ return window.FAMILIES&&FAMILIES[key]?Promise.resolve(FAMILIES[key]):loadScript("families/"+key+".js").then(()=>FAMILIES[key]); }
 function famNode(F,i){
@@ -1623,7 +1623,7 @@ function famNode(F,i){
 }
 function evoPath(i){ const out=[]; while(i>=0){ out.push(i); i=evo.F.nodes[i].p; } return out; }
 function evoShow(F,node){
-  evo.F=F; evo.node=node; $("selFam").value=F.key; const N=F.nodes, cv=$("evoTree"), tips=N.filter(n=>n.t).length, H=Math.max(260,tips*19+26); cv.style.height=H+"px";
+  evo.shape=null; evo.F=F; evo.node=node; $("selFam").value=F.key; const N=F.nodes, cv=$("evoTree"), tips=N.filter(n=>n.t).length, H=Math.max(260,tips*19+26); cv.style.height=H+"px";
   const [g,w,h]=fit(cv); g.clearRect(0,0,w,h);
   const depth=new Float32Array(N.length), y=new Float32Array(N.length); let k=0,maxd=0; N.forEach((n,i)=>{depth[i]=n.p<0?0:depth[n.p]+n.l; if(depth[i]>maxd)maxd=depth[i];});
   N.forEach((n,i)=>{ if(n.t) y[i]=14+(k++)*19+6; }); for(let i=N.length-1;i>=0;i--) if(!N[i].t){ let s=0,c=0; N.forEach((m,j)=>{ if(m.p===i){s+=y[j];c++;} }); y[i]=c?s/c:0; }
@@ -1654,7 +1654,9 @@ function evoLoad(i,keepWalk){ if(!keepWalk) evo.walk++; const P=famNode(evo.F,i)
 function evoSync(){
   if(!AT||!AT.famOf||!cur) return; const key=cur.fam||AT.famOf[cur.id]||AT.famOf[(cur.id||"").split(":")[0]];
   const tb=document.querySelector('#tabs button[data-t="evoSec"]'); if(tb) tb.dataset.has=key?"1":"0";
-  if(!key){ evo.F=null; evo.node=-1; evo.pts=[]; $("selFam").value=""; const cv=$("evoTree"); cv.style.height="120px"; const [g,w,h]=fit(cv); g.clearRect(0,0,w,h);
+  if(!key){ evo.F=null; evo.node=-1; evo.pts=[]; evo.shape=null; $("selFam").value="";
+    const T=shapeTree(); if(T){ $("evoMsg").textContent="No family tree for "+cur.name+": showing the shapes that look like it."; shapeShow(T); return; }
+    const cv=$("evoTree"); cv.style.height="120px"; const [g,w,h]=fit(cv); g.clearRect(0,0,w,h);
     const a=AT.p&&AT.p.find(x=>x.id===cur.id), why=a&&a.cm?"It sits in a "+a.cm.charAt(0).toLowerCase()+a.cm.slice(1)+". Those are look-alikes by shape, which is not the same as a family tree.":"";
     $("evoMsg").textContent="No family tree has been built for "+cur.name+" yet.";
     $("evoInfo").innerHTML=""; const d=document.createElement("div"); d.className="mute"; d.textContent="This tab always follows the protein that is loaded. "+cur.name+" has no tree yet: trees exist for 56 families so far. "+why+" You can still browse another family from the list; loading a protein brings this tab back to that protein."; $("evoInfo").append(d); return; }
@@ -1937,12 +1939,76 @@ function initMut(){
   });
   $("mutTgtWrap").hidden=true;
 }
+/* ---------- when there is no family tree: a ladder of look-alike shapes ---------- */
+function shapeTree(){ // cluster the loaded protein's island by shape similarity alone
+  if(!AT||typeof spWhich!=="function") return null;
+  const k=spWhich(); if(k<0) return null; const a=AT.p[k]; if(a.cl<0) return null;
+  let mem=[]; for(let i=0;i<AT.p.length;i++) if(AT.p[i].cl===a.cl) mem.push(i);
+  if(mem.length<3) return null;
+  if(mem.length>36){ const tm=new Map((a.nb||[]).map(([j,t])=>[j,t]));
+    mem.sort((x,y)=>(tm.get(y)||0)-(tm.get(x)||0)); mem=mem.slice(0,36); if(mem.indexOf(k)<0) mem[mem.length-1]=k; }
+  const n=mem.length, ix=new Map(mem.map((m,i)=>[m,i])), M=Array.from({length:n},()=>new Float32Array(n).fill(0.3));
+  for(let i=0;i<n;i++){ M[i][i]=1; for(const [j,t] of (AT.p[mem[i]].nb||[])){ const q=ix.get(j); if(q!=null&&q!==i){ M[i][q]=Math.max(M[i][q],t); M[q][i]=M[i][q]; } } }
+  const N=mem.map((m,i)=>({t:1,k:m,nm:AT.p[m].name,org:AT.p[m].org,lin:AT.p[m].lin,kids:[],h:0}));
+  let live=N.map((_,i)=>i), cls=N.map((_,i)=>[i]);
+  while(live.length>1){
+    let bi=0,bj=1,bs=-1;
+    for(let x=0;x<live.length;x++) for(let y=x+1;y<live.length;y++){
+      let m=0; for(const p1 of cls[live[x]]) for(const p2 of cls[live[y]]) if(M[p1][p2]>m) m=M[p1][p2];
+      if(m>bs){ bs=m; bi=x; bj=y; } }
+    const A=live[bi],B=live[bj];
+    N.push({t:0,kids:[A,B],h:Math.max(1-bs,Math.max(N[A].h,N[B].h)+0.001),tm:bs,nd:cls[A].length+cls[B].length});
+    cls.push(cls[A].concat(cls[B])); const id=N.length-1;
+    live=live.filter((_,i)=>i!==bi&&i!==bj); live.push(id);
+  }
+  const root=live[0], out=[], map=new Map(); (function walk(i,p){ const q=out.length; map.set(i,q); const o=Object.assign({},N[i]); o.p=p; out.push(o); for(const c of N[i].kids) walk(c,q); })(root,-1);
+  for(const o of out) o.kids=o.kids.map(c=>map.get(c));
+  return {nodes:out,n,here:out.findIndex(o=>o.t&&o.k===k),group:a.cm||""};
+}
+function shapeShow(T){
+  const cv=$("evoTree"), N=T.nodes, tips=N.filter(o=>o.t).length, H=Math.max(240,tips*19+26); cv.style.height=H+"px";
+  const [g,w,h]=fit(cv); g.clearRect(0,0,w,h); evo.F=null; evo.pts=[];
+  const y=new Float32Array(N.length); let q=0;
+  for(let i=N.length-1;i>=0;i--) if(N[i].t) ; // tips are placed in drawing order below
+  const order=[]; (function walk(i){ if(N[i].t){ order.push(i); return; } for(const c of N[i].kids) walk(c); })(0);
+  order.forEach((i,r)=>{ y[i]=14+r*19+6; });
+  for(let i=N.length-1;i>=0;i--) if(!N[i].t){ let sm=0; for(const c of N[i].kids) sm+=y[c]; y[i]=sm/N[i].kids.length; }
+  const ht=new Float32Array(N.length); for(let i=N.length-1;i>0;i--) if(ht[N[i].p]<ht[i]+1) ht[N[i].p]=ht[i]+1;
+  const maxd=ht[0], X0=14, X1=w*0.5, X=d=>X0+d/(maxd||1)*(X1-X0);
+  const depth=N.map((o,i)=>maxd-ht[i]);
+  const path=new Set(); { let i=T.here; while(i>=0){ path.add(i); i=N[i].p; } }
+  N.forEach((o,i)=>{ if(o.p<0) return; const on=path.has(i)&&path.has(o.p);
+    g.strokeStyle=on?css("--accent"):"#555555"; g.lineWidth=on?2.4:1.2;
+    g.beginPath(); g.moveTo(X(depth[o.p]),y[o.p]); g.lineTo(X(depth[o.p]),y[i]); g.lineTo(X(depth[i]),y[i]); g.stroke(); });
+  g.font="11px "+css("--mono");
+  N.forEach((o,i)=>{ const x=X(depth[i]); evo.pts.push({x,y:y[i],i,shape:1});
+    if(o.t){ g.fillStyle=LINCOL[o.lin]||"#9ad0c2"; g.beginPath(); g.arc(x,y[i],4.5,0,7); g.fill();
+      g.strokeStyle="#333333"; g.setLineDash([2,3]); g.lineWidth=1; g.beginPath(); g.moveTo(x+7,y[i]); g.lineTo(X1+6,y[i]); g.stroke(); g.setLineDash([]);
+      g.fillStyle=i===T.here?css("--accent"):css("--ink"); g.font=(i===T.here?"600 ":"")+"12px "+css("--body");
+      let t=o.nm+" · "+o.org; const full=t, mw=w-X1-18; while(g.measureText(t).width>mw&&t.length>8) t=t.slice(0,-2); if(t.length<full.length) t=t.slice(0,-1)+"…"; g.fillText(t,X1+12,y[i]+4); }
+    else { g.fillStyle="#b0b0b0"; g.beginPath(); g.arc(x,y[i],3.2,0,7); g.fill();
+      if(o.tm!=null&&X1-x>40){ g.font="10.5px "+css("--mono"); g.fillStyle=css("--mute"); g.fillText("TM "+o.tm.toFixed(2),x+6,y[i]-5); } }
+    if(i===T.here){ g.strokeStyle="#fff"; g.lineWidth=2; g.beginPath(); g.arc(x,y[i],7.5,0,7); g.stroke(); } });
+  evo.shape=T;
+  const I=$("evoInfo"); I.textContent="";
+  const h3=document.createElement("h3"); h3.textContent="Look-alikes, not relatives";
+  const p1=document.createElement("div"); p1.className="mute"; p1.textContent=cur.name+" has no family tree, so this shows the "+T.n+" proteins whose shape matches it, grouped by how similar their shapes are. The branching points are not ancestors: nothing here says which came first. "+(T.group||"");
+  const p2=document.createElement("div"); p2.className="mute small"; p2.textContent="Click any name to load and play it.";
+  I.append(h3,p1,p2);
+}
+function shapeClick(ev){
+  const T=evo.shape; if(!T||!evo.pts.length) return false;
+  const r=$("evoTree").getBoundingClientRect(), mx=ev.clientX-r.left, my=ev.clientY-r.top;
+  let best=null,bd=1e9; for(const p of evo.pts){ const d=(p.x-mx)**2+(p.y-my)**2; if(d<bd){bd=d;best=p;} }
+  if(!best||bd>900) return false; const o=T.nodes[best.i]; if(!o.t) return false;
+  spSelect(o.k,true); return true;
+}
 function initEvo(){
   if(!AT||!AT.fams){ $("evoSec").hidden=true; return; }
   const sel=$("selFam"); const og1=document.createElement("optgroup"),og2=document.createElement("optgroup"); og1.label="Well-known families"; og2.label="Largest families in the atlas";
   for(const f of AT.fams) (f.show?og1:og2).append(new Option(f.title+" ("+f.n+")",f.key)); sel.append(og1,og2);
   sel.addEventListener("change",()=>{ if(sel.value) needFam(sel.value).then(F=>{evo.walk++;evoShow(F,cur&&cur.fam===F.key?cur.famNode:-1);$("evoMsg").textContent="";}).catch(()=>{$("evoMsg").textContent="That tree file could not be loaded.";}); });
-  $("evoTree").addEventListener("click",e=>{ if(!evo.F) return; const r=e.target.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top; let best=-1,bd=12; for(const q of evo.pts){ const d=q.tip&&x>q.x?Math.abs(q.y-y)+0.5:Math.hypot(q.x-x,q.y-y); if(d<bd){bd=d;best=q.i;} } if(best>=0){ audio(); evoLoad(best); } });
+  $("evoTree").addEventListener("click",e=>{ if(evo.shape&&shapeClick(e)) return; if(!evo.F) return; const r=e.target.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top; let best=-1,bd=12; for(const q of evo.pts){ const d=q.tip&&x>q.x?Math.abs(q.y-y)+0.5:Math.hypot(q.x-x,q.y-y); if(d<bd){bd=d;best=q.i;} } if(best>=0){ audio(); evoLoad(best); } });
   $("btnEvoUp").addEventListener("click",()=>{ if(evo.F&&evo.node>=0&&evo.F.nodes[evo.node].p>=0){ audio(); evoLoad(evo.F.nodes[evo.node].p); } else $("evoMsg").textContent="Select a protein or ancestor in the tree first."; });
   $("btnEvoWalk").addEventListener("click",()=>{
     if(!evo.F||evo.node<0){ $("evoMsg").textContent="Select a protein in the tree first."; return; }
