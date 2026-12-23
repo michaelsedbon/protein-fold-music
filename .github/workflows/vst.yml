@@ -1,0 +1,37 @@
+name: Build the plugin
+
+on:
+  push:
+    paths: [ 'vst/**', '.github/workflows/vst.yml' ]
+  workflow_dispatch:
+
+jobs:
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: >
+          cmake -B vst/build -S vst -G Xcode
+          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+
+      - name: Build
+        run: cmake --build vst/build --config Release -j 3
+
+      - name: Collect
+        run: |
+          mkdir -p out
+          cd vst/build/ProteinFoldMusic_artefacts/Release
+          ls -R . | head -50
+          [ -d VST3 ] && cp -R VST3/*.vst3 "$GITHUB_WORKSPACE/out/" || true
+          [ -d AU ] && cp -R AU/*.component "$GITHUB_WORKSPACE/out/" || true
+          [ -d Standalone ] && cp -R Standalone/*.app "$GITHUB_WORKSPACE/out/" || true
+          ls -la "$GITHUB_WORKSPACE/out"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: protein-fold-music-macos
+          path: out
+          if-no-files-found: error
