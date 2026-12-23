@@ -359,7 +359,7 @@ const PLDDT=p=>p>=90?"#3d7bf0":p>=70?"#65cbf3":p>=50?"#ffdb13":"#ff7d45";
 
 /* ---------- state ---------- */
 let LIB=[], cur=null;
-let S={scale:"Major pentatonic",root:0,order:Object.keys(ORDERS)[0],tempo:132,cut:8,sep:6,voices:3,rhythm:true,bass:true,wander:true,loop:true,color:"ss",spin:true,vol:70,id:"P08100",cls:"Human health",startLoop:[178,193]};
+let S={scale:"Major pentatonic",root:0,order:Object.keys(ORDERS)[0],tempo:132,cut:8,sep:6,voices:3,rhythm:true,bass:true,wander:true,loop:false,color:"ss",spin:true,vol:70,id:"P08100",cls:"Human health"};
 let offs=[];
 let aaIdx={}, pitch=[], events=[], startBeat=new Float32Array(1), total=0, partners=[], ncont=[], pMin=40, pMax=80;
 let region=null; // [first residue, last residue] to loop, or null for the whole chain
@@ -1278,7 +1278,6 @@ async function start(saved){
   }catch(e){ $("nowName").textContent="Structures could not be loaded"; $("nowTag").textContent="Load a .pdb or .cif file below to continue"; return; }
   if(!renderer){ build3d=()=>{}; mark3d=()=>{}; paintTube=()=>{}; recolorBase=()=>{}; }
   load(S.id,false);
-  if(!(saved&&saved.S)&&S.startLoop&&cur.n>=S.startLoop[1]) setRegion(S.startLoop[0]-1,S.startLoop[1]-1); // opening loop, first visit only
   requestAnimationFrame(frame);
   if(!renderer) setInterval(()=>{ if(!cur) return; if(playing&&ctx) pos=(ctx.currentTime-t0)/spb(); const i=resAt(Math.min(pos,total-0.001)); if(i!==lastRes){lastRes=i;onResidue(i);} drawAll(); },40);
 }
