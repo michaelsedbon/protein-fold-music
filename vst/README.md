@@ -18,17 +18,23 @@ audio device to set up.
 - Every control is a host parameter, so it saves with your set and can be
   automated or mapped to a controller.
 
-## Building it yourself
+## Building it on your Mac
 
-Needs CMake and a C++17 compiler. JUCE is downloaded automatically.
+Needs Apple's command line tools (`xcode-select --install`) and CMake
+(`brew install cmake`). JUCE is downloaded automatically.
 
-    cmake -B build -S . -DCMAKE_BUILD_TYPE=Release
-    cmake --build build --config Release
+    cd vst
+    ./build.sh
 
-The results land in `build/ProteinFoldMusic_artefacts/Release/`.
+That builds it and copies the VST3 and the Audio Unit into your plugin folders.
+Restart Live, rescan plugins, and it appears as *Protein Fold Music*.
 
-GitHub Actions builds a macOS universal binary on every push to this folder;
-download it from the run's artifacts.
+A plugin you build yourself is not quarantined, so macOS asks nothing. The first
+build downloads JUCE and takes a few minutes; later ones are quick.
+
+GitHub Actions compiles the plugin on Linux on every push, as a check that the
+code still builds. The macOS job there is a convenience and is often cancelled
+for want of a free Apple runner, which is why the script above exists.
 
 ## Regenerating the protein data
 
