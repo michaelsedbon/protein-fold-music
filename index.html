@@ -11,7 +11,7 @@
   color-scheme:dark;
   --bg:#000000; --panel:#000000; --panel2:#0b0b0b; --line:#2a2a2a;
   --ink:#ffffff; --mute:#8c8c8c; --accent:#ff2a1a; --accent-ink:#000000;
-  --helix:#ffe600; --strand:#00d5ff; --coil:#8a8a8a; --dis:#ff3bd4;
+  --helix:#ffe600; --strand:#00d5ff; --coil:#8a8a8a; --dis:#ff3bd4; --mut:#39ff88;
   --display:var(--mono);
   --body:var(--mono);
   --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -195,7 +195,7 @@ header p{max-width:62ch}
 .key.on span{color:#111}
 </style>
 <nav id="tabs" role="tablist" aria-label="Panels">
-<button role="tab" data-t="score">Score</button><button role="tab" data-t="mixSec">Synth and routing</button><button role="tab" data-t="spaceSec">Protein space</button><button role="tab" data-t="evoSec">Family tree</button><button role="tab" data-t="atlas">Fold library</button><button role="tab" data-t="cmpSec">Compare folds</button><button role="tab" data-t="about">About</button>
+<button role="tab" data-t="score">Score</button><button role="tab" data-t="mixSec">Synth and routing</button><button role="tab" data-t="spaceSec">Protein space</button><button role="tab" data-t="evoSec">Family tree</button><button role="tab" data-t="mutSec">Evolve</button><button role="tab" data-t="atlas">Fold library</button><button role="tab" data-t="cmpSec">Compare folds</button><button role="tab" data-t="about">About</button>
 </nav>
 <section class="panel" id="score">
   <div id="scoreHead">
@@ -360,6 +360,43 @@ header p{max-width:62ch}
 #own{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
 #ownMsg{font-size:13px}
 </style>
+<section class="panel" id="mutSec">
+  <div>
+    <h2>Evolve</h2>
+    <p class="mute small">Mutate the protein at random and keep only the changes evolution could have kept, then let a small population drift over generations and listen to the melody move. Every variant here is invented: it is a guess about what this protein tolerates, not a protein anyone has made or folded.</p>
+  </div>
+  <div id="mutBar">
+    <label class="f">Region<select id="selMutReg"><option value="loop">The looped segment</option><option value="all">The whole protein</option></select></label>
+    <label class="f">Mutations each generation<input type="range" id="rngMutN" min="1" max="8" value="2"><output id="outMutN">2</output></label>
+    <label class="f">How credible a change must be<select id="selMutStr"><option value="0">Anything plausible</option><option value="1" selected>Normal</option><option value="2">Strict</option><option value="3">Only what relatives show</option></select></label>
+    <label class="f">Selection<select id="selMutSel"><option value="pur">Purifying: keep what works</option><option value="drift">Neutral drift</option><option value="dir">Toward a relative</option><option value="mus">Musical: smoother melody</option></select></label>
+    <label class="f" id="mutTgtWrap" hidden>Toward<select id="selMutTgt"></select></label>
+    <label class="f">Population<input type="range" id="rngMutPop" min="1" max="12" value="6"><output id="outMutPop">6</output></label>
+    <label class="f">Most it may change<input type="range" id="rngMutMax" min="5" max="100" step="5" value="40"><output id="outMutMax">40%</output></label>
+  </div>
+  <div id="mutBar2">
+    <button class="btn primary" id="btnMutRun">Run 20 generations</button>
+    <button class="btn" id="btnMutStep">One generation</button>
+    <button class="btn" id="btnMutReset">Back to the original</button>
+    <button class="btn" id="btnMutKeep">Keep this variant</button>
+    <label class="c"><input type="checkbox" id="chkMutPlay" checked> Play each generation</label>
+    <span class="mute small" id="mutProf"></span>
+  </div>
+  <div id="mutGrid">
+    <div id="mutLeft">
+      <div id="mutHead" class="mute small">Generation 0: the protein as it is.</div>
+      <div id="mutLog"></div>
+    </div>
+    <div id="mutInfo">
+      <h3>What this position tolerates</h3>
+      <p class="mute small" id="mutTolMsg">Click a residue in the structure, or play, to see which amino acids could sit there.</p>
+      <div id="mutTol"></div>
+      <h3 style="margin-top:4px">Changes so far</h3>
+      <div id="mutList" class="mute small">None yet.</div>
+    </div>
+  </div>
+  <p class="mute small" id="mutNote">The screen uses three things: which residues the protein's relatives carry at the same position in the family alignment, how buried and what kind of structure the position is in, and ordinary amino-acid chemistry. None of this folds the variant, so a change that passes can still break the protein in reality.</p>
+</section>
 <section class="panel" id="atlas">
   <div>
     <h2>Explore fold space</h2>
@@ -474,13 +511,34 @@ a{color:var(--ink)}
 .tabhide{height:0!important;min-height:0!important;overflow:hidden!important;visibility:hidden;padding:0!important;border:0!important}
 .cmLegend{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .cmLegend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+#mutSec{padding:14px;display:flex;flex-direction:column;gap:12px}
+#mutBar,#mutBar2{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end}
+#mutGrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){#mutGrid{grid-template-columns:minmax(0,1fr)}}
+#mutLog{display:flex;flex-direction:column;gap:2px;max-height:360px;overflow:auto;margin-top:6px}
+.mgen{display:grid;grid-template-columns:62px 1fr 76px 62px;gap:8px;align-items:center;border:1px solid var(--line);padding:4px 8px;font-size:11.5px;text-align:left;background:#000}
+.mgen:hover{border-color:var(--mute)}
+.mgen[aria-current=true]{border-color:var(--ink)}
+.mgen b{font-weight:400;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mgen span{color:var(--mute);text-align:right}
+#mutInfo{border:1px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:8px;align-self:start;min-width:0}
+#mutTol{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.tol{border:1px solid var(--line);padding:4px 0;text-align:center;font-size:12px;min-width:0}
+.tol b{display:block;font-weight:400}
+.tol i{display:block;font-style:normal;font-size:9px;color:var(--mute)}
+.tol.ok{border-color:var(--mut);color:var(--mut)}
+.tol.now{background:#fff;color:#000;border-color:#fff}
+.tol.now i{color:#000}
+#mutList{display:flex;flex-wrap:wrap;gap:4px 10px;max-height:150px;overflow:auto}
+#mutNote{max-width:92ch}
 #xh,#xv{position:absolute;background:var(--accent);pointer-events:none;opacity:.85}
 #xh{left:0;right:0;height:1px}
 #xv{top:0;bottom:0;width:1px}
 </style>
 <script>
 (function(){const T=[...document.querySelectorAll("#tabs button")];
-window.showTab=function(id){if(id==="evoSec"&&typeof evoSync==="function"&&typeof cur!=="undefined"&&cur)try{evoSync();}catch(e){}T.forEach(b=>{const on=b.dataset.t===id,s=document.getElementById(b.dataset.t);b.setAttribute("aria-selected",on);if(s)s.classList.toggle("tabhide",!on);});dispatchEvent(new Event("resize"));};
+window.showTab=function(id){if(id==="mutSec"&&typeof mutSync==="function"&&typeof cur!=="undefined"&&cur)try{mutSync();}catch(e){}
+  if(id==="evoSec"&&typeof evoSync==="function"&&typeof cur!=="undefined"&&cur)try{evoSync();}catch(e){}T.forEach(b=>{const on=b.dataset.t===id,s=document.getElementById(b.dataset.t);b.setAttribute("aria-selected",on);if(s)s.classList.toggle("tabhide",!on);});dispatchEvent(new Event("resize"));};
 T.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.t)));showTab("score");})();
 </script>
 <style>
@@ -1038,12 +1096,13 @@ function recolorBase(){
   if(!cur||!baseCol) return; const P=cur;
   const ssc={H:css("--helix"),E:css("--strand"),C:css("--coil")};
   for(let i=0;i<P.n;i++){
-    const col=S.color==="ss"?(P.plddt[i]<70?css("--dis"):ssc[P.ss[i]]):S.color==="plddt"?PLDDT(P.plddt[i]):pitchHue(aaIdx[P.seq[i]]??10);
+    const col=(P.mutSet&&P.mutSet.has(i))?css("--mut"):S.color==="ss"?(P.plddt[i]<70?css("--dis"):ssc[P.ss[i]]):S.color==="plddt"?PLDDT(P.plddt[i]):pitchHue(aaIdx[P.seq[i]]??10);
     _c.set(col); baseCol[i*3]=_c.r;baseCol[i*3+1]=_c.g;baseCol[i*3+2]=_c.b;
   }
   const L=$("legend3d"); L.textContent="";
   const items=S.color==="ss"?[["Helix",css("--helix")],["Strand",css("--strand")],["Loop",css("--coil")],["Flexible or disordered (pLDDT under 70)",css("--dis")]]:
     S.color==="plddt"?[["Very high",PLDDT(95)],["Confident",PLDDT(80)],["Low",PLDDT(60)],["Very low: likely disordered",PLDDT(10)]]:[["Low note",pitchHue(0)],["Middle",pitchHue(10)],["High note",pitchHue(19)]];
+  if(P.mutSet&&P.mutSet.size) items.push(["Changed by you in Evolve",css("--mut")]);
   for(const [t,c] of items){const s=document.createElement("span"),d=document.createElement("i");d.style.background=c;s.append(d,t);L.append(s);}
   paintTube(true);
 }
@@ -1119,7 +1178,7 @@ function drawRoll(){
   for(let i=i0;i<=i1;i++){const x=X(startBeat[i]),ww=(startBeat[i+1]-startBeat[i])*PXB;
     g.fillStyle=P.plddt[i]<70?css("--dis"):ssc[P.ss[i]]; g.globalAlpha=0.85; g.fillRect(x+0.5,base+5,ww-1,P.ss[i]==="C"?3:7); g.globalAlpha=1;
     if(cmp&&cmp.res.a2b[i]>=0){const j=cmp.res.a2b[i];g.fillStyle=cmp.B.plddt[j]<70?css("--dis"):ssc[cmp.B.ss[j]];g.globalAlpha=0.85;g.fillRect(x+0.5,base+15,ww-1,cmp.B.ss[j]==="C"?3:6);g.globalAlpha=1;}
-    if(ww>9){g.fillStyle=css("--mute");g.fillText(P.seq[i],x+ww/2-3,h-8);} if((i+1)%10===0){g.fillStyle=css("--ink");g.fillText(String(i+1),x,h-0.5);}
+    if(ww>9){g.fillStyle=(P.mutSet&&P.mutSet.has(i))?css("--mut"):css("--mute");g.fillText(P.seq[i],x+ww/2-3,h-8);} if((i+1)%10===0){g.fillStyle=css("--ink");g.fillText(String(i+1),x,h-0.5);}
   }
   const cr=resAt(pos);
   for(const e of events){
@@ -1150,6 +1209,7 @@ function buildKeys(){
 }
 function onResidue(i){
   const P=cur; for(const a in keyEls) keyEls[a].className="key";
+  if(typeof mutTol==="function"&&mut.P0&&!$("mutSec").classList.contains("tabhide")) try{ mutTol(i); }catch(e){}
   for(const j of partners[i]||[]) keyEls[P.seq[j]]?.classList.add("co");
   keyEls[P.seq[i]]?.classList.add("on");
   const p=pitch[aaIdx[P.seq[i]]??10], ssn=P.plddt[i]<70?"disordered":{H:"helix",E:"strand",C:"loop"}[P.ss[i]];
@@ -1515,6 +1575,196 @@ function evoSync(){
   const me=cur; needFam(key).then(F=>{ if(cur!==me) return; let i=me.famNode; if(i==null){ i=F.nodes.findIndex(n=>n.t&&n.acc===me.id); if(i>=0){ me.fam=F.key; me.col=Array.from(b64(F.nodes[i].col,Uint16Array)); me.famNode=i; evo.cache[F.key+":"+i]=me; } }
     $("evoMsg").textContent=""; evoShow(F,i==null?-1:i); }).catch(()=>{ $("evoMsg").textContent="The tree file for this family could not be loaded."; });
 }
+/* ---------- evolving a protein: screen, population, generations ---------- */
+const BAA="ARNDCQEGHILKMFPSTWYV", bIdx={}; for(let i=0;i<20;i++) bIdx[BAA[i]]=i;
+const BL62="83224334233332354124"+"9421542412631233121"+"a51444511421254021"+"a1463310311343011"+"d101133132133223"+"962412541343232"+"92411521343122"+"a200211242211"+"c11323232261"+"86154123137"+"8264123235"+"931343122"+"94233335"+"a022573"+"b33012"+"85122"+"9224"+"f61"+"b3"+"8";
+function blosum(a,b){ let i=bIdx[a],j=bIdx[b]; if(i==null||j==null) return 0; if(i>j){const t=i;i=j;j=t;} return parseInt(BL62[i*20-i*(i-1)/2+(j-i)],16)-4; }
+const VOL={A:88.6,R:173.4,N:114.1,D:111.1,C:108.5,Q:143.8,E:138.4,G:60.1,H:153.2,I:166.7,L:166.7,K:168.6,M:162.9,F:189.9,P:112.7,S:89,T:116.1,W:227.8,Y:193.6,V:140};
+const KDH={A:1.8,R:-4.5,N:-3.5,D:-3.5,C:2.5,Q:-3.5,E:-3.5,G:-0.4,H:-3.2,I:4.5,L:3.8,K:-3.9,M:1.9,F:2.8,P:-1.6,S:-0.8,T:-0.7,W:-0.9,Y:-1.3,V:4.2};
+const BGF={A:.0777,R:.0527,N:.0336,D:.0586,C:.0169,Q:.0393,E:.0618,G:.0691,H:.0227,I:.0591,L:.0965,K:.0595,M:.0238,F:.0414,P:.0476,S:.0656,T:.0536,W:.0115,Y:.0292,V:.0670};
+const MTHR=[-1.7,-0.5,0.5,1.4];
+const mutProfs={};
+const mut={P0:null,prof:null,pop:[],gen:0,reg:null,log:[],timer:0,left:0,tgt:null,busy:false};
+
+function mutEnv(P){ // burial, tight turns and likely disulfides, from the coordinates
+  if(P.menv) return P.menv;
+  const n=P.n, bur=new Uint16Array(n), turn=new Uint8Array(n), ds=new Int16Array(n).fill(-1);
+  for(let i=0;i<n;i++){ let c=0; for(let j=0;j<n;j++){ if(Math.abs(i-j)<2) continue; if(dist(P.CB,i,j)<10) c++; } bur[i]=c;
+    if(i>0&&i<n-1&&dist(P.CA,i-1,i+1)<5.6) turn[i]=1; }
+  for(let i=0;i<n;i++) if(P.seq[i]==="C") for(let j=i+3;j<n;j++) if(P.seq[j]==="C"&&dist(P.CB,i,j)<4.8){ ds[i]=j; ds[j]=i; }
+  P.menv={bur,turn,ds}; return P.menv;
+}
+function profBits(i,aa){ // log-odds in bits that relatives carry aa at this position
+  const pr=mut.prof, P=mut.P0; if(!pr||!P.col||P.col[i]==null||bIdx[aa]==null) return null;
+  const pc=1.4, o=P.col[i]*20, f=((pr.cnt[o+bIdx[aa]]||0)+pc*BGF[aa])/((pr.m+pc)*BGF[aa]);
+  return Math.max(-5,Math.min(4,Math.log(f)/Math.LN2));
+}
+function credScore(seq,i,to){ // how credible a change at position i to residue "to" is
+  const P=mut.P0, from=seq[i]; if(to===from) return 0;
+  const E=mutEnv(P), b=profBits(i,to); let s=b==null?blosum(from,to)*0.55:b;
+  const deep=Math.max(0,Math.min(1,(E.bur[i]-14)/12)), flex=P.plddt[i]<70?0.3:1, x=P.ss[i];
+  let pen=deep*flex*0.33*Math.max(0,KDH[from]-KDH[to]);
+  pen+=deep*flex*(Math.max(0,VOL[to]-VOL[from])/55*1.3+Math.max(0,VOL[from]-VOL[to])/55*0.5);
+  if(to==="P") pen+=flex*(x==="H"?3.2:x==="E"?2.4:0.3);
+  if(to==="G"&&(x==="H"||x==="E")) pen+=flex*0.8;
+  if(from==="G"&&E.turn[i]) pen+=flex*1.6;
+  if(E.ds[i]>=0&&from==="C") pen+=2.6;
+  return s-pen;
+}
+function mutFit(seq,mode){
+  const P=mut.P0, r=mut.reg; let f=0;
+  for(let i=r[0];i<=r[1];i++){ const b=profBits(i,seq[i]); f+=b==null?blosum(P.seq[i],seq[i])*0.4:b; }
+  if(mode==="drift") return 0;
+  if(mode==="dir"&&mut.tgt){ let m=0; for(let i=r[0];i<=r[1];i++){ const j=mut.tgt.map[i]; if(j>=0&&mut.tgt.seq[j]===seq[i]) m++; } return f*0.3+m*1.6; }
+  if(mode==="mus"){ let sm=0; for(let i=r[0];i<r[1];i++){ const d=Math.abs((aaIdx[seq[i+1]]??10)-(aaIdx[seq[i]]??10)); sm+=d<=2?0.5:d>=6?-0.5:0; } return f*0.3+sm; }
+  return f;
+}
+function mutFocus(){ const r=mut.reg||[0,0]; return (lastRes>=r[0]&&lastRes<=r[1])?lastRes:Math.round((r[0]+r[1])/2); }
+function mutRegion(){ const n=cur?cur.n:1; return ($("selMutReg").value==="loop"&&region)?region.slice():[0,n-1]; }
+function mutMaxChanges(){ const r=mut.reg; return Math.max(1,Math.round((r[1]-r[0]+1)*(+$("rngMutMax").value)/100)); }
+function mutSeed(){ const P=mut.P0; return {seq:P.seq.split(""),muts:[],fit:0}; }
+function mutOne(v,thr){ // one accepted change, or null
+  const r=mut.reg, cap=mutMaxChanges();
+  for(let t=0;t<200;t++){
+    const i=r[0]+Math.floor(Math.random()*(r[1]-r[0]+1)), to=BAA[Math.floor(Math.random()*20)];
+    if(to===v.seq[i]) continue;
+    const back=to===mut.P0.seq[i];
+    if(!back&&v.muts.length>=cap&&!v.muts.some(m=>m.i===i)) continue;
+    if(credScore(v.seq,i,to)<thr) continue;
+    const from=v.seq[i]; v.seq[i]=to;
+    const had=v.muts.findIndex(m=>m.i===i);
+    if(back){ if(had>=0) v.muts.splice(had,1); }
+    else if(had>=0) v.muts[had]={i,from:mut.P0.seq[i],to,gen:mut.gen+1};
+    else v.muts.push({i,from,to,gen:mut.gen+1});
+    return {i,from,to};
+  }
+  return null;
+}
+function mutStep(doPlay){
+  if(!mut.P0||!cur) return;
+  const thr=MTHR[+$("selMutStr").value], k=+$("rngMutN").value, mode=$("selMutSel").value, popN=+$("rngMutPop").value;
+  if(!mut.pop.length) mut.pop=[mutSeed()];
+  while(mut.pop.length<popN) mut.pop.push({seq:mut.pop[0].seq.slice(),muts:mut.pop[0].muts.map(m=>({...m})),fit:0});
+  mut.pop.length=popN;
+  let made=0;
+  for(const v of mut.pop){ for(let q=0;q<k;q++) if(mutOne(v,thr)) made++; v.fit=mutFit(v.seq,mode); }
+  mut.gen++;
+  mut.pop.sort((a,b)=>b.fit-a.fit);
+  const keep=Math.max(1,Math.ceil(popN/2));
+  if(mode==="drift"){ for(let i=mut.pop.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [mut.pop[i],mut.pop[j]]=[mut.pop[j],mut.pop[i]]; } }
+  const surv=mut.pop.slice(0,keep);
+  mut.pop=surv.concat(Array.from({length:popN-keep},(_,i)=>({seq:surv[i%keep].seq.slice(),muts:surv[i%keep].muts.map(m=>({...m})),fit:surv[i%keep].fit})));
+  const best=mut.pop[0], P=mut.P0;
+  mut.log.push({gen:mut.gen,n:best.muts.length,fit:best.fit,made,seq:best.seq.join(""),muts:best.muts.map(m=>({...m})),
+    txt:best.muts.slice(-3).map(m=>(AA3[m.from]||m.from)+(m.i+1)+(AA3[m.to]||m.to)).join(" ")||"none accepted"});
+  mutLoad(best,doPlay);
+}
+function mutLoad(v,doPlay){
+  const P=mut.P0, Q=Object.assign({},P);
+  Q.seq=v.seq.join(""); Q.id=P.id+"#g"+mut.gen; Q.custom=true; Q.cls="Evolved"; Q.keepReg=true; Q.base=P;
+  Q.name=P.name+" · generation "+mut.gen;
+  Q.mutSet=new Set(v.muts.map(m=>m.i));
+  Q.note="An invented variant of "+P.name+": "+v.muts.length+" change"+(v.muts.length===1?"":"s")+" after "+mut.gen+" generation"+(mut.gen===1?"":"s")+", each one kept only because the screen judged it credible. Nobody has made or folded this protein, and its shape here is the original's.";
+  mut.busy=true; load(Q,false); mut.busy=false; mutUI();
+  if(doPlay&&!playing) play();
+}
+function mutRun(n){
+  mutStop(); if(!mut.P0) return;
+  mut.left=n; $("btnMutRun").textContent="Stop";
+  const tick=()=>{
+    if(mut.left--<=0){ mutStop(); return; }
+    mutStep($("chkMutPlay").checked&&mut.left===n-1);
+    const wait=($("chkMutPlay").checked&&playing)?Math.max(600,(S.loop&&region?(loopEnd()-loopBegin()):Math.min(total,16))*spb()*1000):420;
+    mut.timer=setTimeout(tick,wait);
+  };
+  tick();
+}
+function mutStop(){ if(mut.timer) clearTimeout(mut.timer); mut.timer=0; mut.left=0; $("btnMutRun").textContent="Run 20 generations"; }
+function mutUI(){
+  const L=$("mutLog"); L.textContent="";
+  const r=mut.reg||[0,0];
+  $("mutHead").textContent="Region: residues "+(r[0]+1)+" to "+(r[1]+1)+" ("+(r[1]-r[0]+1)+" of "+(mut.P0?mut.P0.n:0)+") · at most "+mutMaxChanges()+" changed";
+  for(const e of mut.log.slice().reverse().slice(0,120)){
+    const b=document.createElement("button"); b.className="mgen"; b.setAttribute("aria-current",String(e.gen===mut.gen));
+    const g=document.createElement("i"); g.style.fontStyle="normal"; g.textContent="GEN "+e.gen;
+    const t=document.createElement("b"); t.textContent=e.txt;
+    const id_=document.createElement("span"); id_.textContent=Math.round((1-e.n/(r[1]-r[0]+1))*100)+"% same";
+    const f=document.createElement("span"); f.textContent=e.fit.toFixed(1);
+    b.append(g,t,id_,f); b.title="Load this generation";
+    b.addEventListener("click",()=>{ mut.gen=e.gen; mutLoad({seq:e.seq.split(""),muts:e.muts},false); });
+    L.append(b);
+  }
+  const ml=$("mutList"); ml.textContent="";
+  const best=mut.log.length?mut.log[mut.log.length-1]:null;
+  if(!best||!best.muts.length) ml.textContent="None yet.";
+  else for(const m of best.muts){ const sp=document.createElement("span"); sp.style.color="var(--mut)"; sp.textContent=(AA3[m.from]||m.from)+" "+(m.i+1)+" → "+(AA3[m.to]||m.to); ml.append(sp); }
+}
+function mutTol(i){
+  const box=$("mutTol"); if(!mut.P0||!cur||i==null||i<0){ box.textContent=""; return; }
+  const P=mut.P0, seq=(cur.base?cur.seq:P.seq), thr=MTHR[+$("selMutStr").value], E=mutEnv(P);
+  box.textContent="";
+  if(i>=P.n){ box.textContent=""; return; }
+  const scored=BAA.split("").map(a=>({a,c:a===seq[i]?0:credScore(seq,i,a)}));
+  for(const o of scored){
+    const d=document.createElement("div"); d.className="tol"+(o.a===seq[i]?" now":(o.c>=thr?" ok":""));
+    const b=document.createElement("b"); b.textContent=o.a; const t=document.createElement("i"); t.textContent=o.a===seq[i]?"now":o.c.toFixed(1);
+    d.append(b,t); d.title=(AA3[o.a]||o.a)+(o.a===seq[i]?" is there now":(o.c>=thr?" would pass":" would be rejected"))+" (score "+o.c.toFixed(2)+")";
+    box.append(d);
+  }
+  const b_=profBits(i,seq[i]);
+  $("mutTolMsg").textContent="Residue "+(i+1)+" "+(AA3[seq[i]]||seq[i])+" · "+(P.ss[i]==="H"?"helix":P.ss[i]==="E"?"strand":"loop")+" · "+(E.bur[i]>=24?"deeply buried":E.bur[i]>=16?"partly buried":"on the surface")+(E.ds[i]>=0?" · pairs with Cys "+(E.ds[i]+1):"")+(b_==null?" · no family profile":" · relatives agree here"+(b_>1?" strongly":""));
+}
+function mutTargets(F){
+  const sel=$("selMutTgt"), P=mut.P0; sel.textContent=""; mut.tgt=null;
+  F.nodes.forEach((n,i)=>{ if(n.t&&n.acc!==P.id) sel.add(new Option(n.nm+" · "+n.org,String(i))); });
+  if(sel.options.length) mutPickTarget(F,+sel.value);
+  sel.onchange=()=>mutPickTarget(F,+sel.value);
+}
+function mutPickTarget(F,i){
+  const nd=F.nodes[i], P=mut.P0; if(!nd||!P.col) return;
+  const col=b64(nd.col,Uint16Array), inv=new Map(); col.forEach((c,k)=>inv.set(c,k));
+  mut.tgt={seq:nd.seq,name:nd.nm,map:P.col.map(c=>inv.has(c)?inv.get(c):-1)};
+}
+function mutSync(){
+  if(mut.busy||!cur) return;
+  const base=cur.base||cur, fresh=base!==mut.P0;
+  if(fresh){ mutStop(); mut.P0=base; mut.pop=[]; mut.gen=0; mut.log=[]; mut.prof=null; mut.tgt=null; }
+  mut.reg=mutRegion();
+  const P=mut.P0, key=P.fam||(AT&&AT.famOf?AT.famOf[P.id]:null);
+  $("mutProf").textContent=key?"Loading the family profile…":"No family tree for this protein, so changes are judged by chemistry and by the structure around each position.";
+  mutUI(); mutTol(mutFocus());
+  if(!key||typeof needFam!=="function") return;
+  needFam(key).then(F=>{
+    if(mut.P0!==P) return;
+    if(!P.col){ const k=F.nodes.findIndex(n=>n.t&&n.acc===P.id); if(k>=0){ P.col=Array.from(b64(F.nodes[k].col,Uint16Array)); P.fam=F.key; } }
+    if(!P.col){ $("mutProf").textContent="This protein is not a member of the tree for "+F.title+", so changes are judged by chemistry and structure only."; return; }
+    if(!mutProfs[F.key]){ const cnt=new Float32Array(F.ncol*20); let m=0;
+      for(const nd of F.nodes){ if(!nd.t) continue; const col=b64(nd.col,Uint16Array); m++;
+        for(let k=0;k<col.length;k++){ const a=bIdx[nd.seq[k]]; if(a!=null) cnt[col[k]*20+a]++; } }
+      mutProfs[F.key]={cnt,m,title:F.title}; }
+    mut.prof=mutProfs[F.key];
+    $("mutProf").textContent="Family profile: "+F.title+", "+mut.prof.m+" relatives.";
+    mutTargets(F); mutTol(mutFocus()); mutUI();
+  }).catch(()=>{ $("mutProf").textContent="The family file could not be loaded; changes are judged by chemistry and structure only."; });
+}
+function initMut(){
+  on("rngMutN","input",e=>$("outMutN").textContent=e.target.value);
+  on("rngMutPop","input",e=>$("outMutPop").textContent=e.target.value);
+  on("rngMutMax","input",e=>{ $("outMutMax").textContent=e.target.value+"%"; mutUI(); });
+  on("selMutReg","change",()=>{ mut.reg=mutRegion(); mutUI(); });
+  on("selMutStr","change",()=>mutTol(mutFocus()));
+  on("selMutSel","change",e=>{ $("mutTgtWrap").hidden=e.target.value!=="dir"; });
+  on("btnMutStep","click",()=>{ mutStop(); mut.reg=mutRegion(); mutStep($("chkMutPlay").checked); });
+  on("btnMutRun","click",()=>{ if(mut.timer){ mutStop(); return; } mut.reg=mutRegion(); mutRun(20); });
+  on("btnMutReset","click",()=>{ mutStop(); const P=mut.P0, r=region?region.slice():null; mut.pop=[]; mut.gen=0; mut.log=[]; if(P){ mut.busy=true; P.keepReg=true; load(P,false); P.keepReg=false; mut.busy=false; if(r&&!region) setRegion(r[0],r[1]); } mutUI(); mutTol(mutFocus()); });
+  on("btnMutKeep","click",()=>{
+    if(!cur||!cur.base){ $("mutProf").textContent="Run a generation first, then this keeps the variant in your library."; return; }
+    const Q=Object.assign({},cur); Q.id=cur.base.id+"-evolved-"+Date.now().toString(36); Q.cls="Yours"; Q.keepReg=false; Q.base=null;
+    Q.name=cur.base.name+" (evolved, "+cur.mutSet.size+" changes)";
+    LIB.push(Q); S.cls="Yours"; buildAtlas(); $("mutProf").textContent="Kept as “"+Q.name+"” in Your proteins, in the fold library.";
+  });
+  $("mutTgtWrap").hidden=true;
+}
 function initEvo(){
   if(!AT||!AT.fams){ $("evoSec").hidden=true; return; }
   const sel=$("selFam"); const og1=document.createElement("optgroup"),og2=document.createElement("optgroup"); og1.label="Well-known families"; og2.label="Largest families in the atlas";
@@ -1535,15 +1785,16 @@ function initEvo(){
 /* ---------- loading ---------- */
 function load(id,autoplay){
   const P=(id&&typeof id==="object")?id:(LIB.find(p=>p.id===id)||LIB[0]); if(!P) return;
-  const was=playing, prev=cur, prevRegion=region&&prev&&prev!==P&&S.keepLoop!==false?region.slice():null;
+  const was=playing, prev=cur, prevRegion=region&&prev&&prev!==P&&(S.keepLoop!==false||(P&&P.keepReg))?region.slice():null;
   cur=P; S.id=P.id; pos=0; lastRes=-1; viewStart=0; region=null; $("btnLoopClear").hidden=true; $("btnLoopSeg").textContent="Loop this segment";
   $("nowName").textContent=P.name; $("nowTag").textContent=P.cls+" · "+P.n+" aa"+(P.org?" · "+P.org:"");
   const a=$("nowLink"); if(P.custom){a.hidden=true;}else{a.hidden=false;a.href="https://alphafold.ebi.ac.uk/entry/"+encodeURIComponent(P.id);a.textContent="AF-"+P.id+"-F1 in AlphaFold DB";}
   $("note").textContent=P.note||"";
   clearCmp(); rank=null; $("cmpList").textContent=""; $("rankMsg").textContent="Rank every protein to fill this map. Click a dot or a row to compare."; fillCmp();
   compose(); build3d(); showStats();
-  if(prevRegion){ const m=carryLoop(prev,P,prevRegion); if(m){ setRegion(m[0],m[1]); $("loopInfo").textContent+=" · same segment as "+(prevRegion[0]+1)+" to "+(prevRegion[1]+1)+" in "+prev.name; } else { loopUI(); $("loopInfo").textContent+=" · the looped segment has no match in this protein, so the loop was cleared"; } }
-  onResidue(resAt(pos)); buildAtlas(); drawRank(); spSync(); evoSync(); drawScatter(); drawAll();
+  if(prevRegion&&P.keepReg){ setRegion(prevRegion[0],prevRegion[1]); }
+  else if(prevRegion){ const m=carryLoop(prev,P,prevRegion); if(m){ setRegion(m[0],m[1]); $("loopInfo").textContent+=" · same segment as "+(prevRegion[0]+1)+" to "+(prevRegion[1]+1)+" in "+prev.name; } else { loopUI(); $("loopInfo").textContent+=" · the looped segment has no match in this protein, so the loop was cleared"; } }
+  onResidue(resAt(pos)); buildAtlas(); drawRank(); spSync(); evoSync(); mutSync(); drawScatter(); drawAll();
   if(was&&autoplay){ play(); }
 }
 function carryLoop(A,B,reg){ // find in B the stretch that matches residues reg[0]..reg[1] of A
@@ -1681,6 +1932,15 @@ function buildMixer(){
 
 /* ---------- explainers ---------- */
 const HELP={
+  selMutReg:"Which part of the protein may change. The looped segment is the stretch you are looping now, so you hear the same bars evolve.",
+  rngMutN:"How many changes are attempted in each variant each generation. More means faster drift and a rougher result.",
+  selMutStr:"How credible a change must be to be accepted. Strict settings mostly allow what the protein's relatives already carry at that position; loose settings allow anything chemistry tolerates.",
+  selMutSel:"What decides which variants survive. Purifying keeps the ones that still look like a working member of the family. Neutral drift keeps them at random, so the melody wanders. Toward a relative pushes the segment to become another member of the family. Musical ignores biology and favours smoother melodies: artificial selection, your hand on the lever.",
+  selMutTgt:"The relative the segment is being pushed toward.",
+  rngMutPop:"How many variants evolve side by side. The best half survive each generation and are copied.",
+  rngMutMax:"The most of the region that may end up changed, as a share of its residues. A change back to the original residue is always allowed.",
+  chkMutPlay:"Plays the loop once for each generation, so you hear the melody move.",
+  btnMutKeep:"Saves the variant you are hearing into Your proteins in the fold library, so you can compare it with the original.",
   chkLoop:"Repeats playback instead of stopping at the end. With no loop range set, the whole protein repeats.",
   btnLoopSeg:"Loops only the piece of structure that is playing right now: one helix, one strand, one loop between them, or one disordered stretch.",
   selScale:"The set of notes the 20 amino acids are spread over. Pentatonic scales always sound consonant; chromatic uses every semitone and sounds the most tense.",
@@ -1914,7 +2174,7 @@ function frame(t){
 async function start(saved){
   if(saved&&saved.S) Object.assign(S,saved.S);
   if(!S.mix||!S.mix.t||S.mix.t.length!==5) S.mix=defaultMix();
-  fillControls(); buildMixer(); addHelp();
+  fillControls(); buildMixer(); initMut(); addHelp();
   try{ init3d(); }catch(e){ $("rdSub").textContent="3D view is not available in this browser."; renderer=null; }
   try{
     if(window.STRUCTURES) LIB=window.STRUCTURES.map(prep);
