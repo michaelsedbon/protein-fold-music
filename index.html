@@ -395,7 +395,29 @@ header p{max-width:62ch}
       <div id="mutList" class="mute small">None yet.</div>
     </div>
   </div>
-  <p class="mute small" id="mutNote">The screen uses three things: which residues the protein's relatives carry at the same position in the family alignment, how buried and what kind of structure the position is in, and ordinary amino-acid chemistry. None of this folds the variant, so a change that passes can still break the protein in reality.</p>
+  <details id="mutHow">
+    <summary>How the score on each tile is worked out</summary>
+    <div class="howBody">
+      <p>Every change is given one number, in <b>bits of evidence</b>. Zero means the change is no more likely than chance. Above zero, the evidence favours it; below zero, it argues against. The change is accepted when that number reaches the threshold set by <i>How credible a change must be</i>: anything plausible &minus;1.7, normal &minus;0.5, strict +0.5, only what relatives show +1.4.</p>
+      <p class="mute">score = evidence &minus; penalties</p>
+      <h3>Evidence: what relatives carry here</h3>
+      <p>The family tree for this protein gives an alignment, so every residue has a column shared with its relatives. The score is the base-2 logarithm of how often the family's living members carry the new residue in that column, against how often that residue appears in proteins generally. A pseudocount of 1.4 keeps a residue nobody happens to carry from being ruled out outright, and the result is held between &minus;5 and +4. A column where every relative agrees therefore punishes every other residue hard, and a column that varies freely allows almost anything.</p>
+      <p>Proteins with no family tree fall back to the BLOSUM62 substitution score for the pair of residues, scaled by 0.55. That is chemistry alone: it knows nothing about this position.</p>
+      <h3>Penalties: what the structure around the position allows</h3>
+      <p>Each penalty below is scaled by two things read from the structure already on screen. <b>Burial</b> is the number of C&beta; atoms within 10 &Aring;: under 14 counts as surface and switches the penalties off, 26 or more counts as fully buried. <b>Flexibility</b>: where AlphaFold confidence is below 70 the penalties drop to a third, because a disordered stretch tolerates nearly anything.</p>
+      <table class="howT">
+        <tr><th>What</th><th>When</th><th>Cost</th></tr>
+        <tr><td>Losing water-hating character in the core</td><td>Buried positions</td><td>0.33 per unit of hydropathy lost</td></tr>
+        <tr><td>Changing the volume in the core</td><td>Buried positions</td><td>1.3 per 55 &Aring;&sup3; added, 0.5 per 55 &Aring;&sup3; removed</td></tr>
+        <tr><td>Putting in a proline, which breaks the backbone's hydrogen bonding</td><td>Helix / strand / loop</td><td>3.2 / 2.4 / 0.3</td></tr>
+        <tr><td>Putting in a glycine, which lets the backbone flop</td><td>Helix or strand</td><td>0.8</td></tr>
+        <tr><td>Taking out a glycine at a tight turn (its two neighbours within 5.6 &Aring;)</td><td>Anywhere</td><td>1.6</td></tr>
+        <tr><td>Taking out a cysteine that probably forms a disulfide (C&beta; within 4.8 &Aring; of another cysteine)</td><td>Anywhere</td><td>2.6</td></tr>
+      </table>
+      <h3>What it cannot see</h3>
+      <p>It does not fold the variant, and the shape on screen stays the original's. It knows nothing about the protein's job: an active site, a binding partner, a ligand or a membrane will often be the real reason a position cannot change, and a residue conserved for those reasons is only caught here when the relatives happen to show it. Agreement among relatives is also not independent evidence, since they are related to each other, so a family of close cousins overstates its case. Treat a passing score as "this looks like something evolution has allowed", not as "this protein still works".</p>
+    </div>
+  </details>
 </section>
 <section class="panel" id="atlas">
   <div>
@@ -530,7 +552,21 @@ a{color:var(--ink)}
 .tol.now{background:#fff;color:#000;border-color:#fff}
 .tol.now i{color:#000}
 #mutList{display:flex;flex-wrap:wrap;gap:4px 10px;max-height:150px;overflow:auto}
-#mutNote{max-width:92ch}
+#mutHow{border-top:1px solid var(--line);padding-top:10px}
+#mutHow>summary{cursor:pointer;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);list-style:none}
+#mutHow>summary::-webkit-details-marker{display:none}
+#mutHow>summary::before{content:"+ ";}
+#mutHow[open]>summary::before{content:"\2212 ";}
+#mutHow>summary:hover{color:var(--ink)}
+.howBody{max-width:96ch;display:flex;flex-direction:column;gap:8px;padding-top:10px}
+.howBody p{font-size:12px;line-height:1.6}
+.howBody h3{margin:6px 0 0}
+.howT{border-collapse:collapse;font-size:11.5px;width:100%;max-width:92ch}
+.howT th:first-child,.howT td:first-child{width:52%}
+.howT th:nth-child(2),.howT td:nth-child(2){width:16%}
+.howT th{text-align:left;font-weight:400;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;padding:4px 10px 4px 0;border-bottom:1px solid var(--line)}
+.howT td{padding:5px 10px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.howT tr td:last-child{color:var(--mut);white-space:nowrap}
 #xh,#xv{position:absolute;background:var(--accent);pointer-events:none;opacity:.85}
 #xh{left:0;right:0;height:1px}
 #xv{top:0;bottom:0;width:1px}
