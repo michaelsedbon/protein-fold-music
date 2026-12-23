@@ -1659,7 +1659,7 @@ function evoSync(){
     const cv=$("evoTree"); cv.style.height="120px"; const [g,w,h]=fit(cv); g.clearRect(0,0,w,h);
     const a=AT.p&&AT.p.find(x=>x.id===cur.id), why=a&&a.cm?"It sits in a "+a.cm.charAt(0).toLowerCase()+a.cm.slice(1)+". Those are look-alikes by shape, which is not the same as a family tree.":"";
     $("evoMsg").textContent="No family tree has been built for "+cur.name+" yet.";
-    $("evoInfo").innerHTML=""; const d=document.createElement("div"); d.className="mute"; d.textContent="This tab always follows the protein that is loaded. "+cur.name+" has no tree yet: trees exist for 395 families, covering about two thirds of the atlas. "+why+" You can still browse another family from the list; loading a protein brings this tab back to that protein."; $("evoInfo").append(d); return; }
+    $("evoInfo").innerHTML=""; const d=document.createElement("div"); d.className="mute"; d.textContent="This tab always follows the protein that is loaded. "+cur.name+" has no tree yet: trees exist for 400 families, covering just under three quarters of the atlas. "+why+" You can still browse another family from the list; loading a protein brings this tab back to that protein."; $("evoInfo").append(d); return; }
   const me=cur; needFam(key).then(F=>{ if(cur!==me) return; let i=me.famNode; if(i==null){ i=F.nodes.findIndex(n=>n.t&&n.acc===me.id); if(i>=0){ me.fam=F.key; me.col=Array.from(b64(F.nodes[i].col,Uint16Array)); me.famNode=i; evo.cache[F.key+":"+i]=me; } }
     $("evoMsg").textContent=""; evoShow(F,i==null?-1:i); }).catch(()=>{ $("evoMsg").textContent="The tree file for this family could not be loaded."; });
 }
