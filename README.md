@@ -33,6 +33,12 @@ folder) and open the Pages URL.
   loosens, pitch drifts and reverb increases.
 - **Moving through the fold.** Sweep a cutting plane across the 3D view to play
   residues in spatial order, click a residue to jump there, or loop a segment.
+- **Family trees.** For 16 well-known families and the largest families in the
+  atlas: a phylogeny (MAFFT, IQ-TREE) with maximum-likelihood ancestral
+  sequences at every branching point. Tips and ancestors are both playable; an
+  ancestor borrows the shape of its closest living relative. With a loop set,
+  the same alignment columns keep playing as you move through the tree.
+- **Explainers.** A "?" beside every control says what it does.
 - **Looping.** Loop the whole chain, one structural element, or any residue
   range: type the range, set start and end at the playhead, drag the loop's
   edges, step segment by segment, halve or double it. "Snap to whole bars"
@@ -64,6 +70,30 @@ folder) and open the Pages URL.
   with optional MIDI clock, start and stop so a DAW follows the tempo
   and transport. Use a virtual or network MIDI port (IAC or Network Session on
   macOS, loopMIDI or rtpMIDI on Windows).
+
+## Use it with Ableton Live like a plugin
+
+A browser page cannot be a real VST, but it can behave like one: Live drives the
+transport, and the app returns both its MIDI and its own sound.
+
+1. **Two MIDI buses.** In Audio MIDI Setup → MIDI Studio → IAC Driver, tick
+   "Device is online" and add a second bus. Use Bus 1 for notes going to Live
+   and Bus 2 for Live's clock coming back.
+2. **Notes into Live.** In the app: Connect MIDI out → Send notes to → IAC Bus 1.
+   In Live's MIDI settings turn Track on for the IAC Bus 1 input. Melody,
+   chords, bass and second protein arrive on channels 1 to 4, drums on 10.
+3. **Live drives the transport.** In Live's MIDI settings turn Sync on for the
+   IAC Bus 2 *output*. In the app: Follow transport from → IAC Bus 2. Live's
+   play, stop, tempo and song position now control the app. Leave "Send tempo
+   clock" off in this setup.
+4. **Sound into Live.** Install a virtual audio device such as BlackHole. In the
+   app: List audio outputs → Send sound to → BlackHole. In Live, create an audio
+   track with BlackHole as its input (Live's audio input device must be
+   BlackHole or an aggregate device that includes it) and set Monitor to In.
+
+Set each voice's Out in the mixer to "Synth + MIDI" to send both, or choose per
+voice. These controls only appear when the page is opened directly in Chrome or
+Edge, not inside Claude.
 
 ## Files
 

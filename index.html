@@ -41,6 +41,10 @@ input[type=checkbox]{accent-color:var(--accent)}
 label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute)}
 label.c{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink)}
 label.f output{color:var(--ink);font-family:var(--mono)}
+.q{width:17px;height:17px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 11px/1 var(--body);padding:0;flex:none;cursor:help;margin-left:-6px;align-self:center}
+.q:hover{color:var(--ink);border-color:var(--mute)}
+.row .q{margin-left:4px;width:14px;height:14px;font-size:9px;vertical-align:1px}
+#helpPop{position:absolute;z-index:60;max-width:300px;background:#0d0f15;border:1px solid var(--mute);border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.45;color:var(--ink);box-shadow:0 6px 24px rgba(0,0,0,.5)}
 canvas{display:block;max-width:100%}
 </style>
 </head>
@@ -105,7 +109,12 @@ header p{max-width:62ch}
     <label class="f">Send notes to<select id="selMidi" disabled><option value="">Off</option></select></label>
     <span style="display:flex;flex-direction:column;gap:3px">
     <label class="c"><input type="checkbox" id="chkMidiMute"> Mute built-in sound</label>
-    <label class="c" title="Sends MIDI clock, start and stop so the receiving software follows this tempo"><input type="checkbox" id="chkMidiClock"> Send tempo clock</label>
+    <label class="c"><input type="checkbox" id="chkMidiClock"> Send tempo clock</label>
+    </span>
+    <label class="f">Follow transport from<select id="selMidiIn" disabled><option value="">Off</option></select></label>
+    <span id="audioGrp" hidden style="display:flex;gap:8px;align-items:flex-end">
+      <button class="btn" id="btnAudioOut">List audio outputs</button>
+      <label class="f">Send sound to<select id="selAudioOut" disabled><option value="">System default</option></select></label>
     </span>
   </div>
   <div class="grp" style="margin-left:auto;flex-direction:column;align-items:flex-end;gap:3px">
@@ -204,7 +213,8 @@ header p{max-width:62ch}
     <button class="btn" id="btnLoopNext" title="Move the loop to the next helix, strand or loop">Segment ▶</button>
     <button class="btn" id="btnLoopHalf" title="Halve the loop length">÷2</button>
     <button class="btn" id="btnLoopDouble" title="Double the loop length">×2</button>
-    <label class="c" title="Pads the loop with silence up to the next whole 4-beat bar, so it stays lined up with clips in a DAW"><input type="checkbox" id="chkSnap"> Snap to whole bars</label>
+    <label class="c"><input type="checkbox" id="chkSnap"> Snap to whole bars</label>
+    <label class="c"><input type="checkbox" id="chkKeepLoop" checked> Keep this segment when switching protein</label>
     <span class="mute small" id="loopInfo"></span>
   </div>
   <canvas id="over" aria-label="Whole-chain overview"></canvas>
@@ -294,6 +304,35 @@ header p{max-width:62ch}
   <div id="spLegend"></div>
   <div id="spFind"></div>
   <ul class="mute small" id="spNotes"></ul>
+</section>
+
+<style>
+#evoSec{padding:14px;display:flex;flex-direction:column;gap:12px}
+#evoBar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end}
+#evoGrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){#evoGrid{grid-template-columns:minmax(0,1fr)}}
+#evoWrap{background:#0d0f15;border-radius:8px;max-height:640px;overflow:auto}
+#evoTree{width:100%;cursor:pointer}
+#evoInfo{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;font-size:13.5px;align-self:start}
+#evoInfo h3{font:700 16px/1.25 var(--display);margin:0}
+#evoInfo .list{display:flex;flex-direction:column;gap:4px;max-height:260px;overflow:auto}
+</style>
+<section class="panel" id="evoSec">
+  <div>
+    <h2>Family tree</h2>
+    <p class="mute small" style="max-width:92ch">How one protein family diversified. The tips on the right are proteins alive today. Every branching point is an ancestor that no longer exists: its sequence is inferred from its descendants, and its shape is borrowed from the closest living relative. Click a tip or a branching point to load and play it. With a loop set, the same stretch keeps playing as you move, so you can hear one piece of the protein change through time.</p>
+  </div>
+  <div id="evoBar">
+    <label class="f">Family<select id="selFam"><option value="">Choose a family</option></select></label>
+    <button class="btn" id="btnEvoUp">Step back to the ancestor</button>
+    <button class="btn" id="btnEvoWalk">Walk from the oldest ancestor to here</button>
+    <span class="mute small" id="evoMsg"></span>
+  </div>
+  <div id="evoGrid">
+    <div id="evoWrap"><canvas id="evoTree"></canvas></div>
+    <div id="evoInfo"><span class="mute">Load a protein that belongs to one of these families, or choose a family, to see its tree.</span></div>
+  </div>
+  <p class="mute small" style="max-width:92ch">Living proteins are cousins, not ancestors of one another. What is older or younger here are the branching points: the path from a protein back to the left edge lists its ancestors, oldest last, and everything to the right of a branching point descends from it. Trees were built with MAFFT and IQ-TREE (LG+G4) and rooted at the midpoint, so the position of the oldest ancestor is approximate. The drawing shows the branching order only; branch lengths are not to scale. Ancestral residues the method is unsure about play with the same drifting sound as disordered regions.</p>
 </section>
 
 <style>
@@ -607,12 +646,13 @@ const midiOK=!!navigator.requestMIDIAccess&&window.top===window.self;
 let clkT=0, clkRun=false; // MIDI clock: 24 pulses per beat, scheduled slightly ahead
 const toMs=t=>performance.now()+Math.max(0,t-ctx.currentTime)*1000;
 function midiPanic(){ if(!midiOut) return; try{ midiOut.clear&&midiOut.clear(); for(const ch of [0,1,2,3,9]) midiOut.send([0xB0|ch,123,0]); if(clkRun){midiOut.send([0xFC]);clkRun=false;} }catch(e){} }
-function clockStart(at){ if(!midiOut||!S.midiClock) return; try{ midiOut.send([pos<0.01||(region&&Math.abs(pos-loopBegin())<0.01)?0xFA:0xFB],toMs(at)); clkT=at; clkRun=true; }catch(e){} }
+function clockStart(at){ if(!midiOut||!S.midiClock||midiIn) return; try{ midiOut.send([pos<0.01||(region&&Math.abs(pos-loopBegin())<0.01)?0xFA:0xFB],toMs(at)); clkT=at; clkRun=true; }catch(e){} }
 function clockTick(now,s){ if(!clkRun||!midiOut) return; try{ while(clkT<now+0.2){ midiOut.send([0xF8],toMs(clkT)); clkT+=s/24; } }catch(e){} }
 function fillPorts(){
   const sel=$("selMidi"), keep=sel.value; sel.textContent=""; sel.add(new Option("Off",""));
   for(const o of midiAccess.outputs.values()) sel.add(new Option(o.name||o.id,o.id));
   sel.disabled=false; sel.value=[...sel.options].some(o=>o.value===keep)?keep:""; midiOut=midiAccess.outputs.get(sel.value)||null;
+  const si=$("selMidiIn"), ki=si.value; si.textContent=""; si.add(new Option("Off","")); for(const o of midiAccess.inputs.values()) si.add(new Option(o.name||o.id,o.id)); si.disabled=false; si.value=[...si.options].some(o=>o.value===ki)?ki:"";
   $("midiMsg").textContent=midiAccess.outputs.size?"Melody on channel 1, chords 2, bass 3, second protein 4, drums 10.":"No MIDI ports found. Create one (IAC, loopMIDI or a network session) and it will appear here.";
 }
 function voice(midi,t,dur,vel,tr,dis){
@@ -649,7 +689,7 @@ const spb=()=>60/S.tempo;
 function resync(){ preWrap=false; if(ctx&&playing) t0=ctx.currentTime-pos*spb(); evPtr=0; while(evPtr<events.length&&events[evPtr].b<pos-0.01) evPtr++; }
 function tick(){
   if(!playing) return;
-  const now=ctx.currentTime, s=spb(); clockTick(now,s); pos=livePos();
+  const now=ctx.currentTime, s=spb(); clockTick(now,s); extLock(now,s); pos=livePos();
   const emit=lim=>{ while(evPtr<events.length&&events[evPtr].b<lim){ const e=events[evPtr++]; voice(e.p,Math.max(now,t0+e.b*s),e.d*s,e.v,e.tr,e.dis); } };
   let sp=(now-t0)/s, horizon=sp+0.18/s;
   if(!S.loop){ emit(horizon); if(sp>=total+0.5) stop(false); return; }
@@ -899,10 +939,10 @@ function showStats(){
 /* ---------- atlas ---------- */
 function buildAtlas(){
   const C=$("chips"); C.textContent="";
-  for(const c of ["All",...CLASSES.filter(c=>LIB.some(p=>inCls(p,c)))]){
+  for(const c of ["All",...CLASSES.filter(c=>LIB.some(p=>inCls(p,c))||(AT&&AT.lineages.includes(c)))]){
     const b=document.createElement("button"); b.className="chip"; b.setAttribute("aria-pressed",String(S.cls===c));
     if(c==="All") b.title="The 61 hand-picked proteins"; if(c==="All"){b.append("Hand-picked");} else {const d=document.createElement("i");d.style.background=CLASSCOL[CLASSES.indexOf(c)];b.append(d);b.append(c);}
-    b.addEventListener("click",()=>{S.cls=c;buildAtlas();drawScatter();}); C.append(b);
+    b.addEventListener("click",()=>{ S.cls=c; const go=()=>{buildAtlas();drawScatter();fillCmp();}; if(AT&&AT.lineages.includes(c)&&c!=="Curated set"){ buildAtlas(); ensureLineage(c,go); } else go(); }); C.append(b);
   }
   const G=$("cards"); G.textContent="";
   for(const P of LIB){
@@ -1088,16 +1128,24 @@ function drawRank(){
 function rankPick(ev){const r=$("cmpPlot").getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let best=null,bd=14;for(const q of rankPts){const d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;best=q;}}return best;}
 
 /* ---------- protein space: 3D atlas ---------- */
-const LINCOL={"Bacteria":"#39a9ff","Archaea":"#ff5d8f","Plants":"#7bd35a","Fungi":"#c9a26b","Insects":"#ffc93c","Vertebrates":"#b592f0","Other animals":"#ff8c42","Curated set":"#e9e6df"};
+const LINCOL={"Bacteria":"#39a9ff","Archaea":"#ff5d8f","Plants":"#7bd35a","Fungi":"#c9a26b","Insects":"#ffc93c","Vertebrates":"#b592f0","Other animals":"#ff8c42","Curated set":"#e9e6df","Other eukaryotes":"#9ad0c2","Viruses":"#b8b8b8"};
 const RANGECOL={...LINCOL,"Animals":"#ff6f61","Eukaryotes":"#9ad0c2","Prokaryotes":"#5f8dd3","Widespread":"#7d839b","Unassigned":"#474c61"};
 const SSCCOL={"Mostly helix":"#e36f9c","Mostly sheet":"#5cc8c0","Helix and sheet":"#b592f0","Little regular structure":"#7d839b"};
 let AT=null; const sp={off:new Set(),sel:-1,hover:-1}; const LN=l=>l==="Curated set"?"Hand-picked":l;
 function b64(s,T){const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new T(u.buffer);}
-function atlasEntry(k){
+const chunkOf=l=>"atlas/"+l.toLowerCase().replace(/[^a-z]+/g,"-")+".js";
+function needChunk(lin){ return window.ATLAS_COORDS&&ATLAS_COORDS[lin]?Promise.resolve():loadScript(chunkOf(lin)); }
+function atlasEntry(k){ // needs the lineage's coordinate file to be loaded already (see withAtlas)
   const a=AT.p[k]; if(a.P) return a.P;
   if(a.cur){ a.P=LIB.find(p=>p.id===a.cur)||null; if(a.P) return a.P; }
-  a.P=prep({id:a.id,name:a.name,cls:a.lin,org:a.org,atlasK:k,note:a.fam||"",seq:a.seq,plddt:Array.from(b64(a.pl,Uint8Array)),ca:b64(a.ca,Int16Array),cb:b64(a.cb,Int16Array)});
+  const c=a.seq?[a.seq,a.pl,a.ca,a.cb]:(window.ATLAS_COORDS&&ATLAS_COORDS[a.lin]||{})[a.id]; if(!c) return null;
+  a.P=prep({id:a.id,name:a.name,cls:a.lin,org:a.org,atlasK:k,note:a.fam||"",seq:c[0],plddt:Array.from(b64(c[1],Uint8Array)),ca:b64(c[2],Int16Array),cb:b64(c[3],Int16Array)});
   if(!LIB.includes(a.P)) LIB.push(a.P); return a.P;
+}
+function withAtlas(k,cb){ const a=AT.p[k]; if(a.P||a.cur||a.seq) return cb(atlasEntry(k)); needChunk(a.lin).then(()=>cb(atlasEntry(k))).catch(()=>{ $("spLead").textContent="The coordinate file for "+a.lin+" could not be loaded."; }); }
+function ensureLineage(lin,done){ // prepare every atlas protein of one lineage, a few at a time
+  if(!AT) return done(); (AT.p.some(a=>a.lin===lin&&!a.seq&&!a.cur&&!a.P)?needChunk(lin):Promise.resolve()).then(()=>{ const ks=AT.p.map((a,k)=>a.lin===lin&&!a.P?k:-1).filter(k=>k>=0); let q=0;
+    const some=()=>{ const t=performance.now(); while(q<ks.length&&performance.now()-t<16) atlasEntry(ks[q++]); if(q<ks.length){ $("cards").textContent="Preparing "+lin+": "+q+" of "+ks.length+"…"; setTimeout(some,10); } else done(); }; some(); }).catch(()=>done());
 }
 const ramp=t=>{const s=[[72,92,170],[40,140,160],[80,195,110],[190,222,60],[255,236,90]],x=Math.max(0,Math.min(1,t))*4,i=Math.min(3,Math.floor(x)),f=x-i;return "rgb("+s[i].map((v,k)=>Math.round(v+(s[i+1][k]-v)*f)).join(",")+")";};
 function spRange(key){const v=AT.p.map(a=>a[key]).filter(Number.isFinite).sort((a,b)=>a-b);return [v[Math.floor(v.length*0.02)],v[Math.floor(v.length*0.98)]];}
@@ -1142,7 +1190,7 @@ function spMark(k){
   const a=AT.p[k]; sp.halo.position.set(a.x,a.y,a.z); const arr=sp.lines.geometry.attributes.position.array; a.nb.forEach(([j],q)=>{const b=AT.p[j];arr.set([a.x,a.y,a.z,b.x,b.y,b.z],q*6);});
   sp.lines.geometry.setDrawRange(0,a.nb.length*2); sp.lines.geometry.attributes.position.needsUpdate=true;
 }
-function spSelect(k,loadIt){ spMark(k); spInfo(k); if(loadIt){ const P=atlasEntry(k); if(P&&P!==cur) load(P.id,true); } }
+function spSelect(k,loadIt){ spMark(k); spInfo(k); if(loadIt) withAtlas(k,P=>{ if(P&&P!==cur) load(P,true); }); }
 function spPick(ev){
   const r=sp.renderer.domElement.getBoundingClientRect(),mx=ev.clientX-r.left,my=ev.clientY-r.top,v=new THREE.Vector3(); let best=-1,bd=11,bz=9;
   AT.p.forEach((a,k)=>{ if(!a.ok) return; v.set(a.x,a.y,a.z).project(sp.camera); if(v.z>1) return; const d=Math.hypot((v.x+1)/2*r.width-mx,(1-v.y)/2*r.height-my); if(d<bd&&(d<bd-3||v.z<bz)){bd=d;bz=v.z;best=k;} });
@@ -1174,21 +1222,100 @@ function initSpace(){
   const F=$("spFind"); for(const blk of AT.find){ const d=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p"),l=document.createElement("div"); h.textContent=blk.title; p.className="mute small"; p.textContent=blk.text; l.className="list"; for(const [k,x] of blk.rows) l.append(spRow(k,x)); d.append(h,p,l); F.append(d); }
   const NL=$("spNotes"); for(const t of AT.meta.notes){const li=document.createElement("li");li.textContent=t;NL.append(li);}
   spPaint();
-  let pk=0; const some=()=>{ const t=performance.now(); while(pk<AT.p.length&&performance.now()-t<14) atlasEntry(pk++); if(pk<AT.p.length) setTimeout(some,40); else { buildAtlas(); drawScatter(); fillCmp(); if(cur) spSync(); } }; setTimeout(some,600);
+  buildAtlas(); if(cur) spSync();
 }
 function spSync(){ if(!AT||!sp.pts||!cur) return; const k=AT.p.findIndex(a=>a.id===cur.id||a.cur===cur.id); if(k>=0){ if(k!==sp.sel){spMark(k);spInfo(k);} } else spMark(-1); }
 function spFrame(){ if(!sp.renderer) return; sp.controls.autoRotate=$("chkSpSpin").checked&&!matchMedia("(prefers-reduced-motion:reduce)").matches; sp.controls.update(); if(sp.halo.visible){const s=20+3*Math.sin(performance.now()/260);sp.halo.scale.set(s,s,1);} sp.renderer.render(sp.scene,sp.camera); }
 
+/* ---------- family trees ---------- */
+const evo={F:null,node:-1,cache:{},pts:[],walk:0};
+function loadScript(src){ return loadScript.c[src]||(loadScript.c[src]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=()=>ok();s.onerror=()=>{delete loadScript.c[src];no(new Error("could not load "+src));};document.head.append(s);})); } loadScript.c={};
+function needFam(key){ return window.FAMILIES&&FAMILIES[key]?Promise.resolve(FAMILIES[key]):loadScript("families/"+key+".js").then(()=>FAMILIES[key]); }
+function famNode(F,i){
+  const ck=F.key+":"+i; if(evo.cache[ck]) return evo.cache[ck]; const nd=F.nodes[i]; let P;
+  if(nd.t){ P=LIB.find(p=>p.id===nd.acc&&p.atlasK==null)||{id:nd.acc,name:nd.nm,cls:"Family tree",org:nd.org,note:"A living member of the family: "+F.title+".",seq:nd.seq,plddt:Array.from(b64(nd.pl,Uint8Array)),ca:b64(nd.ca,Int16Array),cb:b64(nd.cb,Int16Array)}; }
+  else {
+    const T=F.nodes[nd.tpl],tr=b64(nd.tr,Uint16Array),tca=b64(T.ca,Int16Array),tcb=b64(T.cb,Int16Array),tpl=b64(T.pl,Uint8Array),post=b64(nd.post,Uint8Array),n=tr.length,ca=new Int16Array(n*3),cb=new Int16Array(n*3),pl=[];
+    for(let k=0;k<n;k++){const j=tr[k];for(let q=0;q<3;q++){ca[k*3+q]=tca[j*3+q];cb[k*3+q]=tcb[j*3+q];}pl.push(Math.min(tpl[j],post[k]));}
+    P={id:F.key+":anc"+i,custom:true,name:nd.p<0?"Oldest inferred ancestor of the family":"Inferred ancestor ("+nd.tx+")",cls:"Family tree",org:"inferred, no longer exists",
+      note:"Reconstructed ancestor of "+nd.nd+" living proteins in the family "+F.title+". Mean confidence of the inferred residues "+Math.round(nd.mp*100)+"%. Shape borrowed from "+T.nm+" ("+T.org+")"+(nd.drop?"; "+nd.drop+" inferred residues with no place in that shape were left out":"")+".",seq:nd.seq,plddt:pl,ca,cb};
+  }
+  if(!P.CA) P=prep(P); P.fam=F.key; P.col=Array.from(b64(nd.col,Uint16Array)); P.famNode=i; evo.cache[ck]=P; return P;
+}
+function evoPath(i){ const out=[]; while(i>=0){ out.push(i); i=evo.F.nodes[i].p; } return out; }
+function evoShow(F,node){
+  evo.F=F; evo.node=node; $("selFam").value=F.key; const N=F.nodes, cv=$("evoTree"), tips=N.filter(n=>n.t).length, H=Math.max(260,tips*19+26); cv.style.height=H+"px";
+  const [g,w,h]=fit(cv); g.clearRect(0,0,w,h);
+  const depth=new Float32Array(N.length), y=new Float32Array(N.length); let k=0,maxd=0; N.forEach((n,i)=>{depth[i]=n.p<0?0:depth[n.p]+n.l; if(depth[i]>maxd)maxd=depth[i];});
+  N.forEach((n,i)=>{ if(n.t) y[i]=14+(k++)*19+6; }); for(let i=N.length-1;i>=0;i--) if(!N[i].t){ let s=0,c=0; N.forEach((m,j)=>{ if(m.p===i){s+=y[j];c++;} }); y[i]=c?s/c:0; }
+  const ht=new Float32Array(N.length); for(let i=N.length-1;i>0;i--) if(ht[N[i].p]<ht[i]+1) ht[N[i].p]=ht[i]+1; // tips aligned on the right: easier to read and click than true branch lengths
+  for(let i=0;i<N.length;i++) depth[i]=ht[0]-ht[i]; maxd=ht[0];
+  const X0=14,X1=w*0.5,X=d=>X0+d/(maxd||1)*(X1-X0), path=new Set(node>=0?evoPath(node):[]), under=new Set();
+  if(node>=0&&!N[node].t) N.forEach((n,i)=>{ let j=i; while(j>=0){ if(j===node){under.add(i);break;} j=N[j].p; } });
+  evo.pts=[];
+  N.forEach((n,i)=>{ if(n.p<0) return; const on=path.has(i)&&path.has(n.p); g.strokeStyle=on?css("--accent"):under.has(i)?"#c9cde0":"#565c75"; g.lineWidth=on?2.4:1.2; g.beginPath(); g.moveTo(X(depth[n.p]),y[n.p]); g.lineTo(X(depth[n.p]),y[i]); g.lineTo(X(depth[i]),y[i]); g.stroke(); });
+  g.font="11px "+css("--mono");
+  N.forEach((n,i)=>{
+    const x=X(depth[i]); evo.pts.push({i,x,y:y[i],tip:n.t});
+    if(n.t){ g.fillStyle=LINCOL[n.lin]||"#9ad0c2"; g.beginPath(); g.arc(x,y[i],4.5,0,7); g.fill(); g.strokeStyle="#333a52"; g.setLineDash([2,3]); g.lineWidth=1; g.beginPath(); g.moveTo(x+7,y[i]); g.lineTo(X1+6,y[i]); g.stroke(); g.setLineDash([]);
+      g.fillStyle=i===node?css("--accent"):css("--ink"); g.font=(i===node?"600 ":"")+"12px "+css("--body"); let t=n.nm+" · "+n.org; const mw=w-X1-18; while(g.measureText(t).width>mw&&t.length>8) t=t.slice(0,-2); if(t.length<(n.nm+" · "+n.org).length) t+="…"; g.fillText(t,X1+12,y[i]+4); }
+    else { g.fillStyle=path.has(i)?css("--accent"):"#aab0c8"; g.beginPath(); g.arc(x,y[i],i===node?6:3.6,0,7); g.fill();
+      if((n.p<0||N[n.p].tx!==n.tx)&&X1-x>g.measureText(n.tx).width*0.95+14){ g.font="10.5px "+css("--mono"); g.fillStyle=css("--mute"); g.fillText(n.tx,x+6,y[i]-5); } }
+    if(i===node){ g.strokeStyle="#fff"; g.lineWidth=2; g.beginPath(); g.arc(x,y[i],n.t?7.5:8.5,0,7); g.stroke(); }
+  });
+  const I=$("evoInfo"); I.textContent=""; const h3=document.createElement("h3"),p=document.createElement("div"); I.append(h3,p);
+  if(node<0){ h3.textContent=F.title; p.className="mute"; p.textContent=F.n+" living proteins and "+(N.length-F.n)+" inferred ancestors. Click any tip or branching point."; return; }
+  const n=N[node], mk=(j,txt)=>{const b=document.createElement("button");b.className="sprow";const nm=document.createElement("b");nm.textContent=txt;const s=document.createElement("span");s.textContent=N[j].t?(N[j].lin||""):Math.round(N[j].mp*100)+"% sure";b.append(nm,s);b.addEventListener("click",()=>evoLoad(j));return b;};
+  h3.textContent=n.t?n.nm:(n.p<0?"Oldest inferred ancestor":"Inferred ancestor: "+n.tx);
+  p.textContent=n.t?n.org+" · alive today · "+n.seq.length+" residues":"No longer exists. Common ancestor of "+n.nd+" of the living proteins shown. "+n.seq.length+" residues inferred, "+Math.round(n.mp*100)+"% mean confidence. Shape borrowed from "+N[n.tpl].nm+".";
+  const anc=evoPath(node).slice(1); if(anc.length){ const t=document.createElement("div"); t.className="mute small"; t.textContent="Its ancestors, most recent first"; const l=document.createElement("div"); l.className="list"; anc.forEach(j=>l.append(mk(j,N[j].p<0?"Oldest ancestor of the family":"Ancestor: "+N[j].tx))); I.append(t,l); }
+  if(!n.t){ const t=document.createElement("div"); t.className="mute small"; t.textContent="Living descendants"; const l=document.createElement("div"); l.className="list"; [...under].filter(j=>N[j].t).slice(0,30).forEach(j=>l.append(mk(j,N[j].nm+" · "+N[j].org))); I.append(t,l); }
+}
+function evoLoad(i,keepWalk){ if(!keepWalk) evo.walk++; const P=famNode(evo.F,i); evo.node=i; if(P!==cur) load(P,true); else evoShow(evo.F,i); }
+function evoSync(){
+  if(!AT||!AT.famOf||!cur) return; const key=cur.fam||AT.famOf[cur.id]||AT.famOf[(cur.id||"").split(":")[0]];
+  if(!key){ if(evo.F) evoShow(evo.F,-1); $("evoMsg").textContent=evo.F?cur.name+" is not in this tree.":"No tree for "+cur.name+". Choose a family to explore one."; return; }
+  const me=cur; needFam(key).then(F=>{ if(cur!==me) return; let i=me.famNode; if(i==null){ i=F.nodes.findIndex(n=>n.t&&n.acc===me.id); if(i>=0){ me.fam=F.key; me.col=Array.from(b64(F.nodes[i].col,Uint16Array)); me.famNode=i; evo.cache[F.key+":"+i]=me; } }
+    $("evoMsg").textContent=""; evoShow(F,i==null?-1:i); }).catch(()=>{ $("evoMsg").textContent="The tree file for this family could not be loaded."; });
+}
+function initEvo(){
+  if(!AT||!AT.fams){ $("evoSec").hidden=true; return; }
+  const sel=$("selFam"); const og1=document.createElement("optgroup"),og2=document.createElement("optgroup"); og1.label="Well-known families"; og2.label="Largest families in the atlas";
+  for(const f of AT.fams) (f.show?og1:og2).append(new Option(f.title+" ("+f.n+")",f.key)); sel.append(og1,og2);
+  sel.addEventListener("change",()=>{ if(sel.value) needFam(sel.value).then(F=>{evo.walk++;evoShow(F,cur&&cur.fam===F.key?cur.famNode:-1);$("evoMsg").textContent="";}).catch(()=>{$("evoMsg").textContent="That tree file could not be loaded.";}); });
+  $("evoTree").addEventListener("click",e=>{ if(!evo.F) return; const r=e.target.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top; let best=-1,bd=12; for(const q of evo.pts){ const d=q.tip&&x>q.x?Math.abs(q.y-y)+0.5:Math.hypot(q.x-x,q.y-y); if(d<bd){bd=d;best=q.i;} } if(best>=0){ audio(); evoLoad(best); } });
+  $("btnEvoUp").addEventListener("click",()=>{ if(evo.F&&evo.node>=0&&evo.F.nodes[evo.node].p>=0){ audio(); evoLoad(evo.F.nodes[evo.node].p); } else $("evoMsg").textContent="Select a protein or ancestor in the tree first."; });
+  $("btnEvoWalk").addEventListener("click",()=>{
+    if(!evo.F||evo.node<0){ $("evoMsg").textContent="Select a protein in the tree first."; return; }
+    audio(); ctx.resume(); const steps=evoPath(evo.node).reverse(), token=++evo.walk; let k=0;
+    const next=()=>{ if(token!==evo.walk) return; if(k>=steps.length){ $("evoMsg").textContent="Arrived."; return; } $("evoMsg").textContent="Step "+(k+1)+" of "+steps.length; evoLoad(steps[k++],true); if(!playing) play();
+      const beats=S.loop&&region?loopEnd()-loopBegin():Math.min(total,16); setTimeout(next,Math.max(1500,beats*spb()*1000)); };
+    next();
+  });
+  addEventListener("resize",()=>{ if(evo.F) evoShow(evo.F,evo.node); });
+}
+
 /* ---------- loading ---------- */
 function load(id,autoplay){
-  const P=LIB.find(p=>p.id===id)||LIB[0]; if(!P) return;
-  const was=playing; cur=P; S.id=P.id; pos=0; lastRes=-1; viewStart=0; region=null; $("btnLoopClear").hidden=true; $("btnLoopSeg").textContent="Loop this segment";
+  const P=(id&&typeof id==="object")?id:(LIB.find(p=>p.id===id)||LIB[0]); if(!P) return;
+  const was=playing, prev=cur, prevRegion=region&&prev&&prev!==P&&S.keepLoop!==false?region.slice():null;
+  cur=P; S.id=P.id; pos=0; lastRes=-1; viewStart=0; region=null; $("btnLoopClear").hidden=true; $("btnLoopSeg").textContent="Loop this segment";
   $("nowName").textContent=P.name; $("nowTag").textContent=P.cls+" · "+P.n+" aa"+(P.org?" · "+P.org:"");
   const a=$("nowLink"); if(P.custom){a.hidden=true;}else{a.hidden=false;a.href="https://alphafold.ebi.ac.uk/entry/"+encodeURIComponent(P.id);a.textContent="AF-"+P.id+"-F1 in AlphaFold DB";}
   $("note").textContent=P.note||"";
   clearCmp(); rank=null; $("cmpList").textContent=""; $("rankMsg").textContent="Rank every protein to fill this map. Click a dot or a row to compare."; fillCmp();
-  compose(); build3d(); showStats(); onResidue(0); buildAtlas(); drawRank(); spSync(); drawScatter(); drawAll();
+  compose(); build3d(); showStats();
+  if(prevRegion){ const m=carryLoop(prev,P,prevRegion); if(m){ setRegion(m[0],m[1]); $("loopInfo").textContent+=" · same segment as "+(prevRegion[0]+1)+" to "+(prevRegion[1]+1)+" in "+prev.name; } else { loopUI(); $("loopInfo").textContent+=" · the looped segment has no match in this protein, so the loop was cleared"; } }
+  onResidue(resAt(pos)); buildAtlas(); drawRank(); spSync(); evoSync(); drawScatter(); drawAll();
   if(was&&autoplay){ play(); }
+}
+function carryLoop(A,B,reg){ // find in B the stretch that matches residues reg[0]..reg[1] of A
+  let map=null;
+  if(A.fam&&A.fam===B.fam&&A.col&&B.col){ const inv=new Map(); B.col.forEach((c,j)=>inv.set(c,j)); map=A.col.map(c=>inv.has(c)?inv.get(c):-1); }
+  else { const r=alignFolds(A,B); if(r.tm<0.35) return null; map=r.a2b; }
+  const hit=[]; for(let i=reg[0];i<=reg[1]&&i<map.length;i++) if(map[i]>=0) hit.push(map[i]);
+  if(hit.length<Math.max(2,(reg[1]-reg[0]+1)*0.4)) return null;
+  return [Math.min(...hit),Math.max(...hit)];
 }
 const T3={ALA:"A",ARG:"R",ASN:"N",ASP:"D",CYS:"C",GLN:"Q",GLU:"E",GLY:"G",HIS:"H",ILE:"I",LEU:"L",LYS:"K",MET:"M",PHE:"F",PRO:"P",SER:"S",THR:"T",TRP:"W",TYR:"Y",VAL:"V",MSE:"M"};
 function parseStructure(text){
@@ -1268,12 +1395,12 @@ $("btnMidi").addEventListener("click",async()=>{
 /* ---------- mixer panel ---------- */
 function mixRow(parent,label,min,max,step,val,fmt,set){
   const r=document.createElement("label"),s=document.createElement("span"),i=document.createElement("input"),o=document.createElement("output");
-  r.className="row"; s.textContent=label; i.type="range"; i.min=min; i.max=max; i.step=step; i.value=val; o.textContent=fmt(+val);
+  r.className="row"; s.textContent=label; if(HELPROW[label]) s.append(qBtn(HELPROW[label])); i.type="range"; i.min=min; i.max=max; i.step=step; i.value=val; o.textContent=fmt(+val);
   i.addEventListener("input",()=>{o.textContent=fmt(+i.value);set(+i.value);}); r.append(s,i,o); parent.append(r); return i;
 }
 function mixSel(parent,label,opts,val,set){
   const r=document.createElement("label"),s=document.createElement("span"),e=document.createElement("select");
-  r.className="row"; s.textContent=label; for(const [v,t] of opts) e.add(new Option(t,v)); e.value=val; e.addEventListener("change",()=>set(e.value)); r.append(s,e); parent.append(r); return e;
+  r.className="row"; s.textContent=label; if(HELPROW[label]) s.append(qBtn(HELPROW[label])); for(const [v,t] of opts) e.add(new Option(t,v)); e.value=val; e.addEventListener("change",()=>set(e.value)); r.append(s,e); parent.append(r); return e;
 }
 function buildMixer(){
   const M=S.mix,W=$("strips"),pct=v=>Math.round(v*100)+"%",sec=v=>v<1?Math.round(v*1000)+" ms":v.toFixed(1)+" s",c2f=v=>Math.round(80*Math.pow(150,v)),f2c=f=>Math.log(f/80)/Math.log(150);
@@ -1315,6 +1442,129 @@ function buildMixer(){
   fx("Reverb",b=>{mixRow(b,"Size",0.4,6,0.1,f.revSize,sec,v=>{f.revSize=v;clearTimeout(buildMixer.t);buildMixer.t=setTimeout(applyMix,150);});mixRow(b,"Level",0,1.5,0.01,f.revLevel,pct,v=>{f.revLevel=v;applyMix();});});
 }
 
+/* ---------- explainers ---------- */
+const HELP={
+  chkLoop:"Repeats playback instead of stopping at the end. With no loop range set, the whole protein repeats.",
+  btnLoopSeg:"Loops only the piece of structure that is playing right now: one helix, one strand, one loop between them, or one disordered stretch.",
+  selScale:"The set of notes the 20 amino acids are spread over. Pentatonic scales always sound consonant; chromatic uses every semitone and sounds the most tense.",
+  selRoot:"The key: the note the scale starts on. It moves everything up or down without changing the pattern.",
+  selOrder:"Decides which amino acid gets a low note and which a high one. With hydrophobicity, greasy residues that hide inside the protein are high and charged surface residues are low.",
+  rngTempo:"Beats per minute. Each residue lasts between half a beat and one beat.",
+  rngCut:"Two residues count as touching when they are closer than this in the folded protein. A larger distance gives more and bigger chords.",
+  rngSep:"Residues next to each other along the chain always touch, which says nothing about the fold. This ignores partners closer than this many positions along the chain, so chords come only from the folding.",
+  selVoices:"The most notes a chord may hold. Each note is one residue touching the residue being played; the closest ones are chosen first.",
+  rngVol:"Volume of the built-in sound. It does not change what is sent over MIDI.",
+  chkRhythm:"On: note length depends on the local structure. Residues in a helix (a spiral) are short and quick, residues in a strand (a flat, stretched stretch that pairs with others into a sheet) are long, and residues in the loops between are in between. Off: every residue lasts the same half beat, like a steady sequencer.",
+  chkBass:"On: every helix holds one long low note on the home note of the scale, and every strand holds the fifth above it. So helix-rich and sheet-rich proteins get different bass lines. Off: no bass.",
+  chkWander:"Some stretches of a protein have no fixed shape, and AlphaFold marks them with low confidence. On: those stretches play with loose timing, a slightly drifting pitch and more reverb, so you hear that the chain is floppy there. Off: they play like everything else.",
+  btnMidiOut:"Asks the browser for access to MIDI ports so the notes can go to other software, such as Ableton Live.",
+  selMidi:"The MIDI port the notes go to. On a Mac, use an IAC Driver bus to reach Ableton on the same computer, or a Network Session to reach another computer.",
+  chkMidiMute:"Silences the built-in synths while still sending MIDI, for when Ableton makes all the sound.",
+  chkMidiClock:"Makes this app the conductor: it sends tempo, start and stop so Ableton follows it. Leave this off when Ableton is the conductor (see Follow transport from).",
+  selMidiIn:"Makes Ableton the conductor. Pick the port Ableton sends its clock to, and this app starts, stops and keeps tempo with Ableton's transport, like a plugin. Use a different port from the one the notes go out on.",
+  selAudioOut:"Sends the built-in synths to a chosen audio device. Pick a virtual device such as BlackHole and record it on an audio track in Ableton to get the sound exactly as you hear it here.",
+  btnAudioOut:"Browsers hide device names until you allow audio access once. This asks for that, then lists the outputs.",
+  selColor:"What the colours on the 3D model mean: the kind of local structure, how confident AlphaFold is in each residue, or the pitch each residue plays.",
+  chkSpin:"Slowly rotates the model. Turn it off to hold a viewpoint.",
+  btnSweep:"Moves a flat plane through the protein from left to right as you see it. Each residue plays when the plane cuts it, so the order follows position in space, not position along the chain.",
+  rngPlane:"Drag the cutting plane by hand and play the residues it passes.",
+  chkTouch:"On: hovering over the 3D model plays the residue under the pointer and moves the music there.",
+  numLoopA:"The first and last residue of the loop, counted from the start of the chain.",
+  btnLoopIn:"Sets the start or end of the loop at the residue playing now.",
+  btnLoopPrev:"Moves the loop to the previous or next piece of structure along the chain.",
+  btnLoopHalf:"Halves or doubles the loop length, keeping its start.",
+  chkSnap:"Residues have different lengths, so a loop is often an odd number of beats. On: silence is added at the end to fill a whole bar of four beats, which keeps it lined up with Ableton's clips.",
+  chkKeepLoop:"On: when you switch to another protein while a loop is set, the app finds the same piece of structure in the new protein and loops that. Within a family tree it uses the family alignment; otherwise it superposes the two shapes. If there is no match, the loop is cleared.",
+  selSpColor:"What the colours of the points mean. Lineage is the branch of life the protein comes from. Where the family occurs shows whether its relatives are found in one branch only or all across life.",
+  txtSp:"Shows only proteins whose name or species contains this text.",
+  chkSpSpin:"Slowly rotates the map.",
+  chkSpOwn:"Shows only proteins whose family is found almost only (95% or more) in one branch of life, according to all sequences in UniProt.",
+  chkSpNovel:"Of those, shows only proteins with no similar 3D shape in any other branch among the sampled proteins: candidates for a shape invented in that branch.",
+  chkSpOut:"Shows only proteins whose mix of amino acids is unusual compared with others of the same helix and sheet content.",
+  selCmp:"The second protein to superpose on the loaded one.",
+  btnRank:"Compares the loaded protein with each of the 61 hand-picked proteins and plots shape similarity against sequence similarity.",
+  chkGhostB:"Draws the second protein in white, laid over the first so matching parts overlap.",
+  chkDuet:"Plays the second protein as a bell on top. At each position it plays the amino acid the second protein has at the matching place in space: the same note when they agree, a different one when they differ.",
+  chkEvoWalk:"On: stepping through the tree waits for the current loop pass or protein to finish before moving to the next node, so the changes land on the beat.",
+  selFam:"Pick a protein family to see how its members are related. Well-known families were assembled by hand; the others are the largest families in the atlas.",
+  btnEvoUp:"Loads the ancestor one branching point older than what is playing now.",
+  btnEvoWalk:"Plays the chain of ancestors in order, from the oldest one down to the selected protein, one step per loop pass. Set a loop first to hear one stretch change through time.",
+  btnFull:"Fills the screen with the app. Press Escape to leave."
+};
+const HELPROW={
+  "Out":"Where this voice goes: the built-in synth, the MIDI port, or both.",
+  "Level":"How loud this voice is in the built-in sound. It does not change MIDI.",
+  "Pan":"Left to right position.",
+  "Delay send":"How much of this voice feeds the echo.",
+  "Reverb send":"How much of this voice feeds the room reverb.",
+  "Preset":"A ready-made sound. Moving any slider below turns it into your own.",
+  "Wave":"The raw tone: sine is pure, triangle soft, saw bright and buzzy, square hollow.",
+  "Octave":"Shifts this voice up or down by whole octaves.",
+  "2nd osc":"Mixes in a second tone for a thicker sound.",
+  "Cutoff":"A filter that removes brightness above this frequency. Lower is darker.",
+  "Resonance":"Emphasises the frequencies right at the cutoff. High values give a whistling, squelchy tone.",
+  "Filter env":"Opens the filter at the start of each note and lets it close again. Higher gives a sharper pluck.",
+  "Attack":"How long a note takes to reach full volume.",
+  "Decay":"How long it takes to fall from the peak to the held level.",
+  "Sustain":"The level a note holds while it lasts. Zero makes plucked sounds.",
+  "Release":"How long a note rings after it ends.",
+  "Pattern":"How drum hits are chosen from the protein. Fold groove uses burial and structure; Hydrophobic pulse uses greasy and charged residues.",
+  "Density":"Thins out the drum hits.",
+  "Amount":"Adds distortion to the whole mix.",
+  "Mix":"How much chorus (a shimmering doubling) is added.",
+  "Rate":"How fast the chorus wobbles.",
+  "Time":"Echo spacing, in note values locked to the tempo.",
+  "Feedback":"How many times the echo repeats.",
+  "Size":"How long the reverb tail lasts.",
+};
+const pop=document.createElement("div"); pop.id="helpPop"; pop.hidden=true; document.body.append(pop);
+function qBtn(text){
+  const b=document.createElement("button"); b.type="button"; b.className="q"; b.textContent="?"; b.setAttribute("aria-label","What is this?"); b.title=text;
+  b.addEventListener("click",e=>{ e.preventDefault(); e.stopPropagation(); if(!pop.hidden&&pop._for===b){pop.hidden=true;return;} pop.textContent=text; pop.hidden=false; pop._for=b; const r=b.getBoundingClientRect(); pop.style.left=Math.max(8,Math.min(document.documentElement.clientWidth-310,r.left+scrollX-24))+"px"; pop.style.top=(r.bottom+scrollY+6)+"px"; });
+  return b;
+}
+document.addEventListener("click",()=>{pop.hidden=true;}); addEventListener("keydown",e=>{ if(e.key==="Escape") pop.hidden=true; });
+function addHelp(){
+  for(const id in HELP){
+    const el=$(id); if(!el||el.dataset.q) continue; el.dataset.q="1"; const lab=el.closest("label"), q=qBtn(HELP[id]);
+    if(!lab) el.insertAdjacentElement("afterend",q);
+    else if(lab.classList.contains("c")){ q.style.marginLeft="2px"; lab.append(q); }
+    else { const sp=document.createElement("span"); sp.style.cssText="display:flex;gap:6px;align-items:center"; q.style.marginLeft="0"; sp.append(lab.firstChild,q); lab.prepend(sp); }
+  }
+}
+
+/* ---------- following an external transport, and audio routing ---------- */
+let midiIn=null; const ext={run:false,clocks:0,last:0,ivs:[],lin:0,lastNow:0};
+function setTempo(v){ S.tempo=Math.max(30,Math.min(300,v)); $("rngTempo").value=S.tempo; $("outTempo").textContent=S.tempo; resync(); showStats(); loopUI(); applyMix(); }
+function extMap(beats){ const a=S.loop?loopBegin():0, per=S.loop?loopEnd()-loopBegin():total; return a+(per>0?beats%per:0); }
+function extPlay(){ audio(); if(ctx.state!=="running"){ ctx.resume(); } ext.lin=ext.clocks/24; ext.lastNow=0; play(); }
+function onExt(e){
+  const d=e.data, st=d[0];
+  if(st===0xF8){
+    const t=e.timeStamp; if(ext.last){ ext.ivs.push(t-ext.last); if(ext.ivs.length>48) ext.ivs.shift(); } ext.last=t; if(ext.run) ext.clocks++;
+    if(ext.ivs.length>=24&&ext.clocks%12===0){ const bpm=60000/(ext.ivs.reduce((a,b)=>a+b,0)/ext.ivs.length*24); if(bpm>30&&bpm<300&&Math.abs(bpm-S.tempo)>0.3) setTempo(Math.round(bpm*10)/10); }
+  }
+  else if(st===0xFA){ pos=S.loop&&region?loopBegin():0; ext.clocks=0; ext.run=true; lastRes=-1; extPlay(); }
+  else if(st===0xFB){ ext.run=true; extPlay(); }
+  else if(st===0xFC){ ext.run=false; if(playing) pause(); }
+  else if(st===0xF2&&d.length>=3){ const spp=d[1]|(d[2]<<7); ext.clocks=spp*6; pos=extMap(spp/4); ext.lin=ext.clocks/24; resync(); lastRes=-1; }
+}
+function extLock(now,s){ // keep in phase with the incoming clock by nudging, never by jumping unless far off
+  if(!ext.run||!midiIn||!ext.ivs.length) return; if(!ext.lastNow){ ext.lastNow=now; return; }
+  ext.lin+=(now-ext.lastNow)/s; ext.lastNow=now;
+  const iv=ext.ivs.reduce((a,b)=>a+b,0)/ext.ivs.length, want=ext.clocks/24+Math.min(1,(performance.now()-ext.last)/iv)/24, err=want-ext.lin;
+  if(Math.abs(err)>0.015){ const adj=Math.abs(err)>1?err:err*0.2; t0-=adj*s; ext.lin+=adj; }
+}
+async function fillAudioOuts(ask){
+  const sel=$("selAudioOut");
+  try{
+    if(ask){ const s=await navigator.mediaDevices.getUserMedia({audio:true}); s.getTracks().forEach(t=>t.stop()); }
+    const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="audiooutput"&&d.deviceId), keep=sel.value; sel.textContent=""; sel.add(new Option("System default",""));
+    ds.forEach((d,i)=>{ if(d.deviceId!=="default") sel.add(new Option(d.label||"Output "+(i+1),d.deviceId)); }); sel.disabled=false; if([...sel.options].some(o=>o.value===keep)) sel.value=keep;
+    $("midiMsg").textContent=ds.length?"Pick an output. A virtual device such as BlackHole carries the sound into Ableton.":"No output devices were listed. Allow audio access when the browser asks.";
+  }catch(e){ $("midiMsg").textContent="The browser did not allow listing audio devices."; }
+}
+
 /* ---------- controls ---------- */
 function fillControls(){
   for(const k in SCALES) $("selScale").add(new Option(k,k));
@@ -1325,7 +1575,7 @@ function fillControls(){
 function syncControls(){
   $("selScale").value=S.scale;$("selRoot").value=S.root;$("selOrder").value=S.order;$("selVoices").value=S.voices;$("selColor").value=S.color;
   $("rngTempo").value=S.tempo;$("rngCut").value=S.cut;$("rngSep").value=S.sep;$("rngVol").value=S.vol;
-  $("chkLoop").checked=S.loop;$("chkRhythm").checked=S.rhythm;$("chkBass").checked=S.bass;$("chkWander").checked=S.wander;$("chkSpin").checked=S.spin;$("chkTouch").checked=!!S.touch;$("chkSnap").checked=!!S.snapBars;$("chkMidiMute").checked=!!S.midiMute;$("chkMidiClock").checked=!!S.midiClock;
+  $("chkLoop").checked=S.loop;$("chkRhythm").checked=S.rhythm;$("chkBass").checked=S.bass;$("chkWander").checked=S.wander;$("chkSpin").checked=S.spin;$("chkTouch").checked=!!S.touch;$("chkSnap").checked=!!S.snapBars;$("chkKeepLoop").checked=S.keepLoop!==false;$("chkMidiMute").checked=!!S.midiMute;$("chkMidiClock").checked=!!S.midiClock;
   $("outTempo").textContent=S.tempo;$("outCut").textContent=S.cut+" Å";$("outSep").textContent=S.sep;
 }
 function recompose(){ const frac=total?pos/total:0, i=cur?resAt(pos):0; compose(); if(cur){pos=Math.min(total-0.01,startBeat[i]+(frac>0?0.001:0)); if(!frac) pos=0; resync(); showStats(); lastRes=-1;} }
@@ -1336,7 +1586,12 @@ on("selScale","change",e=>{S.scale=e.target.value;recompose();});
 on("selRoot","change",e=>{S.root=+e.target.value;recompose();});
 on("selOrder","change",e=>{S.order=e.target.value;recompose();});
 on("selVoices","change",e=>{S.voices=+e.target.value;recompose();});
-on("rngTempo","input",e=>{S.tempo=+e.target.value;$("outTempo").textContent=S.tempo;resync();showStats();loopUI();applyMix();});
+on("rngTempo","input",e=>setTempo(+e.target.value));
+on("selMidiIn","change",e=>{ if(midiIn) midiIn.onmidimessage=null; midiIn=midiAccess?midiAccess.inputs.get(e.target.value)||null:null; ext.run=false; ext.ivs=[]; ext.last=0; if(midiIn){ midiIn.onmidimessage=onExt; audio(); ctx.resume(); $("midiMsg").textContent="Following "+(midiIn.name||"the selected port")+": start, stop and tempo now come from there."; } });
+if(midiOK&&window.AudioContext&&AudioContext.prototype.setSinkId&&navigator.mediaDevices) $("audioGrp").hidden=false;
+on("btnAudioOut","click",()=>fillAudioOuts(true));
+on("selAudioOut","change",async e=>{ audio(); try{ await ctx.setSinkId(e.target.value); $("midiMsg").textContent=e.target.value?"Sound now goes to "+e.target.selectedOptions[0].textContent+".":"Sound goes to the system default output."; }catch(err){ $("midiMsg").textContent="Could not switch the audio output."; } });
+on("chkKeepLoop","change",e=>{S.keepLoop=e.target.checked;});
 on("rngCut","input",e=>{S.cut=+e.target.value;$("outCut").textContent=S.cut+" Å";recompose();});
 on("rngSep","input",e=>{S.sep=+e.target.value;$("outSep").textContent=S.sep;recompose();});
 on("rngVol","input",e=>{S.vol=+e.target.value;if(master)master.gain.value=S.vol/100*0.9;});
@@ -1421,7 +1676,7 @@ function frame(t){
 async function start(saved){
   if(saved&&saved.S) Object.assign(S,saved.S);
   if(!S.mix||!S.mix.t||S.mix.t.length!==5) S.mix=defaultMix();
-  fillControls(); buildMixer();
+  fillControls(); buildMixer(); addHelp();
   try{ init3d(); }catch(e){ $("rdSub").textContent="3D view is not available in this browser."; renderer=null; }
   try{
     if(window.STRUCTURES) LIB=window.STRUCTURES.map(prep);
@@ -1430,6 +1685,7 @@ async function start(saved){
   if(!renderer){ build3d=()=>{}; mark3d=()=>{}; paintTube=()=>{}; recolorBase=()=>{}; }
   load(S.id,false);
   try{ initSpace(); }catch(e){ console.error(e); $("spLead").textContent="The 3D map could not start in this browser."; }
+  try{ AT=AT||window.ATLAS||null; initEvo(); evoSync(); }catch(e){ console.error(e); }
   requestAnimationFrame(frame);
   if(!renderer) setInterval(()=>{ if(!cur) return; if(playing&&ctx) pos=(ctx.currentTime-t0)/spb(); const i=resAt(Math.min(pos,total-0.001)); if(i!==lastRes){lastRes=i;onResidue(i);} drawAll(); },40);
 }
