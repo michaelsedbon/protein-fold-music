@@ -23,7 +23,7 @@ namespace
             a = a + 0x6D2B79F5u;
             uint32_t t = a;
             t = (t ^ (t >> 15)) * (1u | t);
-            t = t + ((t ^ (t >> 7)) * (61u | t)) ^ t;
+            t = (t + ((t ^ (t >> 7)) * (61u | t))) ^ t;
             return (float) ((t ^ (t >> 14)) & 0xFFFFFFFFu) / 4294967296.0f;
         }
     };
@@ -180,7 +180,7 @@ Sequence build (const Protein& p, const Settings& s)
     }
 
     std::stable_sort (out.events.begin(), out.events.end(),
-                      [] (const Event& a, const Event& b) { return a.beat < b.beat; });
+                      [] (const Event& x, const Event& y) { return x.beat < y.beat; });
 
     int lo = 127, hi = 0;
     for (const auto& e : out.events)

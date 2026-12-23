@@ -123,10 +123,10 @@ void ProteinFoldMusicProcessor::handleAsyncUpdate()
     if (dirty.exchange (false)) rebuild();
 }
 
-void ProteinFoldMusicProcessor::prepareToPlay (double sr, int blockSize)
+void ProteinFoldMusicProcessor::prepareToPlay (double sr, int samplesPerBlock)
 {
     sampleRate = sr;
-    synth.prepare (sr, blockSize);
+    synth.prepare (sr, samplesPerBlock);
     synth.setDelayBeats (0.75, 120.0);
     sounding.clear();
     lastBeat = -1.0;
