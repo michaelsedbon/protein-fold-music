@@ -239,6 +239,64 @@ header p{max-width:62ch}
 </section>
 
 <style>
+#spaceSec{padding:14px;display:flex;flex-direction:column;gap:12px}
+#spGrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){#spGrid{grid-template-columns:minmax(0,1fr)}}
+#spView{position:relative;height:540px;background:#0d0f15;border-radius:8px;overflow:hidden;cursor:grab}
+#spView canvas{position:absolute;inset:0;width:100%;height:100%}
+#spTip{position:absolute;pointer-events:none;background:rgba(13,15,21,.92);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:12px;display:none;z-index:2;white-space:nowrap}
+#spSide{display:flex;flex-direction:column;gap:10px;min-width:0}
+#spCtl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end}
+#spLin{display:flex;flex-wrap:wrap;gap:6px}
+#spInfo{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;min-height:150px}
+#spInfo h3{font:700 17px/1.2 var(--display);margin:0}
+#spInfo dl{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 10px;margin:0}
+#spInfo dt{color:var(--mute);font-size:12px}
+#spInfo dd{margin:0;overflow-wrap:anywhere}
+#spNb{display:flex;flex-direction:column;gap:4px}
+.sprow{display:flex;justify-content:space-between;gap:10px;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:13px;min-width:0}
+.sprow b{font-weight:500;min-width:0;overflow-wrap:anywhere}
+.sprow span{font:11.5px var(--mono);color:var(--mute);flex-shrink:0}
+.sprow i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+#spLegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute);align-items:center}
+#spLegend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#spLegend .bar{display:inline-block;width:160px;height:10px;border-radius:5px;margin:0 8px;vertical-align:-1px}
+#spFind{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+#spFind h3{font:600 14px var(--body);margin:0 0 2px}
+#spFind .list{display:flex;flex-direction:column;gap:4px;max-height:300px;overflow:auto;padding-right:4px;margin-top:6px}
+#spNotes{max-width:95ch}
+#spNotes li{margin:2px 0}
+</style>
+<section class="panel" id="spaceSec">
+  <div>
+    <h2>Protein space</h2>
+    <p class="mute small" style="max-width:90ch" id="spLead">A 3D map of protein shapes. Proteins with similar folds sit close together. The axes have no meaning; only distances do. Drag to rotate, scroll to zoom, click a point to load and play that protein.</p>
+  </div>
+  <div id="spGrid">
+    <div id="spView"><div id="spTip"></div></div>
+    <div id="spSide">
+      <div id="spCtl">
+        <label class="f">Colour by<select id="selSpColor">
+          <option value="lin">Lineage</option><option value="rg">Where the family occurs</option><option value="cl">Fold cluster</option><option value="ssc">Helix and sheet class</option>
+          <option value="oz">Composition outlier score</option><option value="hy">Hydrophobic residues</option><option value="ch">Net charge per residue</option><option value="n">Chain length</option><option value="pm">AlphaFold confidence</option></select></label>
+        <label class="f">Find by name<input type="text" id="txtSp" placeholder="e.g. kinase" size="14" autocomplete="off"></label>
+        <label class="c"><input type="checkbox" id="chkSpSpin" checked> Spin</label>
+      </div>
+      <div id="spLin"></div>
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <label class="c"><input type="checkbox" id="chkSpOwn"> Only families confined to one lineage</label>
+        <label class="c"><input type="checkbox" id="chkSpNovel"> Only those with no look-alike shape in other lineages</label>
+        <label class="c"><input type="checkbox" id="chkSpOut"> Only composition outliers</label>
+      </div>
+      <div id="spInfo"><span class="mute">Click a point to see what it is, where its family occurs across life, and its closest shapes.</span></div>
+    </div>
+  </div>
+  <div id="spLegend"></div>
+  <div id="spFind"></div>
+  <ul class="mute small" id="spNotes"></ul>
+</section>
+
+<style>
 #atlas{padding:14px;display:flex;flex-direction:column;gap:12px}
 #atlasGrid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px}
 @media (max-width:900px){#atlasGrid{grid-template-columns:minmax(0,1fr)}}
@@ -260,7 +318,7 @@ header p{max-width:62ch}
 <section class="panel" id="atlas">
   <div>
     <h2>Explore fold space</h2>
-    <p class="mute small" style="max-width:80ch">61 AlphaFold models: one per fold family, a Human health group of hormones, cytokines, drug targets and disease proteins, and a Seven-helix family around rhodopsin. The map places each by how much helix and sheet it has. Helix-rich proteins sit over a steady tonic bass with fast notes, sheet-rich ones move slower over the fifth with dense chords, and disordered proteins lose their chords and drift.</p>
+    <p class="mute small" style="max-width:80ch">61 hand-picked AlphaFold models (one per fold family, a Human health group and a Seven-helix family around rhodopsin), plus the 602 atlas proteins grouped by lineage. The map places each by how much helix and sheet it has. Helix-rich proteins sit over a steady tonic bass with fast notes, sheet-rich ones move slower over the fifth with dense chords, and disordered proteins lose their chords and drift.</p>
   </div>
   <div id="atlasGrid">
     <canvas id="scatter" aria-label="Fold map: helix fraction against sheet fraction"></canvas>
@@ -300,7 +358,7 @@ header p{max-width:62ch}
   <div id="cmpBar">
     <label class="f">Compare with<select id="selCmp"></select></label>
     <button class="btn primary" id="btnCmp">Compare</button>
-    <button class="btn" id="btnRank">Rank every protein against this one</button>
+    <button class="btn" id="btnRank" title="Compares with the 61 hand-picked proteins. For the 602 atlas proteins, the closest shapes are listed in Protein space.">Rank the hand-picked set against this one</button>
     <button class="btn" id="btnCmpClear">Clear</button>
     <span style="display:flex;flex-direction:column;gap:3px">
       <label class="c"><input type="checkbox" id="chkGhostB" checked> Show it superposed in 3D (white)</label>
@@ -331,6 +389,7 @@ header p{max-width:62ch}
 </main>
 
 <script src="structures.js"></script>
+<script src="atlas.js"></script>
 <script src="vendor/three.min.js"></script>
 <script src="vendor/OrbitControls.js"></script>
 <script>
@@ -351,8 +410,8 @@ const ORDERS={
   "Alphabetical":"ACDEFGHIKLMNPQRSTVWY"};
 const NOTE=["C","C♯","D","E♭","E","F","F♯","G","A♭","A","B♭","B"];
 const AA3={A:"Ala",R:"Arg",N:"Asn",D:"Asp",C:"Cys",Q:"Gln",E:"Glu",G:"Gly",H:"His",I:"Ile",L:"Leu",K:"Lys",M:"Met",F:"Phe",P:"Pro",S:"Ser",T:"Thr",W:"Trp",Y:"Tyr",V:"Val",X:"Unk"};
-const CLASSES=["Small and toy","All α","All β","α/β","α+β","Repeats","Membrane","Disordered","Human health","Seven-helix family","Yours"];
-const CLASSCOL=["#c9c4b8","#e36f9c","#5cc8c0","#b592f0","#7fb2ff","#f2d25c","#8fd16a","#ff7d45","#e5484d","#39d0ff","#ffffff"];
+const CLASSES=["Small and toy","All α","All β","α/β","α+β","Repeats","Membrane","Disordered","Human health","Seven-helix family","Bacteria","Archaea","Plants","Fungi","Insects","Vertebrates","Other animals","Yours"];
+const CLASSCOL=["#c9c4b8","#e36f9c","#5cc8c0","#b592f0","#7fb2ff","#f2d25c","#8fd16a","#ff7d45","#e5484d","#39d0ff","#39a9ff","#ff5d8f","#7bd35a","#c9a26b","#ffc93c","#b592f0","#ff8c42","#ffffff"];
 const noteName=m=>NOTE[m%12]+(Math.floor(m/12)-1);
 const pitchHue=k=>`hsl(${265-k*13.2},78%,64%)`;
 const PLDDT=p=>p>=90?"#3d7bf0":p>=70?"#65cbf3":p>=50?"#ffdb13":"#ff7d45";
@@ -385,7 +444,7 @@ let playing=false, pos=0, t0=0, evPtr=0, lastRes=-1;
 /* ---------- structure analysis ---------- */
 function prep(P){
   const n=P.seq.length; P.n=n;
-  P.CA=new Float32Array(P.ca.map(v=>v/10)); P.CB=new Float32Array(P.cb.map(v=>v/10));
+  P.CA=Float32Array.from(P.ca,v=>v/10); P.CB=Float32Array.from(P.cb,v=>v/10);
   P.ss=secondary(P.CA,n);
   const c=contactsFor(P,8,6);
   let h=0,e=0,d=0,cs=0;
@@ -842,7 +901,7 @@ function buildAtlas(){
   const C=$("chips"); C.textContent="";
   for(const c of ["All",...CLASSES.filter(c=>LIB.some(p=>inCls(p,c)))]){
     const b=document.createElement("button"); b.className="chip"; b.setAttribute("aria-pressed",String(S.cls===c));
-    if(c!=="All"){const d=document.createElement("i");d.style.background=CLASSCOL[CLASSES.indexOf(c)];b.append(d);} b.append(c);
+    if(c==="All") b.title="The 61 hand-picked proteins"; if(c==="All"){b.append("Hand-picked");} else {const d=document.createElement("i");d.style.background=CLASSCOL[CLASSES.indexOf(c)];b.append(d);b.append(c);}
     b.addEventListener("click",()=>{S.cls=c;buildAtlas();drawScatter();}); C.append(b);
   }
   const G=$("cards"); G.textContent="";
@@ -860,7 +919,7 @@ function thumb(cv,P){
   for(let i=0;i<n;i++) for(const j of P.thumb.list[i]) g.fillRect(i*s,j*s,r,r);
   g.globalAlpha=0.5; for(let i=0;i<n;i++) g.fillRect(i*s,i*s,r,r);
 }
-const inCls=(P,c)=>c==="All"||P.cls===c||(P.also||[]).includes(c);
+const inCls=(P,c)=>c==="All"?P.atlasK==null:P.cls===c||(P.also||[]).includes(c);
 let scPts=[], scHover=null;
 function drawScatter(){
   const [g,w,h]=fit($("scatter")); g.clearRect(0,0,w,h);
@@ -1003,7 +1062,7 @@ function runCompare(id){
 }
 async function runRank(){
   const me=cur,out=[]; $("btnRank").disabled=true;
-  for(const B of LIB){ if(B===me) continue; if(cur!==me) break; $("rankMsg").textContent="Comparing with "+B.name+"…"; await new Promise(r=>setTimeout(r,0)); const r=alignFolds(me,B); out.push({B,tm:r.tm,id:r.seqid}); }
+  for(const B of LIB){ if(B===me||B.atlasK!=null) continue; if(cur!==me) break; $("rankMsg").textContent="Comparing with "+B.name+"…"; await new Promise(r=>setTimeout(r,0)); const r=alignFolds(me,B); out.push({B,tm:r.tm,id:r.seqid}); }
   $("btnRank").disabled=false; if(cur!==me) return;
   out.sort((a,b)=>b.tm-a.tm); rank=out; $("rankMsg").textContent="Most similar shapes to "+me.name+", best first.";
   const L=$("cmpList"); L.textContent="";
@@ -1028,6 +1087,98 @@ function drawRank(){
 }
 function rankPick(ev){const r=$("cmpPlot").getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let best=null,bd=14;for(const q of rankPts){const d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;best=q;}}return best;}
 
+/* ---------- protein space: 3D atlas ---------- */
+const LINCOL={"Bacteria":"#39a9ff","Archaea":"#ff5d8f","Plants":"#7bd35a","Fungi":"#c9a26b","Insects":"#ffc93c","Vertebrates":"#b592f0","Other animals":"#ff8c42","Curated set":"#e9e6df"};
+const RANGECOL={...LINCOL,"Animals":"#ff6f61","Eukaryotes":"#9ad0c2","Prokaryotes":"#5f8dd3","Widespread":"#7d839b","Unassigned":"#474c61"};
+const SSCCOL={"Mostly helix":"#e36f9c","Mostly sheet":"#5cc8c0","Helix and sheet":"#b592f0","Little regular structure":"#7d839b"};
+let AT=null; const sp={off:new Set(),sel:-1,hover:-1}; const LN=l=>l==="Curated set"?"Hand-picked":l;
+function b64(s,T){const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new T(u.buffer);}
+function atlasEntry(k){
+  const a=AT.p[k]; if(a.P) return a.P;
+  if(a.cur){ a.P=LIB.find(p=>p.id===a.cur)||null; if(a.P) return a.P; }
+  a.P=prep({id:a.id,name:a.name,cls:a.lin,org:a.org,atlasK:k,note:a.fam||"",seq:a.seq,plddt:Array.from(b64(a.pl,Uint8Array)),ca:b64(a.ca,Int16Array),cb:b64(a.cb,Int16Array)});
+  if(!LIB.includes(a.P)) LIB.push(a.P); return a.P;
+}
+const ramp=t=>{const s=[[72,92,170],[40,140,160],[80,195,110],[190,222,60],[255,236,90]],x=Math.max(0,Math.min(1,t))*4,i=Math.min(3,Math.floor(x)),f=x-i;return "rgb("+s[i].map((v,k)=>Math.round(v+(s[i+1][k]-v)*f)).join(",")+")";};
+function spRange(key){const v=AT.p.map(a=>a[key]).filter(Number.isFinite).sort((a,b)=>a-b);return [v[Math.floor(v.length*0.02)],v[Math.floor(v.length*0.98)]];}
+function spPass(a){
+  if(sp.off.has(a.lin)) return false;
+  if($("chkSpOwn").checked&&!a.own) return false;
+  if($("chkSpNovel").checked&&!(a.own&&a.xm<0.5)) return false;
+  if($("chkSpOut").checked&&!(a.oz>=3)) return false;
+  const q=$("txtSp").value.trim().toLowerCase(); if(q&&!(a.name.toLowerCase().includes(q)||a.org.toLowerCase().includes(q)||a.id.toLowerCase()===q)) return false;
+  return true;
+}
+function spPaint(){
+  if(!AT||!sp.pts) return; const mode=$("selSpColor").value, col=sp.pts.geometry.attributes.color.array, pa=sp.pts.geometry.attributes.position.array, pd=sp.dim.geometry.attributes.position.array, c=new THREE.Color(), L=$("spLegend"); let rng=null, shown=0;
+  if(["oz","hy","ch","n","pm"].includes(mode)) rng=spRange(mode);
+  AT.p.forEach((a,k)=>{
+    const s=mode==="lin"?LINCOL[a.lin]:mode==="rg"?RANGECOL[a.rg]:mode==="ssc"?SSCCOL[a.ssc]:mode==="cl"?(a.cl<0?"#474c61":"hsl("+(a.cl*137.5%360)+",72%,62%)"):ramp((a[mode]-rng[0])/((rng[1]-rng[0])||1));
+    c.set(s||"#474c61"); const ok=spPass(a); a.ok=ok; if(ok) shown++; col[k*3]=c.r;col[k*3+1]=c.g;col[k*3+2]=c.b;
+    pa[k*3]=ok?a.x:9e4; pa[k*3+1]=ok?a.y:9e4; pa[k*3+2]=ok?a.z:9e4; pd[k*3]=ok?9e4:a.x; pd[k*3+1]=ok?9e4:a.y; pd[k*3+2]=ok?9e4:a.z;
+  });
+  sp.pts.geometry.attributes.color.needsUpdate=true; sp.pts.geometry.attributes.position.needsUpdate=true; sp.dim.geometry.attributes.position.needsUpdate=true;
+  L.textContent=""; const sw=(t,cc)=>{const s=document.createElement("span"),i=document.createElement("i");i.style.background=cc;s.append(i,t);L.append(s);};
+  const cnt=document.createElement("span"); cnt.textContent=shown+" of "+AT.p.length+" shown ·"; L.append(cnt);
+  if(mode==="lin") AT.lineages.forEach(l=>sw(LN(l),LINCOL[l]));
+  else if(mode==="rg") [...new Set(AT.p.map(a=>a.rg))].sort().forEach(r=>sw(r==="Widespread"?"Widespread across life":r==="Unassigned"?"No family assigned":r+" only",RANGECOL[r]));
+  else if(mode==="ssc") Object.keys(SSCCOL).forEach(r=>sw(r,SSCCOL[r]));
+  else if(mode==="cl"){ sw("Each colour is one group of look-alike shapes","hsl(137,72%,62%)"); sw("No look-alike in the atlas","#474c61"); }
+  else { const f=v=>mode==="hy"||mode==="pm"&&false?Math.round(v*100)+"%":mode==="ch"?v.toFixed(2):mode==="oz"?v.toFixed(1):Math.round(v); const s=document.createElement("span"),b=document.createElement("span"); b.className="bar"; b.style.background="linear-gradient(90deg,"+[0,0.25,0.5,0.75,1].map(ramp).join(",")+")"; s.append(f(rng[0]),b,f(rng[1])); L.append(s); }
+}
+function spRow(k,extra){ const a=AT.p[k],b=document.createElement("button"),n=document.createElement("b"),i=document.createElement("i"),s=document.createElement("span"); b.className="sprow"; i.style.background=LINCOL[a.lin]; n.append(i,a.name); s.textContent=extra.replace("Curated set","Hand-picked"); b.append(n,s); b.title=a.org; b.addEventListener("click",()=>spSelect(k,true)); return b; }
+function spInfo(k){
+  const a=AT.p[k],I=$("spInfo"); I.textContent="";
+  const h=document.createElement("h3"); h.textContent=a.name; const sub=document.createElement("div"); sub.className="mute small"; sub.textContent=a.org+" · "+LN(a.lin)+" · "+a.n+" residues · mean pLDDT "+Math.round(a.pm);
+  const dl=document.createElement("dl"); const row=(t,v)=>{const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=t;dd.textContent=v;dl.append(dt,dd);};
+  row("Family",a.fam||"No Pfam family assigned"); row("Shape group",(a.cm||"No look-alike in the atlas: nothing scores 0.5 or more against it").replace("Curated set","hand-picked"));
+  if(a.xn>=0) row("Other lineages","Closest shape outside "+(a.rg==="Animals"?"animals":a.lin)+": "+AT.p[a.xn].name+" ("+AT.p[a.xn].lin+"), TM "+a.xm.toFixed(2));
+  row("Composition",a.cn||"");
+  const nb=document.createElement("div"); nb.id="spNb"; const t=document.createElement("div"); t.className="mute small"; t.textContent="Closest shapes"; nb.append(t); for(const [j,tm] of a.nb) nb.append(spRow(j,AT.p[j].lin+" · TM "+tm.toFixed(2)));
+  I.append(h,sub,dl,nb);
+}
+function spMark(k){
+  if(!sp.pts) return; sp.sel=k; const on=k>=0; sp.halo.visible=on; sp.lines.visible=on; if(!on) return;
+  const a=AT.p[k]; sp.halo.position.set(a.x,a.y,a.z); const arr=sp.lines.geometry.attributes.position.array; a.nb.forEach(([j],q)=>{const b=AT.p[j];arr.set([a.x,a.y,a.z,b.x,b.y,b.z],q*6);});
+  sp.lines.geometry.setDrawRange(0,a.nb.length*2); sp.lines.geometry.attributes.position.needsUpdate=true;
+}
+function spSelect(k,loadIt){ spMark(k); spInfo(k); if(loadIt){ const P=atlasEntry(k); if(P&&P!==cur) load(P.id,true); } }
+function spPick(ev){
+  const r=sp.renderer.domElement.getBoundingClientRect(),mx=ev.clientX-r.left,my=ev.clientY-r.top,v=new THREE.Vector3(); let best=-1,bd=11,bz=9;
+  AT.p.forEach((a,k)=>{ if(!a.ok) return; v.set(a.x,a.y,a.z).project(sp.camera); if(v.z>1) return; const d=Math.hypot((v.x+1)/2*r.width-mx,(1-v.y)/2*r.height-my); if(d<bd&&(d<bd-3||v.z<bz)){bd=d;bz=v.z;best=k;} });
+  return best;
+}
+function initSpace(){
+  AT=window.ATLAS||null;
+  if(!AT||!renderer){ $("spLead").textContent=AT?"The 3D map needs WebGL, which this browser did not provide.":"The atlas data file (atlas.js) was not found next to this page, so the 3D map is unavailable."; $("spGrid").hidden=true; return; }
+  $("spLead").textContent=AT.meta.lead;
+  const box=$("spView"); sp.renderer=new THREE.WebGLRenderer({antialias:true,alpha:true}); sp.renderer.setPixelRatio(Math.min(devicePixelRatio,2)); box.append(sp.renderer.domElement);
+  sp.scene=new THREE.Scene(); sp.camera=new THREE.PerspectiveCamera(42,1,1,2000); sp.camera.position.set(0,0,175);
+  sp.controls=new THREE.OrbitControls(sp.camera,sp.renderer.domElement); sp.controls.enableDamping=true; sp.controls.autoRotateSpeed=0.6; sp.controls.minDistance=20; sp.controls.maxDistance=420;
+  const n=AT.p.length,pos=new Float32Array(n*3),col=new Float32Array(n*3); AT.p.forEach((a,k)=>{pos[k*3]=a.x;pos[k*3+1]=a.y;pos[k*3+2]=a.z;});
+  const g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.BufferAttribute(pos,3)); g.setAttribute("color",new THREE.BufferAttribute(col,3));
+  const cv=document.createElement("canvas"); cv.width=cv.height=64; const c2=cv.getContext("2d"); c2.fillStyle="#fff"; c2.beginPath(); c2.arc(32,32,29,0,7); c2.fill();
+  sp.pts=new THREE.Points(g,new THREE.PointsMaterial({size:7.5,vertexColors:true,map:new THREE.CanvasTexture(cv),alphaTest:0.5,transparent:true,sizeAttenuation:true})); sp.pts.frustumCulled=false; sp.scene.add(sp.pts);
+  const gd=new THREE.BufferGeometry(); gd.setAttribute("position",new THREE.BufferAttribute(new Float32Array(n*3),3));
+  sp.dim=new THREE.Points(gd,new THREE.PointsMaterial({size:4,color:0x8088a8,map:sp.pts.material.map,transparent:true,opacity:0.22,depthWrite:false,sizeAttenuation:true})); sp.dim.frustumCulled=false; sp.dim.renderOrder=-1; sp.scene.add(sp.dim);
+  sp.halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glow.material.map,color:0xffffff,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true})); sp.halo.scale.set(22,22,1); sp.halo.visible=false; sp.scene.add(sp.halo);
+  const lg=new THREE.BufferGeometry(); lg.setAttribute("position",new THREE.BufferAttribute(new Float32Array(8*6),3)); sp.lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.55})); sp.lines.frustumCulled=false; sp.lines.visible=false; sp.scene.add(sp.lines);
+  const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;sp.renderer.setSize(w,h,false);sp.camera.aspect=w/h;sp.camera.updateProjectionMatrix();}; new ResizeObserver(size).observe(box); size();
+  const el=sp.renderer.domElement; let dn=null;
+  el.addEventListener("pointerdown",e=>{dn=[e.clientX,e.clientY];});
+  el.addEventListener("pointerup",e=>{ if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>5) return; const k=spPick(e); if(k>=0){audio();spSelect(k,true);} });
+  el.addEventListener("pointermove",e=>{ if(e.buttons) return; const k=spPick(e),T=$("spTip"); if(k<0){T.style.display="none";el.style.cursor="grab";return;} const r=box.getBoundingClientRect(); T.textContent=AT.p[k].name+" · "+LN(AT.p[k].lin); T.style.display="block"; T.style.left=Math.min(r.width-180,e.clientX-r.left+12)+"px"; T.style.top=(e.clientY-r.top+12)+"px"; el.style.cursor="pointer"; });
+  el.addEventListener("pointerleave",()=>{$("spTip").style.display="none";});
+  const LB=$("spLin"); AT.lineages.forEach(l=>{const b=document.createElement("button"),i=document.createElement("i");b.className="chip";b.setAttribute("aria-pressed","true");i.style.background=LINCOL[l];b.append(i,LN(l));b.addEventListener("click",()=>{sp.off.has(l)?sp.off.delete(l):sp.off.add(l);b.setAttribute("aria-pressed",String(!sp.off.has(l)));spPaint();});LB.append(b);});
+  for(const id of ["selSpColor","chkSpOwn","chkSpNovel","chkSpOut"]) $(id).addEventListener("change",spPaint); $("txtSp").addEventListener("input",spPaint);
+  const F=$("spFind"); for(const blk of AT.find){ const d=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p"),l=document.createElement("div"); h.textContent=blk.title; p.className="mute small"; p.textContent=blk.text; l.className="list"; for(const [k,x] of blk.rows) l.append(spRow(k,x)); d.append(h,p,l); F.append(d); }
+  const NL=$("spNotes"); for(const t of AT.meta.notes){const li=document.createElement("li");li.textContent=t;NL.append(li);}
+  spPaint();
+  let pk=0; const some=()=>{ const t=performance.now(); while(pk<AT.p.length&&performance.now()-t<14) atlasEntry(pk++); if(pk<AT.p.length) setTimeout(some,40); else { buildAtlas(); drawScatter(); fillCmp(); if(cur) spSync(); } }; setTimeout(some,600);
+}
+function spSync(){ if(!AT||!sp.pts||!cur) return; const k=AT.p.findIndex(a=>a.id===cur.id||a.cur===cur.id); if(k>=0){ if(k!==sp.sel){spMark(k);spInfo(k);} } else spMark(-1); }
+function spFrame(){ if(!sp.renderer) return; sp.controls.autoRotate=$("chkSpSpin").checked&&!matchMedia("(prefers-reduced-motion:reduce)").matches; sp.controls.update(); if(sp.halo.visible){const s=20+3*Math.sin(performance.now()/260);sp.halo.scale.set(s,s,1);} sp.renderer.render(sp.scene,sp.camera); }
+
 /* ---------- loading ---------- */
 function load(id,autoplay){
   const P=LIB.find(p=>p.id===id)||LIB[0]; if(!P) return;
@@ -1036,7 +1187,7 @@ function load(id,autoplay){
   const a=$("nowLink"); if(P.custom){a.hidden=true;}else{a.hidden=false;a.href="https://alphafold.ebi.ac.uk/entry/"+encodeURIComponent(P.id);a.textContent="AF-"+P.id+"-F1 in AlphaFold DB";}
   $("note").textContent=P.note||"";
   clearCmp(); rank=null; $("cmpList").textContent=""; $("rankMsg").textContent="Rank every protein to fill this map. Click a dot or a row to compare."; fillCmp();
-  compose(); build3d(); showStats(); onResidue(0); buildAtlas(); drawRank(); drawScatter(); drawAll();
+  compose(); build3d(); showStats(); onResidue(0); buildAtlas(); drawRank(); spSync(); drawScatter(); drawAll();
   if(was&&autoplay){ play(); }
 }
 const T3={ALA:"A",ARG:"R",ASN:"N",ASP:"D",CYS:"C",GLN:"Q",GLU:"E",GLY:"G",HIS:"H",ILE:"I",LEU:"L",LYS:"K",MET:"M",PHE:"F",PRO:"P",SER:"S",THR:"T",TRP:"W",TYR:"Y",VAL:"V",MSE:"M"};
@@ -1262,7 +1413,7 @@ function frame(t){
   if(heat){const k=Math.exp(-dt*(sw.active?2.2:3.2));for(let j=0;j<heat.length;j++)heat[j]*=k; if(!playing&&!sw.active) heat[i]=Math.max(heat[i],0.85);}
   paintTube(pos!==lastPos||sw.active);
   const pulse=1+0.18*Math.sin(t/110); glow.material.opacity=playing?0.75*pulse:0.6;
-  controls.autoRotate=S.spin&&!sw.active&&!matchMedia("(prefers-reduced-motion:reduce)").matches; controls.update(); renderer.render(scene,camera);
+  controls.autoRotate=S.spin&&!sw.active&&!matchMedia("(prefers-reduced-motion:reduce)").matches; controls.update(); renderer.render(scene,camera); spFrame();
   if(pos!==lastPos||playing||sw.active){drawCmap();drawOver();drawRoll();lastPos=pos;}
 }
 
@@ -1278,6 +1429,7 @@ async function start(saved){
   }catch(e){ $("nowName").textContent="Structures could not be loaded"; $("nowTag").textContent="Load a .pdb or .cif file below to continue"; return; }
   if(!renderer){ build3d=()=>{}; mark3d=()=>{}; paintTube=()=>{}; recolorBase=()=>{}; }
   load(S.id,false);
+  try{ initSpace(); }catch(e){ console.error(e); $("spLead").textContent="The 3D map could not start in this browser."; }
   requestAnimationFrame(frame);
   if(!renderer) setInterval(()=>{ if(!cur) return; if(playing&&ctx) pos=(ctx.currentTime-t0)/spb(); const i=resAt(Math.min(pos,total-0.001)); if(i!==lastRes){lastRes=i;onResidue(i);} drawAll(); },40);
 }

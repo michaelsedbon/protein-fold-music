@@ -1,0 +1,17 @@
+cluster,size,top_lineage,n_top,p,mix,example,q
+1,9,Bacteria,5,0.00419802635627149,"5 Bacteria, 2 Archaea, 1 Fungi, 1 Vertebrates",Glycerol uptake operon antiterminator regulatory protein,0.06716842170034384
+3,5,Bacteria,3,0.022729476924132293,"3 Bacteria, 1 Archaea, 1 Fungi",3-dehydroquinate dehydratase 2,0.12122387692870557
+5,5,Archaea,3,0.022729476924132293,"3 Archaea, 1 Bacteria, 1 Insects",Ribosomal RNA small subunit methyltransferase G,0.12122387692870557
+4,6,Archaea,3,0.040796731396966025,"3 Archaea, 2 Bacteria, 1 Fungi",Imidazole glycerol phosphate synthase subunit HisH,0.1631869255878641
+11,4,Bacteria,2,0.09977341206900178,"2 Bacteria, 1 Archaea, 1 Fungi",Glycerol-3-phosphate dehydrogenase,0.19954682413800356
+10,4,Bacteria,2,0.09977341206900178,"2 Bacteria, 2 Archaea",Acetylornithine aminotransferase,0.19954682413800356
+12,4,Bacteria,2,0.09977341206900178,"2 Bacteria, 1 Archaea, 1 Other animals",7-methyl-GTP pyrophosphatase,0.19954682413800356
+19,4,Other animals,2,0.09977341206900178,"2 Other animals, 1 Fungi, 1 Vertebrates",Calcineurin subunit B,0.19954682413800356
+7,5,Insects,2,0.1511360354989148,"2 Insects, 2 Other animals, 1 Plants",Probable glutathione S-transferase GSTF2,0.24181765679826367
+2,5,Vertebrates,2,0.1511360354989148,"2 Vertebrates, 1 Bacteria, 1 Plants, 1 Fungi",ATP synthase subunit b',0.24181765679826367
+0,6,Insects,2,0.2063056875498892,"2 Insects, 2 Vertebrates, 1 Fungi, 1 Other animals",Sphingoid long-chain base transporter RSB1,0.3000810000725661
+14,4,Plants,1,0.4611245745523896,"1 Plants, 1 Insects, 1 Vertebrates, 1 Other animals",Cytochrome b6,0.5269995137741595
+17,4,Plants,1,0.4611245745523896,"1 Plants, 1 Fungi, 1 Insects, 1 Vertebrates","Protochlorophyllide reductase, chloroplastic",0.5269995137741595
+13,4,Archaea,1,0.4611245745523896,"1 Archaea, 1 Plants, 1 Insects, 1 Other animals",Cytidine kinase,0.5269995137741595
+6,5,Bacteria,1,0.5386217093157585,"1 Bacteria, 1 Plants, 1 Fungi, 1 Vertebrates, 1 Other animals",L-rhamnose-proton symporter,0.5386217093157585
+8,5,Plants,1,0.5386217093157585,"1 Plants, 1 Fungi, 1 Insects, 1 Vertebrates, 1 Other animals","Fructose-bisphosphate aldolase 1, chloroplastic",0.5386217093157585

@@ -1,0 +1,603 @@
+uniprot,name,organism,lineage,length,mean_plddt,helix_fraction,strand_fraction,structure_class,pfam,family_range,family_confined_to_own_lineage,best_tm_in_other_lineages,best_match_other_lineage,shape_group,shape_group_size,composition_outlier_score,hydrophobic_fraction,net_charge_per_residue,map_x,map_y,map_z
+P12758,Uridine phosphorylase,Escherichia coli,Bacteria,253,96.7,0.423,0.344,Helix and sheet,PF01048,Widespread,False,0.766,F6X2V8,39,2,-0.93,0.411,-0.02,-15.69,6.31,-16.69
+P30300,Glycerol uptake operon antiterminator regulatory protein,Bacillus subtilis,Bacteria,192,94.0,0.557,0.323,Helix and sheet,PF04309,Bacteria,True,0.794,B7Q5K1,1,10,-0.32,0.406,0.005,4.16,-27.95,-43.34
+P9WPZ7,Acetylornithine aminotransferase,Mycobacterium tuberculosis,Bacteria,400,97.3,0.443,0.282,Helix and sheet,PF00202,Widespread,False,0.684,Q8TNI1,10,4,0.76,0.463,-0.018,-62.96,-22.95,-4.76
+Q55141,Acetolactate synthase small subunit,Synechocystis sp.,Bacteria,172,93.3,0.378,0.483,Helix and sheet,PF22629;PF10369,Widespread,False,0.502,Q5JJE8,-1,1,0.15,0.442,-0.017,-45.14,32.05,6.01
+P0DPB9,Phenazine biosynthesis protein PhzD1,Pseudomonas aeruginosa,Bacteria,207,97.9,0.469,0.222,Helix and sheet,PF00857,Widespread,False,0.535,A0A2K3DU55,-1,1,0.77,0.44,-0.024,-27.27,-22.16,-13.79
+O25156,Pyridoxal phosphate homeostasis protein,Helicobacter pylori,Bacteria,222,97.1,0.545,0.266,Helix and sheet,PF01168,Widespread,False,0.684,Q7SDR1,1,10,-0.04,0.396,0.005,-0.73,-31.74,-39.5
+Q9WYV6,Thiamine-binding protein TM_0486,Thermotoga maritima,Bacteria,94,97.0,0.457,0.351,Helix and sheet,PF01910,Widespread,False,0.683,P96022,22,3,-0.01,0.383,-0.021,-35.66,26.43,2.05
+O87715,Chemotaxis protein CheW,Caulobacter vibrioides,Bacteria,155,86.5,0.181,0.594,Mostly sheet,PF01584,Bacteria,True,0.44,O77932,-1,1,1.64,0.452,-0.032,-22.55,33.06,35.94
+P0AFM6,Phage shock protein A,Escherichia coli,Bacteria,222,85.4,0.95,0.0,Mostly helix,PF04012,Widespread,False,0.526,Q6GL11,40,2,2.26,0.396,-0.027,29.89,33.88,-27.83
+P39120,Citrate synthase 2,Bacillus subtilis,Bacteria,372,96.2,0.659,0.078,Mostly helix,PF00285,Widespread,False,0.335,P06007,-1,1,-0.73,0.382,-0.032,-5.88,-38.36,6.46
+P9WMC1,HTH-type transcriptional regulator EthR,Mycobacterium tuberculosis,Bacteria,216,91.9,0.792,0.019,Mostly helix,PF21313;PF00440,Bacteria,True,0.474,Q8GW19,-1,1,0.3,0.431,-0.028,25.11,-28.74,0.81
+P73562,Carboxyaminopropylagmatine decarboxylase,Synechocystis sp.,Bacteria,387,94.5,0.266,0.349,Helix and sheet,PF00278,Widespread,False,0.433,Q4KMC8,-1,1,-0.43,0.393,-0.041,0.14,-37.32,-35.36
+Q9I6P3,3-dehydroquinate dehydratase 2,Pseudomonas aeruginosa,Bacteria,148,95.9,0.439,0.23,Helix and sheet,PF01220,Widespread,False,0.968,Q4WZ01,3,6,2.36,0.439,-0.014,-22.02,-16.17,-10.98
+O25614,Glycerol-3-phosphate dehydrogenase,Helicobacter pylori,Bacteria,312,96.8,0.676,0.183,Mostly helix,PF07479;PF01210,Widespread,False,0.558,Q97X13,11,4,-0.61,0.458,0.013,-48.38,-34.27,4.01
+Q9WZG6,Ribosomal RNA small subunit methyltransferase G,Thermotoga maritima,Bacteria,238,94.4,0.504,0.29,Helix and sheet,PF02527,Bacteria,True,0.702,Q5JIZ3,5,5,0.78,0.395,0.013,-52.11,0.16,-10.67
+Q9A727,Indole-3-glycerol phosphate synthase,Caulobacter vibrioides,Bacteria,262,96.8,0.542,0.317,Helix and sheet,PF00218,Widespread,False,0.666,Q4KMC8,1,10,0.33,0.492,-0.034,5.5,-27.6,-35.63
+P0A729,7-methyl-GTP pyrophosphatase,Escherichia coli,Bacteria,194,96.2,0.397,0.356,Helix and sheet,PF02545,Widespread,False,0.669,Q8TJS1,12,4,-0.92,0.366,-0.021,-36.45,-4.62,16.74
+P38049,Heme-degrading monooxygenase HmoB,Bacillus subtilis,Bacteria,166,91.2,0.265,0.476,Mostly sheet,PF03992,Widespread,False,0.507,Q4VQY3,41,2,0.04,0.355,-0.036,-35.93,31.5,20.71
+P9WL45,Coproheme decarboxylase,Mycobacterium tuberculosis,Bacteria,231,97.3,0.394,0.351,Helix and sheet,PF06778,Prokaryotes,False,0.386,O61367,41,2,0.57,0.42,-0.026,-40.66,29.09,20.02
+P74193,Threonine synthase,Synechocystis sp.,Bacteria,382,91.0,0.466,0.217,Helix and sheet,PF00291,Widespread,False,0.367,P20287,-1,1,-0.83,0.411,0.0,-37.08,-18.13,-39.41
+Q9ZFK4,2-dehydro-3-deoxyphosphooctonate aldolase,Pseudomonas aeruginosa,Bacteria,281,97.0,0.363,0.352,Helix and sheet,PF00793,Widespread,False,0.654,Q4KMC8,1,10,0.33,0.423,-0.011,6.16,-19.75,-34.84
+O25929,Flagellar assembly factor FliW 2,Helicobacter pylori,Bacteria,129,94.0,0.171,0.574,Mostly sheet,PF02623,Bacteria,True,0.431,P29498,-1,1,0.84,0.442,-0.023,-18.39,24.83,36.89
+Q9X0C4,Putative UDP-N-acetylglucosamine 2-epimerase,Thermotoga maritima,Bacteria,378,95.2,0.553,0.225,Helix and sheet,PF02350,Widespread,False,0.722,Q58652,23,3,0.58,0.407,-0.032,-44.72,-19.14,-20.4
+Q9A8T2,Adenylate kinase,Caulobacter vibrioides,Bacteria,191,95.3,0.738,0.162,Mostly helix,PF00406,Widespread,False,0.927,P25824,42,2,1.35,0.435,-0.037,-30.19,-24.64,-36.8
+P0A7K2,Large ribosomal subunit protein bL12,Escherichia coli,Bacteria,121,77.0,0.678,0.19,Mostly helix,PF00542;PF16320,Widespread,False,0.482,Q8TTK2,-1,1,2.12,0.529,-0.066,-46.51,36.5,-0.38
+P06535,Sporulation initiation phosphotransferase B,Bacillus subtilis,Bacteria,192,94.0,0.573,0.255,Helix and sheet,PF14689;PF14682,Bacteria,True,0.438,B0FWC6,-1,1,0.26,0.38,-0.073,17.41,1.97,-25.15
+P9WFZ5,Trehalose-phosphate phosphatase,Mycobacterium tuberculosis,Bacteria,391,92.9,0.432,0.34,Helix and sheet,PF02358,Widespread,False,0.45,Q8U381,-1,1,1.83,0.432,-0.028,-11.49,-31.85,-10.26
+Q55899,Putative cell division topological specificity factor,Synechocystis sp.,Bacteria,97,75.5,0.34,0.361,Helix and sheet,PF03776,Widespread,False,0.573,P57705,-1,1,1.25,0.371,0.0,-17.86,31.21,5.74
+Q9I6V2,Methyl-accepting chemotaxis protein McpA,Pseudomonas aeruginosa,Bacteria,390,81.3,0.818,0.005,Mostly helix,PF00015,Bacteria,True,0.341,O45717,-1,1,0.84,0.441,-0.028,23.6,45.0,-34.11
+Q48248,CDP-diacylglycerol pyrophosphatase,Helicobacter pylori,Bacteria,244,93.2,0.328,0.328,Helix and sheet,PF02611,Bacteria,True,0.607,P0CN76,-1,1,-0.81,0.377,0.025,-11.22,18.22,6.59
+P36203,Protein RecA,Thermotoga maritima,Bacteria,356,90.9,0.466,0.329,Helix and sheet,PF21096;PF00154,Widespread,False,0.618,Q67EU8,43,2,1.19,0.388,-0.006,-20.58,-23.07,-50.45
+Q9A6T5,5'-nucleotidase SurE,Caulobacter vibrioides,Bacteria,263,94.2,0.323,0.365,Helix and sheet,PF01975,Widespread,False,0.455,Q39617,-1,1,-0.6,0.407,-0.027,-25.62,1.85,-11.49
+P0A7J0,"3,4-dihydroxy-2-butanone 4-phosphate synthase",Escherichia coli,Bacteria,217,96.4,0.484,0.3,Helix and sheet,PF00926,Widespread,False,0.397,Q8TNI1,-1,1,0.71,0.396,-0.051,-13.3,18.45,14.44
+P9WGH1,ECF RNA polymerase sigma factor SigC,Mycobacterium tuberculosis,Bacteria,185,86.0,0.773,0.005,Mostly helix,PF04542;PF08281,Bacteria,True,0.48,P78383,-1,1,0.85,0.438,-0.016,23.43,-0.42,19.14
+P74218,Hydrogenase maturation factor HypB,Synechocystis sp.,Bacteria,285,83.3,0.432,0.211,Helix and sheet,PF02492,Widespread,False,0.546,O42906,-1,1,-0.28,0.368,-0.039,-25.57,-17.54,-27.05
+Q9HVD7,Ferrochelatase,Pseudomonas aeruginosa,Bacteria,340,97.0,0.556,0.253,Helix and sheet,PF00762,Widespread,False,0.435,P53839,-1,1,-0.02,0.415,-0.009,-43.64,-19.02,-1.38
+O25972,Ribosomal RNA small subunit methyltransferase A,Helicobacter pylori,Bacteria,271,94.6,0.524,0.232,Helix and sheet,PF00398,Widespread,False,0.562,P57705,-1,1,0.69,0.417,0.026,-57.31,4.57,-15.98
+Q9X192,Iron-sulfur cluster assembly scaffold protein IscU,Thermotoga maritima,Bacteria,142,94.7,0.486,0.282,Helix and sheet,PF01592,Widespread,False,0.504,Q8W4Y5,-1,1,1.2,0.401,-0.007,0.45,-2.37,26.76
+Q9A8I5,Phosphate acyltransferase,Caulobacter vibrioides,Bacteria,360,90.6,0.564,0.236,Helix and sheet,PF02504,Bacteria,True,0.557,O13696,44,2,0.08,0.428,-0.017,-30.15,10.7,-40.72
+P30178,Hydroxycarboxylate dehydrogenase B,Escherichia coli,Bacteria,361,97.4,0.474,0.305,Helix and sheet,PF02615,Widespread,False,0.34,Q9LHJ9,-1,1,-0.04,0.41,-0.03,9.74,4.17,18.32
+P45707,Sporulation inhibitor of replication protein SirA,Bacillus subtilis,Bacteria,148,93.9,0.486,0.358,Helix and sheet,PF10747,Bacteria,True,0.515,Q5JDS7,45,2,0.54,0.372,0.0,-24.47,19.88,8.92
+P9WIA1,Low molecular weight protein-tyrosine phosphatase A,Mycobacterium tuberculosis,Bacteria,163,94.6,0.491,0.252,Helix and sheet,PF01451,Widespread,False,0.621,P20287,-1,1,1.38,0.387,-0.031,-34.9,-10.08,-19.18
+P73123,Probable RuBisCO transcriptional regulator,Synechocystis sp.,Bacteria,345,87.5,0.475,0.249,Helix and sheet,PF00126;PF03466,Bacteria,True,0.469,O94048,-1,1,-0.59,0.391,-0.017,-43.56,20.5,-28.99
+Q9I6A8,dITP/XTP pyrophosphatase,Pseudomonas aeruginosa,Bacteria,197,96.3,0.411,0.284,Helix and sheet,PF01725,Widespread,False,0.867,Q8TJS1,12,4,0.44,0.437,-0.015,-29.11,-3.62,14.93
+O25290,Diaminopimelate epimerase,Helicobacter pylori,Bacteria,273,93.9,0.223,0.542,Mostly sheet,PF01678,Widespread,False,0.396,Q57813,-1,1,-0.41,0.399,-0.007,-16.45,6.1,15.41
+Q9WYJ7,Probable endonuclease 4,Thermotoga maritima,Bacteria,287,98.1,0.512,0.202,Helix and sheet,PF01261,Widespread,False,0.653,Q7SDR1,1,10,-0.69,0.355,-0.031,9.52,-20.33,-48.05
+Q9A8Y2,UPF0178 protein CC_1215,Caulobacter vibrioides,Bacteria,153,93.5,0.523,0.235,Helix and sheet,PF02639,Bacteria,True,0.608,P20287,3,6,-0.36,0.458,0.0,-30.67,-3.83,-17.01
+P27125,L-rhamnose-proton symporter,Escherichia coli,Bacteria,344,92.9,0.863,0.029,Mostly helix,PF06379,Bacteria,True,0.744,P40107,6,5,0.7,0.541,0.035,24.23,-44.8,-3.52
+O31612,NAD kinase 1,Bacillus subtilis,Bacteria,266,94.8,0.229,0.556,Mostly sheet,PF01513;PF20143,Widespread,False,0.373,Q90891,-1,1,-1.61,0.383,-0.023,-30.57,-1.96,-3.98
+O53423,GDSL-like esterase Rv1075c,Mycobacterium tuberculosis,Bacteria,314,84.2,0.548,0.143,Mostly helix,PF13472,Widespread,False,0.456,Q39617,-1,1,0.47,0.42,0.054,-24.24,-12.8,-19.01
+P74593,Probable glutaredoxin slr1562,Synechocystis sp.,Bacteria,109,90.4,0.505,0.239,Helix and sheet,PF00462,Widespread,False,0.73,P55142,24,3,1.46,0.404,0.018,4.42,-10.13,-15.64
+Q9HUI9,Arginine--pyruvate transaminase AruH,Pseudomonas aeruginosa,Bacteria,393,95.9,0.501,0.254,Helix and sheet,PF00155,Widespread,False,0.908,Q58097,10,4,1.28,0.448,-0.031,-59.19,-24.18,-10.66
+P56039,Large ribosomal subunit protein uL14,Helicobacter pylori,Bacteria,122,96.4,0.066,0.664,Mostly sheet,PF00238,Widespread,False,0.982,Q2PMP9,46,2,0.17,0.426,0.115,-29.81,26.28,44.53
+Q9X0C8,Imidazole glycerol phosphate synthase subunit HisH,Thermotoga maritima,Bacteria,201,97.2,0.303,0.463,Mostly sheet,PF00117,Widespread,False,0.833,Q5JFR2,4,6,-0.02,0.358,-0.01,-27.32,5.02,-23.76
+Q9A5A7,UDP-N-acetylenolpyruvoylglucosamine reductase,Caulobacter vibrioides,Bacteria,301,96.8,0.292,0.462,Mostly sheet,PF01565;PF02873,Bacteria,True,0.376,O93715,-1,1,-0.47,0.415,-0.02,-47.09,11.46,9.76
+P0ABG1,Phosphatidate cytidylyltransferase,Escherichia coli,Bacteria,285,92.7,0.853,0.042,Mostly helix,PF01148,Widespread,False,0.441,P28777,-1,1,0.47,0.568,0.021,0.75,-39.72,9.37
+P54166,Processive diacylglycerol beta-glucosyltransferase,Bacillus subtilis,Bacteria,382,90.6,0.586,0.191,Mostly helix,PF00534;PF06925,Widespread,False,0.764,Q58652,23,3,-0.77,0.377,0.01,-45.1,-19.65,-26.72
+I6Y204,D-alanyl-D-alanine carboxypeptidase DacB2,Mycobacterium tuberculosis,Bacteria,291,93.9,0.351,0.361,Helix and sheet,PF00768,Bacteria,True,0.359,Q67EU8,-1,1,0.34,0.443,-0.024,-15.7,4.6,27.5
+P53580,Methionine aminopeptidase B,Synechocystis sp.,Bacteria,274,93.1,0.277,0.442,Mostly sheet,PF00557,Widespread,False,0.398,P0CQ02,-1,1,-1.02,0.394,-0.015,-27.34,-7.88,36.82
+Q9I340,Enolase-phosphatase E1,Pseudomonas aeruginosa,Bacteria,249,89.5,0.53,0.189,Helix and sheet,PF00702,Widespread,False,0.47,Q97VX5,-1,1,2.16,0.422,-0.04,-20.98,-28.22,-10.37
+P36206,DNA-binding protein HU,Thermotoga maritima,Bacteria,90,96.5,0.522,0.456,Helix and sheet,PF00216,Bacteria,True,0.503,B7SB92,-1,1,1.83,0.378,0.167,44.46,17.07,-0.21
+Q9A6H4,Ketol-acid reductoisomerase,Caulobacter vibrioides,Bacteria,339,97.4,0.681,0.177,Mostly helix,PF01450;PF07991,Widespread,False,0.899,Q97X13,11,4,-1.1,0.416,-0.024,-49.87,-34.64,-3.8
+P77754,Periplasmic chaperone Spy,Escherichia coli,Bacteria,161,76.4,0.522,0.0,Mostly helix,PF07813,Bacteria,True,0.484,P04829,-1,1,1.72,0.391,0.043,23.54,3.86,0.0
+O34777,Organic hydroperoxide resistance transcriptional regulator,Bacillus subtilis,Bacteria,147,93.3,0.748,0.129,Mostly helix,PF22381,Bacteria,True,0.526,Q57813,-1,1,-0.17,0.354,-0.007,11.21,10.55,1.59
+P9WNC1,Endonuclease 8 2,Mycobacterium tuberculosis,Bacteria,255,95.6,0.263,0.486,Mostly sheet,PF01149;PF06831,Widespread,False,0.423,Q17335,-1,1,1.42,0.4,0.024,28.36,15.0,48.38
+P27183,ATP synthase subunit b',Synechocystis sp.,Bacteria,143,92.6,0.923,0.0,Mostly helix,PF00430,Widespread,False,0.794,A8J785,2,7,0.98,0.441,-0.028,21.34,35.11,-33.06
+Q9HXY9,Ribonuclease HII,Pseudomonas aeruginosa,Bacteria,201,92.8,0.478,0.234,Helix and sheet,PF01351,Widespread,False,0.43,P04829,-1,1,-0.18,0.448,-0.01,-11.92,-8.1,12.67
+O25678,Flagellum site-determining protein YlxH,Helicobacter pylori,Bacteria,294,83.7,0.503,0.214,Helix and sheet,PF10609,Widespread,False,0.697,A7SE07,25,3,0.6,0.401,0.007,-18.81,-22.78,-25.65
+Q9X1A4,Adenine phosphoribosyltransferase,Thermotoga maritima,Bacteria,173,96.4,0.329,0.462,Helix and sheet,PF00156,Widespread,False,0.64,P09383,-1,1,1.0,0.428,-0.006,-39.13,-17.85,7.65
+P58184,Tetraacyldisaccharide 4'-kinase,Caulobacter vibrioides,Bacteria,335,93.2,0.397,0.337,Helix and sheet,PF02606,Widespread,False,0.504,Q58652,-1,1,1.23,0.457,0.015,-31.15,-21.46,-25.36
+P23894,Protease HtpX,Escherichia coli,Bacteria,293,81.4,0.747,0.075,Mostly helix,PF01435,Widespread,False,0.389,Q9HNE5,-1,1,-0.67,0.488,-0.003,12.78,-32.61,0.17
+P39135,4'-phosphopantetheinyl transferase Sfp,Bacillus subtilis,Bacteria,224,96.0,0.397,0.357,Helix and sheet,PF22624;PF01648,Widespread,False,0.487,P57705,-1,1,0.24,0.317,-0.036,-28.64,-1.63,32.31
+P9WII7,Pyridoxal 5'-phosphate synthase subunit PdxT,Mycobacterium tuberculosis,Bacteria,198,95.3,0.354,0.48,Helix and sheet,PF01174,Widespread,False,0.92,Q5JFR2,4,6,2.85,0.475,-0.03,-24.65,9.33,-28.09
+O86428,Branched-chain-amino-acid aminotransferase,Pseudomonas aeruginosa,Bacteria,307,97.3,0.368,0.41,Helix and sheet,PF01063,Widespread,False,0.386,Q17QB3,-1,1,-0.18,0.397,-0.023,-57.93,16.24,0.62
+P56467,Bifunctional protein FolD,Helicobacter pylori,Bacteria,290,96.4,0.479,0.286,Helix and sheet,PF00763;PF02882,Widespread,False,0.649,Q5JHM9,47,2,0.72,0.421,0.014,-39.67,-10.36,-2.73
+Q9WZI9,D-aminoacyl-tRNA deacylase,Thermotoga maritima,Bacteria,149,97.9,0.268,0.537,Mostly sheet,PF02580,Widespread,False,0.502,P0CR44,-1,1,-0.7,0.389,0.007,-19.59,-37.52,-1.58
+Q9A6M3,Exodeoxyribonuclease 7 small subunit,Caulobacter vibrioides,Bacteria,84,84.7,0.75,0.024,Mostly helix,PF02609,Bacteria,True,0.709,P38279,48,2,-0.37,0.44,-0.071,33.77,-3.44,0.64
+P0AAP3,Transcriptional repressor FrmR,Escherichia coli,Bacteria,91,88.8,0.901,0.0,Mostly helix,PF02583,Bacteria,True,0.721,Q8AXV1,49,2,-0.43,0.363,-0.011,29.18,-11.44,3.6
+O31663,Methylthioribose kinase,Bacillus subtilis,Bacteria,397,95.5,0.572,0.194,Helix and sheet,PF01636,Widespread,False,0.621,A7SK27,50,2,-0.68,0.39,-0.058,-9.67,-52.48,13.15
+P9WH11,"dTDP-4-dehydrorhamnose 3,5-epimerase",Mycobacterium tuberculosis,Bacteria,202,97.8,0.183,0.584,Mostly sheet,PF00908,Bacteria,True,0.547,Q5KD76,26,3,0.06,0.386,-0.05,-2.07,45.07,38.91
+P52640,Small ribosomal subunit biogenesis GTPase RsgA,Synechocystis sp.,Bacteria,369,77.6,0.344,0.331,Helix and sheet,PF03193,Bacteria,True,0.329,Q17NP0,-1,1,-0.38,0.341,-0.019,-28.78,-37.35,4.59
+P46384,Protein PilG,Pseudomonas aeruginosa,Bacteria,135,90.6,0.489,0.252,Helix and sheet,PF00072,Widespread,False,0.755,P30669,3,6,-0.1,0.407,0.0,-29.06,-11.63,-12.35
+P55986,Uncharacterized RNA pseudouridine synthase HP_1459,Helicobacter pylori,Bacteria,262,91.4,0.282,0.458,Mostly sheet,PF00849;PF01479,Widespread,False,0.594,Q5JJE8,-1,1,1.97,0.408,0.069,-55.75,25.84,-2.24
+Q9WYQ4,Glycerol dehydrogenase,Thermotoga maritima,Bacteria,364,97.1,0.596,0.187,Mostly helix,PF00465,Widespread,False,0.386,Q8TNI1,-1,1,-0.6,0.407,-0.03,-22.57,-12.9,7.52
+O52531,Flagellin FljO,Caulobacter vibrioides,Bacteria,273,92.3,0.766,0.117,Mostly helix,PF00700;PF00669,Bacteria,True,0.42,Q8U3T0,-1,1,3.73,0.399,0.011,32.84,41.14,-25.33
+P75862,Cell division protein ZapC,Escherichia coli,Bacteria,180,91.8,0.194,0.483,Mostly sheet,PF07126;PF21083,Bacteria,True,0.432,Q8TTK2,-1,1,0.09,0.444,-0.033,0.77,6.63,-17.1
+Q58644,3-hexulose-6-phosphate isomerase,Methanocaldococcus jannaschii,Archaea,180,96.8,0.578,0.222,Helix and sheet,PF01380,Widespread,False,0.537,Q9X0C4,51,2,1.52,0.422,0.011,-33.25,-24.8,1.79
+Q9UXF5,Replication factor C small subunit,Saccharolobus solfataricus,Archaea,330,91.8,0.679,0.106,Mostly helix,PF00004;PF08542,Widespread,False,0.928,O94449,52,2,-0.54,0.4,-0.012,-55.8,-29.16,-28.75
+Q9HNA2,Transcription initiation factor IIB 1,Halobacterium salinarum,Archaea,287,90.5,0.624,0.094,Mostly helix,PF00382;PF08271,Widespread,False,0.361,O94449,-1,1,0.87,0.341,0.003,51.87,18.27,15.64
+Q8U017,Small ribosomal subunit protein uS5,Pyrococcus furiosus,Archaea,236,85.9,0.419,0.36,Helix and sheet,PF00333;PF03719,Widespread,False,0.396,Q9XW79,-1,1,-0.78,0.39,0.038,3.73,13.48,56.2
+Q5JHM9,Aspartate carbamoyltransferase catalytic subunit,Thermococcus kodakarensis,Archaea,310,95.2,0.455,0.287,Helix and sheet,PF00185;PF02729,Widespread,False,0.612,P56467,47,2,0.77,0.394,-0.016,-42.9,-8.0,0.62
+Q8TIP4,UPF0292 protein MA_4098,Methanosarcina acetivorans,Archaea,144,92.8,0.715,0.139,Mostly helix,PF01751,Widespread,False,0.577,Q17335,53,2,-0.0,0.368,0.007,-25.82,-25.47,6.25
+B5BLW5,Arylesterase,Saccharolobus solfataricus,Archaea,306,95.9,0.484,0.271,Helix and sheet,PF07859,Widespread,False,0.538,Q4WCX7,54,2,-1.22,0.402,-0.003,-28.83,-8.03,-37.04
+Q58258,Tetrahydromethanopterin S-methyltransferase subunit D,Methanocaldococcus jannaschii,Archaea,230,89.9,0.713,0.126,Mostly helix,PF04207,Archaea,True,0.571,P27125,-1,1,1.76,0.522,-0.004,24.82,-49.54,1.27
+Q9HRI1,"Fructose-1,6-bisphosphatase class 1",Halobacterium salinarum,Archaea,287,93.4,0.355,0.401,Helix and sheet,PF00316;PF18913,Widespread,False,0.722,P54928,55,2,0.81,0.394,-0.115,-37.33,-4.51,32.67
+P58853,Histidine biosynthesis bifunctional protein HisIE,Pyrococcus furiosus,Archaea,209,94.2,0.483,0.287,Helix and sheet,PF01502;PF01503,Widespread,False,0.383,Q6T938,-1,1,-0.18,0.349,0.01,34.67,3.99,10.45
+Q5JEK6,Cytidine kinase,Thermococcus kodakarensis,Archaea,278,96.4,0.406,0.403,Helix and sheet,PF00294,Widespread,False,0.828,Q5GA22,13,4,-0.25,0.417,-0.018,-18.73,-8.87,-43.24
+Q8TIY5,Flap endonuclease 1,Methanosarcina acetivorans,Archaea,338,90.6,0.589,0.237,Helix and sheet,PF00867;PF00752,Widespread,False,0.926,A7UW97,27,3,-1.45,0.373,-0.015,-15.16,-51.48,-27.63
+O93715,Glucose 1-dehydrogenase,Saccharolobus solfataricus,Archaea,366,98.0,0.361,0.445,Helix and sheet,PF08240;PF16912,Widespread,False,0.78,Q17335,56,2,-0.93,0.369,-0.003,-53.46,-5.14,7.2
+Q58499,(5-formylfuran-3-yl)methyl phosphate synthase,Methanocaldococcus jannaschii,Archaea,235,97.5,0.532,0.315,Helix and sheet,PF04476,Prokaryotes,False,0.766,B7Q5K1,1,10,0.15,0.434,-0.013,4.79,-21.47,-42.06
+Q97UL6,Phosphomevalonate kinase,Saccharolobus solfataricus,Archaea,323,94.4,0.495,0.362,Helix and sheet,PF08544;PF00288,Widespread,False,0.339,A9S5R3,-1,1,0.19,0.396,-0.003,-4.18,-24.11,12.07
+Q9HR44,Aspartyl/glutamyl-tRNA(Asn/Gln) amidotransferase subunit C,Halobacterium salinarum,Archaea,91,91.8,0.451,0.099,Mostly helix,PF02686,Widespread,False,0.718,Q16Q94,-1,1,1.4,0.385,-0.242,47.21,-4.82,-22.15
+Q8U3J0,Protein PF0476,Pyrococcus furiosus,Archaea,252,94.0,0.492,0.349,Helix and sheet,PF00994,Widespread,False,0.455,P34370,-1,1,-0.41,0.397,-0.004,-13.39,-7.48,-9.99
+Q5JDS7,S-adenosylmethionine decarboxylase proenzyme,Thermococcus kodakarensis,Archaea,143,93.2,0.308,0.559,Mostly sheet,PF02675,Prokaryotes,False,0.623,O61367,45,2,-0.7,0.385,-0.056,-30.17,21.82,8.55
+Q8TTC6,UPF0228 protein MA_0511,Methanosarcina acetivorans,Archaea,204,85.0,0.373,0.338,Helix and sheet,PF05727,Archaea,True,0.376,Q8WTE6,-1,1,0.36,0.373,-0.054,-27.61,35.49,7.27
+P96022,DNA polymerase IV,Saccharolobus solfataricus,Archaea,354,93.8,0.494,0.319,Helix and sheet,PF00817;PF11798,Widespread,False,0.349,A7UW97,-1,1,1.15,0.407,0.04,-42.13,21.85,-4.82
+Q57972,Cobalt-precorrin-6A reductase,Methanocaldococcus jannaschii,Archaea,249,94.7,0.498,0.293,Helix and sheet,PF02571,Prokaryotes,False,0.607,Q9X0C4,-1,1,0.84,0.406,0.016,-41.18,-18.16,-13.74
+Q9HNE5,Lycopene beta-cyclase,Halobacterium salinarum,Archaea,237,96.1,0.781,0.093,Mostly helix,PF18916,Prokaryotes,False,0.468,B4FUP5,-1,1,3.69,0.557,0.017,13.28,-37.8,6.11
+Q8U002,Small ribosomal subunit protein uS19,Pyrococcus furiosus,Archaea,132,91.2,0.341,0.227,Helix and sheet,PF00203,Widespread,False,0.46,Q32L00,-1,1,0.89,0.364,0.129,14.52,50.54,26.78
+Q5JDD5,Transcription factor E,Thermococcus kodakarensis,Archaea,185,90.1,0.627,0.2,Mostly helix,PF02002,Widespread,False,0.469,A0A088MF62,-1,1,0.21,0.324,-0.005,19.41,14.53,2.54
+Q8TQ37,UPF0280 protein MA_1715,Methanosarcina acetivorans,Archaea,253,89.6,0.332,0.379,Helix and sheet,PF27030,Prokaryotes,False,0.423,Q17QB3,-1,1,-0.62,0.439,-0.02,-6.61,-3.24,23.24
+A0A0E3KBH3,2-oxoacid:ferredoxin oxidoreductase subunit beta,Saccharolobus solfataricus,Archaea,305,97.1,0.403,0.318,Helix and sheet,PF12367;PF02775,Prokaryotes,False,0.415,Q767F1,-1,1,-1.24,0.354,0.0,-28.25,-11.72,-3.67
+Q58097,(5-formylfuran-3-yl)methyl phosphate transaminase,Methanocaldococcus jannaschii,Archaea,370,97.8,0.519,0.249,Helix and sheet,PF00155,Widespread,False,0.963,Q9HUI9,10,4,0.39,0.373,-0.03,-64.69,-24.47,-11.52
+Q97U96,Arabinonate dehydratase,Saccharolobus solfataricus,Archaea,373,96.6,0.517,0.282,Helix and sheet,PF13378;PF02746,Widespread,False,0.459,Q7SDR1,-1,1,0.2,0.389,-0.021,13.7,-28.93,-33.71
+Q9HPK9,Adenosylcobinamide amidohydrolase,Halobacterium salinarum,Archaea,231,93.0,0.264,0.455,Mostly sheet,PF01955,Prokaryotes,False,0.374,P91829,-1,1,1.43,0.424,-0.052,2.22,2.76,30.73
+Q51732,Deglycase PfpI,Pyrococcus furiosus,Archaea,166,98.7,0.392,0.398,Helix and sheet,PF01965,Widespread,False,0.899,Q5AF03,4,6,-0.26,0.398,-0.024,-28.61,-3.74,-25.57
+Q5JFK6,tRNA(Phe) 7-((3-amino-3-carboxypropyl)-4-demethylwyosine(37)-N(4))-methyltransferase 1,Thermococcus kodakarensis,Archaea,198,97.1,0.465,0.389,Helix and sheet,PF02676,Widespread,False,0.447,Q3T124,-1,1,-0.38,0.394,-0.015,6.97,14.67,26.85
+Q8TTK2,Putative nickel insertion protein,Methanosarcina acetivorans,Archaea,396,92.7,0.427,0.444,Helix and sheet,PF01969,Prokaryotes,False,0.284,Q9A8I5,-1,1,0.73,0.437,-0.025,-40.74,34.2,-12.81
+O54288,2-dehydro-3-deoxy-phosphogluconate/2-dehydro-3-deoxy-6-phosphogalactonate aldolase,Saccharolobus solfataricus,Archaea,294,97.7,0.575,0.201,Helix and sheet,PF00701,Widespread,False,0.61,Q42690,1,10,0.47,0.374,-0.003,12.13,-23.99,-40.36
+Q58133,HTH-type transcriptional regulator Ptr2,Methanocaldococcus jannaschii,Archaea,140,96.8,0.5,0.279,Helix and sheet,PF01037;PF13412,Prokaryotes,False,0.494,P07260,-1,1,0.23,0.371,0.007,-35.88,35.15,3.37
+Q97X13,Putative ketol-acid reductoisomerase 3,Saccharolobus solfataricus,Archaea,332,96.7,0.654,0.199,Mostly helix,PF01450;PF07991,Widespread,False,0.917,Q9A6H4,11,4,-0.46,0.434,-0.024,-44.88,-33.3,-2.83
+P13077,Flagellin B2,Halobacterium salinarum,Archaea,196,87.8,0.311,0.515,Mostly sheet,PF01917,Archaea,True,0.454,V5IRP6,-1,1,2.02,0.393,-0.071,-4.93,43.42,-3.85
+Q8U3T0,Prefoldin subunit alpha,Pyrococcus furiosus,Archaea,146,95.1,0.712,0.205,Mostly helix,PF02996,Widespread,False,0.745,O52531,-1,1,1.34,0.397,-0.027,32.25,36.45,-21.66
+Q5JIZ3,N(4)-bis(aminopropyl)spermidine synthase,Thermococcus kodakarensis,Archaea,351,96.5,0.51,0.245,Helix and sheet,PF01861,Prokaryotes,False,0.496,Q9WZG6,-1,1,-0.88,0.376,-0.051,-51.59,-5.99,-7.96
+Q8TH85,RNA 3'-terminal phosphate cyclase,Methanosarcina acetivorans,Archaea,355,93.0,0.335,0.392,Helix and sheet,PF01137;PF05189,Widespread,False,0.35,Q9U2H1,-1,1,-0.85,0.366,0.014,11.28,-11.81,-29.74
+Q58652,Uncharacterized glycosyltransferase MJ1255,Methanocaldococcus jannaschii,Archaea,394,91.4,0.548,0.274,Helix and sheet,PF04101,Widespread,False,0.743,P54166,23,3,1.79,0.36,0.046,-40.81,-22.47,-23.97
+P95855,DNA protection during starvation protein,Saccharolobus solfataricus,Archaea,188,95.2,0.713,0.021,Mostly helix,PF00210,Widespread,False,0.672,Q7KRU8,28,3,-0.55,0.346,-0.032,32.58,-27.65,20.98
+Q06842,Large ribosomal subunit protein uL23,Halobacterium salinarum,Archaea,84,94.8,0.429,0.405,Helix and sheet,PF00276,Widespread,False,0.596,P0CX31,-1,1,1.31,0.417,-0.131,-17.85,37.14,1.22
+Q8U4E6,Plant-type L-asparaginase,Pyrococcus furiosus,Archaea,306,92.4,0.428,0.35,Helix and sheet,PF01112,Widespread,False,0.918,Q5BKW9,57,2,0.37,0.422,-0.007,-28.31,-17.95,27.01
+Q5JFN1,Fibrillarin-like rRNA/tRNA 2'-O-methyltransferase,Thermococcus kodakarensis,Archaea,226,97.3,0.319,0.412,Helix and sheet,PF01269,Widespread,False,0.657,Q767F1,5,5,0.55,0.376,0.013,-52.63,-3.17,-16.36
+Q8TIF3,7-cyano-7-deazaguanine synthase,Methanosarcina acetivorans,Archaea,231,96.1,0.528,0.169,Mostly helix,PF06508,Prokaryotes,False,0.584,P0CS70,58,2,-0.93,0.403,-0.056,-22.36,-42.13,-13.09
+Q97YC2,CRISPR-associated endoribonuclease Cas2 1,Saccharolobus solfataricus,Archaea,101,88.7,0.426,0.327,Helix and sheet,PF09827,Prokaryotes,False,0.608,Q9WYV6,22,3,1.2,0.396,0.01,-40.5,28.85,0.03
+Q9HNU9,"7,8-didemethyl-8-hydroxy-5-deazariboflavin synthase",Halobacterium salinarum,Archaea,367,94.5,0.428,0.294,Helix and sheet,PF04055,Widespread,False,0.594,B8A031,59,2,1.3,0.381,-0.082,-0.87,-14.07,-37.31
+Q8U150,Protein pelota homolog,Pyrococcus furiosus,Archaea,356,91.3,0.466,0.382,Helix and sheet,PF03464;PF03465;PF26356,Widespread,False,0.368,B7Q5K1,-1,1,1.22,0.382,0.0,-11.54,-25.1,1.29
+Q5JFR2,Pyridoxal 5'-phosphate synthase subunit PdxT,Thermococcus kodakarensis,Archaea,197,95.4,0.31,0.442,Helix and sheet,PF01174,Widespread,False,0.925,P9WII7,4,6,-0.57,0.431,-0.025,-25.35,3.47,-29.88
+Q8TR74,UPF0173 metal-dependent hydrolase MA_1308,Methanosarcina acetivorans,Archaea,230,97.8,0.265,0.422,Mostly sheet,PF12706,Widespread,False,0.511,B8A031,-1,1,-0.43,0.409,-0.065,-8.01,-26.58,-29.75
+Q58952,tRNA(Phe),Methanocaldococcus jannaschii,Archaea,249,94.8,0.305,0.446,Helix and sheet,PF02475;PF25133,Widespread,False,0.613,A0A088MF62,5,5,0.17,0.382,0.036,-58.62,-1.87,-11.96
+P95989,DNA-directed RNA polymerase subunit Rpo3,Saccharolobus solfataricus,Archaea,265,95.4,0.302,0.494,Mostly sheet,PF01000;PF01193,Widespread,False,0.328,P73562,-1,1,0.76,0.381,-0.045,-41.89,46.89,-6.42
+Q8U0L8,Exosome complex component Rrp4,Pyrococcus furiosus,Archaea,264,88.1,0.322,0.436,Helix and sheet,PF22625;PF15985;PF21266,Archaea,True,0.387,O94048,-1,1,1.38,0.356,0.011,-32.29,41.44,27.0
+Q5JEZ2,Glyoxylate reductase,Thermococcus kodakarensis,Archaea,333,98.3,0.492,0.237,Helix and sheet,PF00389;PF02826,Widespread,False,0.925,P53839,60,2,1.5,0.423,0.006,-52.66,-15.05,-0.56
+Q8TPT5,FAD synthase,Methanosarcina acetivorans,Archaea,151,92.6,0.384,0.258,Helix and sheet,PF01467,Widespread,False,0.591,P0CS70,-1,1,-0.19,0.404,-0.013,-26.86,-38.35,-2.98
+Q57813,Probable integrase/recombinase protein MJ0367,Methanocaldococcus jannaschii,Archaea,330,84.9,0.676,0.097,Mostly helix,PF13495;PF00589,Prokaryotes,False,0.407,Q5BLY5,-1,1,0.05,0.352,0.048,5.5,8.43,6.61
+Q64214,Elongation factor 1-beta,Saccharolobus solfataricus,Archaea,91,93.9,0.253,0.56,Mostly sheet,PF00736,Widespread,False,0.687,P9WL45,22,3,-0.03,0.396,-0.088,-30.83,30.57,3.32
+O52029,Putative arsenical resistance operon repressor ArsR,Halobacterium salinarum,Archaea,129,94.0,0.705,0.147,Mostly helix,PF01022,Prokaryotes,False,0.554,O34777,-1,1,-0.07,0.364,-0.047,12.96,14.69,-1.02
+Q8U4K3,Molybdate/tungstate import ATP-binding protein WtpC,Pyrococcus furiosus,Archaea,344,94.7,0.343,0.477,Helix and sheet,PF00005;PF03459,Prokaryotes,False,0.383,Q67EU8,-1,1,-0.18,0.436,0.009,-11.18,-33.76,-44.87
+Q8TT39,Small ribosomal subunit protein uS2,Methanosarcina acetivorans,Archaea,225,83.5,0.351,0.218,Helix and sheet,PF00318,Widespread,False,0.502,Q17335,51,2,-1.17,0.378,-0.022,-30.96,-19.54,2.07
+O33771,ATP phosphoribosyltransferase,Saccharolobus solfataricus,Archaea,290,94.7,0.359,0.428,Helix and sheet,PF01634;PF08029,Widespread,False,0.482,P73123,-1,1,1.16,0.455,0.0,-44.04,19.74,-22.47
+Q9HN33,Ribose-5-phosphate isomerase A,Halobacterium salinarum,Archaea,225,96.6,0.373,0.413,Helix and sheet,PF06026,Widespread,False,0.484,B7QDG3,-1,1,2.74,0.444,-0.076,-39.16,6.29,0.94
+Q5JJ65,NH(3)-dependent NAD(+) synthetase,Thermococcus kodakarensis,Archaea,254,97.2,0.65,0.13,Mostly helix,PF02540,Widespread,False,0.647,P0CS70,58,2,-0.84,0.394,-0.031,-26.26,-45.24,-16.0
+Q8TNI1,Phosphoserine aminotransferase,Methanosarcina acetivorans,Archaea,370,97.9,0.381,0.27,Helix and sheet,,Unassigned,False,0.735,P9WPZ7,10,4,-0.15,0.381,0.003,-62.48,-29.12,-5.88
+Q97VX5,NAD-dependent protein deacetylase,Saccharolobus solfataricus,Archaea,247,95.6,0.498,0.296,Helix and sheet,PF02146,Widespread,False,0.532,P9WFZ5,-1,1,-1.08,0.381,-0.008,-23.23,-23.08,-5.33
+P57705,tRNA,Halobacterium salinarum,Archaea,371,95.2,0.461,0.329,Helix and sheet,PF02005,Widespread,False,0.426,O25972,-1,1,1.44,0.399,-0.065,-62.56,3.18,-9.26
+E7FHV9,Replication protein A subunit RPA14,Pyrococcus furiosus,Archaea,122,87.9,0.279,0.402,Helix and sheet,,Unassigned,False,0.46,P52812,-1,1,0.97,0.426,-0.057,-26.69,43.83,29.05
+Q8TRB8,DNA-directed RNA polymerase subunit Rpo1C,Methanosarcina acetivorans,Archaea,397,82.9,0.554,0.181,Mostly helix,PF04998,Widespread,False,0.298,F6RCC2,-1,1,-0.53,0.388,-0.065,-25.52,33.92,-12.05
+Q57662,4-phosphopantoate--beta-alanine ligase,Methanocaldococcus jannaschii,Archaea,266,94.4,0.624,0.195,Mostly helix,PF02006,Archaea,True,0.474,Q7Q732,-1,1,1.35,0.432,-0.011,-32.25,-24.47,-5.03
+Q97W59,Translation initiation factor 2 subunit beta,Saccharolobus solfataricus,Archaea,139,86.7,0.417,0.381,Helix and sheet,PF01873,Widespread,False,0.471,Q26974,-1,1,0.9,0.345,0.036,-21.94,26.23,-5.29
+Q9HNQ0,Pyruvoyl-dependent arginine decarboxylase,Halobacterium salinarum,Archaea,160,96.9,0.231,0.606,Mostly sheet,PF01862,Prokaryotes,False,0.45,O25678,-1,1,2.45,0.419,-0.1,-31.49,24.56,26.8
+Q8U381,Mannosyl-3-phosphoglycerate phosphatase,Pyrococcus furiosus,Archaea,242,97.0,0.401,0.388,Helix and sheet,PF08282,Widespread,False,0.69,P9WFZ5,-1,1,1.31,0.372,-0.025,-14.03,-33.11,-14.72
+Q5JIR4,A-type ATP synthase subunit F,Thermococcus kodakarensis,Archaea,102,94.1,0.529,0.235,Helix and sheet,PF01990,Widespread,False,0.755,Q17029,61,2,0.4,0.431,-0.02,-18.97,-12.98,0.98
+Q8TU10,Protein archease,Methanosarcina acetivorans,Archaea,146,91.0,0.315,0.562,Mostly sheet,PF01951,Widespread,False,0.469,Q08697,-1,1,-0.52,0.397,-0.11,-8.9,30.86,9.01
+Q57837,Zinc metalloprotease MJ0392,Methanocaldococcus jannaschii,Archaea,339,92.6,0.619,0.254,Helix and sheet,PF00571;PF02163,Widespread,False,0.37,Q6YXP8,-1,1,0.93,0.496,0.015,49.49,-23.76,21.41
+P58178,TATA-box-binding protein,Saccharolobus solfataricus,Archaea,198,93.9,0.354,0.455,Helix and sheet,PF00352,Widespread,False,0.506,O61367,-1,1,0.35,0.424,-0.005,-34.15,19.5,15.17
+Q9HPH5,Cobalt transport protein CbiN,Halobacterium salinarum,Archaea,96,78.4,0.646,0.0,Mostly helix,PF02553,Prokaryotes,False,0.56,Q5K2N1,-1,1,1.86,0.427,-0.042,36.38,-1.24,-15.23
+Q8U0C0,3-isopropylmalate dehydratase large subunit 2,Pyrococcus furiosus,Archaea,380,96.8,0.355,0.363,Helix and sheet,PF00330,Widespread,False,0.422,Q9X0C4,-1,1,-0.66,0.421,-0.024,-45.69,-24.06,-13.29
+Q5JD31,"6,7-dimethyl-8-ribityllumazine synthase",Thermococcus kodakarensis,Archaea,156,97.0,0.551,0.282,Helix and sheet,PF00885,Widespread,False,0.65,O53423,3,6,0.66,0.455,-0.032,-21.78,-4.05,-15.47
+Q8TT93,Protein-L-isoaspartate O-methyltransferase 1,Methanosarcina acetivorans,Archaea,251,92.6,0.398,0.363,Helix and sheet,PF01135,Widespread,False,0.605,Q9WZG6,5,5,0.55,0.359,-0.012,-53.73,3.09,-5.23
+Q57581,Translation initiation factor 2 subunit alpha,Methanocaldococcus jannaschii,Archaea,266,92.3,0.485,0.305,Helix and sheet,PF07541;PF00575,Widespread,False,0.362,P04829,-1,1,-0.03,0.372,-0.015,-26.99,41.58,19.19
+Q9UX21,Phosphoribosylformylglycinamidine synthase subunit PurQ,Saccharolobus solfataricus,Archaea,224,97.0,0.277,0.442,Mostly sheet,PF13507,Widespread,False,0.725,Q9X0C8,4,6,-1.07,0.411,-0.004,-31.74,6.87,-28.74
+Q9HN46,Putative archaetidylserine decarboxylase proenzyme,Halobacterium salinarum,Archaea,196,93.9,0.204,0.571,Mostly sheet,PF02666,Widespread,False,0.402,Q6ZJ91,-1,1,1.82,0.444,0.01,-7.86,46.72,11.95
+Q51796,DUF35 domain-containing scaffold protein,Pyrococcus furiosus,Archaea,136,92.3,0.103,0.64,Mostly sheet,PF01796;PF12172,Prokaryotes,False,0.483,Q6YXM6,-1,1,0.14,0.331,0.015,-22.3,43.65,41.63
+Q5JJE8,Probable tRNA pseudouridine synthase B,Thermococcus kodakarensis,Archaea,338,95.2,0.266,0.459,Mostly sheet,PF08068;PF01472;PF16198;PF01509,Widespread,False,0.471,P55986,-1,1,1.49,0.417,0.021,-57.76,30.38,-3.91
+Q8TJS1,dITP/XTP pyrophosphatase,Methanosarcina acetivorans,Archaea,184,95.6,0.418,0.342,Helix and sheet,PF01725,Widespread,False,0.937,F6Y089,12,4,-0.46,0.359,-0.043,-33.17,0.94,13.81
+Q8RWW7,UDP-rhamnose/UDP-galactose transporter 4,Arabidopsis thaliana,Plants,337,85.4,0.822,0.027,Mostly helix,PF03151,Eukaryotes,False,0.788,A7S1L6,6,5,-0.3,0.49,0.024,22.57,-41.91,-14.24
+O82451,Probable glutathione S-transferase GSTF2,Oryza sativa subsp. japonica,Plants,215,96.7,0.693,0.14,Mostly helix,PF00043;PF02798,Widespread,False,0.87,Q94999,7,5,-0.4,0.409,-0.019,9.84,-28.54,-18.38
+P45633,Large ribosomal subunit protein uL16,Zea mays,Plants,220,92.9,0.214,0.345,Mostly sheet,PF00252,Widespread,False,0.394,P07260,-1,1,-0.53,0.355,0.127,-34.73,29.29,11.46
+P93212,14-3-3 protein 7,Solanum lycopersicum,Plants,252,93.7,0.869,0.024,Mostly helix,PF00244,Eukaryotes,False,0.97,P29311,62,2,-0.94,0.337,-0.056,43.13,-2.96,29.54
+C6T2J5,CASP-like protein 2D1,Glycine max,Plants,185,87.0,0.773,0.076,Mostly helix,PF04535,Plants,True,0.656,Q9YH92,29,3,0.37,0.486,-0.005,19.19,-13.59,29.72
+A9S5R3,Mitogen-activated protein kinase kinase 1c,Physcomitrium patens,Plants,346,82.5,0.384,0.263,Helix and sheet,PF00069,Widespread,False,0.769,Q90891,30,3,-1.12,0.353,0.006,-20.33,-49.11,14.26
+Q00471,Cytochrome b6,Chlamydomonas reinhardtii,Plants,215,97.4,0.791,0.023,Mostly helix,PF00033,Widespread,False,0.897,P00157,14,4,0.34,0.493,0.014,16.36,-46.93,28.2
+Q4VQY3,Eukaryotic translation initiation factor 4E-1,Solanum lycopersicum,Plants,231,84.4,0.303,0.329,Helix and sheet,PF01652,Eukaryotes,False,0.745,P07260,63,2,0.07,0.355,-0.039,-42.12,41.67,15.37
+P01064,Bowman-Birk type proteinase inhibitor D-II,Glycine max,Plants,83,82.6,0.0,0.446,Mostly sheet,PF00228,Plants,True,0.455,P30178,-1,1,4.02,0.157,-0.036,-14.42,33.58,-7.38
+A9TND9,Cyanate hydratase,Physcomitrium patens,Plants,154,96.0,0.571,0.221,Helix and sheet,PF02560,Widespread,False,0.43,O93715,-1,1,-0.6,0.396,-0.006,-3.64,0.11,47.52
+P11601,Photosystem I iron-sulfur center,Zea mays,Plants,81,90.1,0.259,0.333,Helix and sheet,PF14697,Widespread,False,0.673,P95989,-1,1,1.98,0.309,0.0,-39.52,41.79,-3.48
+Q39615,"Photosystem I reaction center subunit II, chloroplastic",Chlamydomonas reinhardtii,Plants,196,79.2,0.107,0.281,Mostly sheet,PF02531,Widespread,False,0.39,Q9WYQ4,-1,1,0.27,0.408,0.082,-31.47,21.67,-12.32
+Q00423,HMG-Y-related protein A,Glycine max,Plants,176,71.6,0.25,0.074,Mostly helix,PF00538,Eukaryotes,False,0.36,D6WJ77,-1,1,1.68,0.233,0.102,11.88,5.63,-3.54
+Q6YXP8,"NAD(P)H-quinone oxidoreductase subunit 1, chloroplastic",Physcomitrium patens,Plants,368,84.6,0.736,0.035,Mostly helix,PF00146,Widespread,False,0.41,Q3T124,-1,1,0.3,0.535,-0.011,27.95,-22.26,11.67
+Q9LHJ9,Probable protein phosphatase 2C 38,Arabidopsis thaliana,Plants,385,90.1,0.33,0.392,Helix and sheet,PF00481,Eukaryotes,False,0.362,Q5BKW9,-1,1,-0.94,0.39,0.029,-28.45,-26.26,27.39
+Q2QR54,TPD1 protein homolog 1A,Oryza sativa subsp. japonica,Plants,226,70.8,0.027,0.31,Mostly sheet,PF24068,Plants,True,0.352,B4F739,-1,1,1.2,0.407,-0.018,4.71,43.45,-2.92
+Q42690,"Fructose-bisphosphate aldolase 1, chloroplastic",Chlamydomonas reinhardtii,Plants,377,93.3,0.504,0.225,Helix and sheet,PF00274,Widespread,False,0.891,Q4KMC8,8,5,-0.67,0.39,0.019,3.84,-15.23,-52.45
+Q08451,Probable aquaporin PIP-type pTOM75,Solanum lycopersicum,Plants,286,88.5,0.71,0.042,Mostly helix,PF00230,Widespread,False,0.398,O31663,64,2,-0.83,0.465,0.007,13.18,-55.08,6.34
+Q42785,Anaerobic nitrite reductase Hb2,Glycine max,Plants,161,93.8,0.714,0.025,Mostly helix,PF00042,Widespread,False,0.635,Q6T938,15,4,-0.27,0.41,0.019,3.01,0.29,41.13
+Q6YXM6,Small ribosomal subunit protein uS12c,Physcomitrium patens,Plants,123,95.8,0.122,0.439,Mostly sheet,PF00164,Widespread,False,0.75,Q873W8,65,2,0.65,0.293,0.171,-25.22,40.74,36.36
+A0A2K3DU55,"Phosphatidylglycerophosphate phosphatase 1, chloroplastic",Chlamydomonas reinhardtii,Plants,269,82.6,0.409,0.216,Helix and sheet,PF09419,Widespread,False,0.447,P9WFZ5,-1,1,0.22,0.409,0.011,-29.3,-28.57,-15.0
+Q2MI46,"NAD(P)H-quinone oxidoreductase subunit I, chloroplastic",Solanum lycopersicum,Plants,167,89.7,0.305,0.275,Helix and sheet,PF13187,Widespread,False,0.481,P30669,66,2,0.38,0.353,-0.018,25.17,56.33,-8.14
+P30236,22.0 kDa class IV heat shock protein,Glycine max,Plants,192,75.2,0.042,0.344,Mostly sheet,PF00011,Widespread,False,0.385,Q5ZM57,-1,1,0.1,0.375,-0.01,-15.96,40.59,8.24
+Q6YXP9,"NAD(P)H-quinone oxidoreductase subunit I, chloroplastic",Physcomitrium patens,Plants,181,86.3,0.287,0.238,Helix and sheet,PF12838,Widespread,False,0.46,P30669,66,2,-0.08,0.343,-0.006,23.79,59.02,-4.08
+Q9ZV04,Peroxidase 24,Arabidopsis thaliana,Plants,350,91.0,0.506,0.143,Mostly helix,PF00141,Widespread,False,0.622,P0CP54,67,2,-0.8,0.409,0.02,44.37,-36.06,-12.93
+Q7XM21,Flavanone 3-dioxygenase 1,Oryza sativa subsp. japonica,Plants,377,90.6,0.369,0.255,Helix and sheet,PF03171;PF14226,Widespread,False,0.501,Q6Q4H1,-1,1,-1.08,0.403,-0.016,13.31,49.96,42.27
+P19124,"NAD(P)H-quinone oxidoreductase subunit J, chloroplastic",Zea mays,Plants,159,94.4,0.27,0.409,Mostly sheet,PF00329,Widespread,False,0.447,O86428,-1,1,-0.24,0.371,-0.019,-12.06,-1.29,5.85
+Q08697,Pathogenesis-related protein 1A1,Solanum lycopersicum,Plants,175,84.2,0.314,0.257,Helix and sheet,PF00188,Widespread,False,0.434,A0A0E3KBH3,-1,1,0.33,0.349,-0.017,-7.15,30.8,1.6
+C6T0L2,Protein SLE3,Glycine max,Plants,101,90.5,0.644,0.05,Mostly helix,PF00477,Plants,True,0.518,P28777,-1,1,1.09,0.188,-0.01,16.74,-4.25,-12.45
+Q9ZSZ8,FKBP12-interacting protein of 37 kDa,Arabidopsis thaliana,Plants,330,79.6,0.776,0.003,Mostly helix,PF17098,Eukaryotes,False,0.351,Q8NCU1,-1,1,-0.37,0.327,-0.055,9.18,42.66,-28.1
+Q10SX6,Arsenate reductase 2.2,Oryza sativa subsp. japonica,Plants,130,89.1,0.392,0.3,Helix and sheet,PF00581,Widespread,False,0.573,Q8TIP4,53,2,0.21,0.362,-0.023,-22.23,-29.19,4.37
+D9HP26,Cell number regulator 10,Zea mays,Plants,157,81.5,0.592,0.0,Mostly helix,PF04749,Eukaryotes,False,0.432,G4WMX4,-1,1,1.6,0.357,-0.006,0.68,-13.09,26.56
+Q5K2N1,Steroid 5-alpha-reductase DET2,Solanum lycopersicum,Plants,257,92.8,0.751,0.074,Mostly helix,PF02544,Eukaryotes,False,0.586,D6WJ77,68,2,0.2,0.459,0.023,16.55,-34.8,17.56
+Q6YXS0,Small ribosomal subunit protein uS7c,Physcomitrium patens,Plants,155,93.5,0.658,0.155,Mostly helix,PF00177,Widespread,False,0.448,P15547,-1,1,-0.6,0.381,0.181,4.81,-4.55,6.3
+Q8LB08,ADP/ATP translocase ER-ANT1,Arabidopsis thaliana,Plants,306,88.7,0.791,0.036,Mostly helix,PF00153,Eukaryotes,False,0.815,Q96U08,31,3,-1.08,0.412,0.059,-6.85,-14.5,52.29
+Q41764,Actin-depolymerizing factor 3,Zea mays,Plants,139,93.7,0.345,0.424,Helix and sheet,PF00241,Eukaryotes,False,0.845,Q7QG28,-1,1,-0.18,0.367,-0.014,25.78,29.38,20.96
+Q2PMU1,Small ribosomal subunit protein uS14c,Glycine max,Plants,100,95.2,0.58,0.14,Mostly helix,PF00253,Widespread,False,0.544,D6WJ77,-1,1,0.24,0.3,0.18,40.97,-3.64,-0.84
+A9RHX1,"Thiamine thiazole synthase 1, chloroplastic",Physcomitrium patens,Plants,357,86.2,0.325,0.3,Helix and sheet,PF01946,Widespread,False,0.356,Q5AF03,-1,1,-0.77,0.42,-0.008,-40.4,-8.09,-26.65
+Q5GA22,Inositol 3-kinase,Zea mays,Plants,379,83.1,0.338,0.296,Helix and sheet,PF00294,Widespread,False,0.619,Q5JEK6,13,4,-0.12,0.412,-0.037,-18.43,-7.1,-48.42
+A0A2K3DZC4,"Protein BUNDLE SHEATH DEFECTIVE 2, chloroplastic",Chlamydomonas reinhardtii,Plants,156,73.3,0.212,0.205,Helix and sheet,PF28704,Plants,True,0.429,D6WIX5,-1,1,1.96,0.346,0.058,30.79,51.1,-5.13
+P54928,Inositol monophosphatase 3,Solanum lycopersicum,Plants,268,95.0,0.418,0.384,Helix and sheet,PF00459,Widespread,False,0.768,Q9HRI1,55,2,-0.33,0.407,-0.03,-36.05,-8.56,35.33
+P0CG89,Histone H4,Glycine max,Plants,103,88.7,0.544,0.01,Mostly helix,PF15511,Eukaryotes,False,0.759,Q8MTV8,32,3,0.62,0.33,0.175,51.1,9.43,-11.74
+Q6YXM5,Large ribosomal subunit protein bL20c,Physcomitrium patens,Plants,115,94.0,0.861,0.009,Mostly helix,PF00453,Widespread,False,0.537,Q9V427,-1,1,1.58,0.365,0.191,16.47,18.69,-7.47
+Q67EU8,DNA repair protein RAD51 homolog A,Zea mays,Plants,340,92.0,0.515,0.279,Helix and sheet,PF14520;PF08423,Widespread,False,0.645,P36203,43,2,0.68,0.403,-0.015,-18.9,-27.11,-47.79
+Q42496,"Cytochrome b6-f complex subunit 7, chloroplastic",Chlamydomonas reinhardtii,Plants,99,70.3,0.495,0.0,Mostly helix,PF08041,Widespread,False,0.572,D6WIX5,-1,1,2.15,0.525,0.051,33.02,24.49,-15.01
+A0A088MF62,Myricetin 3'-O-methyltransferase 4,Solanum lycopersicum,Plants,362,94.8,0.575,0.238,Helix and sheet,PF08100;PF00891,Widespread,False,0.441,Q58952,-1,1,-0.67,0.401,-0.022,-62.58,-5.73,-17.15
+P12329,"Chlorophyll a-b binding protein 1, chloroplastic",Zea mays,Plants,262,87.0,0.424,0.095,Mostly helix,PF00504,Eukaryotes,False,0.396,Q9DDK4,-1,1,-0.56,0.416,-0.023,-3.32,-45.1,31.46
+A6Q0K5,"Calvin cycle protein CP12, chloroplastic",Chlamydomonas reinhardtii,Plants,107,84.0,0.598,0.056,Mostly helix,PF02672,Widespread,False,0.557,Q6GL11,-1,1,1.36,0.411,-0.037,29.16,-3.48,5.77
+Q2MI88,Potassium/proton antiporter CemA,Solanum lycopersicum,Plants,229,79.3,0.908,0.0,Mostly helix,PF03040,Widespread,False,0.418,D6WJ77,-1,1,0.36,0.459,-0.039,27.54,0.0,-23.4
+O49046,"Arginase 2, chloroplastic/mitochondrial",Glycine max,Plants,350,92.6,0.494,0.234,Helix and sheet,PF00491,Widespread,False,0.442,B5BLW5,-1,1,-0.79,0.369,-0.014,-34.32,-2.43,-37.38
+Q9LV75,Protein INCREASED RESISTANCE TO MYZUS PERSICAE 1,Arabidopsis thaliana,Plants,113,70.2,0.168,0.159,Helix and sheet,PF04570,Plants,True,0.413,Q5BLY5,-1,1,0.92,0.301,0.071,33.86,-13.75,-25.42
+Q6VAK3,Histidine-containing phosphotransfer protein 1,Oryza sativa subsp. japonica,Plants,147,96.2,0.891,0.068,Mostly helix,PF01627,Widespread,False,0.592,O52531,-1,1,0.2,0.381,-0.027,6.37,-8.77,23.24
+B8A031,"Lipoyl synthase, mitochondrial",Zea mays,Plants,383,81.8,0.433,0.198,Helix and sheet,PF16881;PF04055,Widespread,False,0.572,Q9HNU9,59,2,-0.9,0.352,0.008,-1.21,-7.71,-37.96
+A8J3F6,Dynein axonemal assembly factor 10,Chlamydomonas reinhardtii,Plants,358,96.2,0.0,0.768,Mostly sheet,PF00400,Eukaryotes,False,0.785,B7QKS1,16,4,-1.03,0.36,-0.006,-7.92,1.39,-54.51
+P35694,Xyloglucan endotransglucosylase/hydrolase 2,Glycine max,Plants,283,89.6,0.163,0.53,Mostly sheet,PF00722;PF06955,Plants,True,0.485,Q9V6L9,69,2,-1.02,0.36,0.021,-4.44,64.64,20.09
+Q6YXP3,Small ribosomal subunit protein uS4c,Physcomitrium patens,Plants,201,90.0,0.547,0.154,Mostly helix,PF00163;PF01479,Widespread,False,0.408,B0FWC6,-1,1,-0.08,0.338,0.109,3.26,-6.56,16.47
+O48726,26S proteasome regulatory subunit RPN13,Arabidopsis thaliana,Plants,300,73.8,0.37,0.247,Helix and sheet,PF04683;PF16550,Eukaryotes,False,0.327,Q17335,-1,1,-0.04,0.373,-0.093,37.91,5.73,1.0
+A8HPM2,Photosystem II protein PSBS1,Chlamydomonas reinhardtii,Plants,245,76.7,0.592,0.09,Mostly helix,,Unassigned,False,0.409,P15547,-1,1,1.91,0.449,0.0,18.6,-48.34,34.43
+P04352,Calmodulin,Chlamydomonas reinhardtii,Plants,163,84.9,0.669,0.061,Mostly helix,PF13499,Eukaryotes,False,0.454,Q90891,70,2,1.04,0.35,-0.141,32.21,13.87,9.15
+P32518,Deoxyuridine 5'-triphosphate nucleotidohydrolase,Solanum lycopersicum,Plants,169,87.9,0.047,0.485,Mostly sheet,PF00692,Widespread,False,0.428,V5IRP6,-1,1,0.19,0.379,-0.024,-16.48,53.45,6.83
+P26987,Stress-induced protein SAM22,Glycine max,Plants,158,95.1,0.348,0.538,Mostly sheet,PF00407,Plants,True,0.467,Q9HVD7,-1,1,2.53,0.367,-0.057,-24.13,22.36,20.44
+P06007,Photosystem II D2 protein,Chlamydomonas reinhardtii,Plants,352,96.7,0.673,0.06,Mostly helix,PF00124,Widespread,False,0.35,P39120,-1,1,0.47,0.497,-0.023,26.69,-12.28,14.31
+O24030,Proteasome subunit alpha type-7,Solanum lycopersicum,Plants,259,92.2,0.413,0.344,Helix and sheet,PF00227;PF10584,Eukaryotes,False,0.543,Q17QB3,-1,1,-1.13,0.378,0.008,-19.3,-23.51,20.9
+Q2PMQ0,Small ribosomal subunit protein uS8c,Glycine max,Plants,134,89.9,0.373,0.507,Helix and sheet,PF00410,Widespread,False,0.824,P33095,71,2,0.39,0.366,0.097,15.46,25.37,26.2
+Q00761,"Acetyl-coenzyme A carboxylase carboxyl transferase subunit beta, chloroplastic",Physcomitrium patens,Plants,315,85.3,0.454,0.289,Helix and sheet,PF01039,Widespread,False,0.424,B5BLW5,-1,1,-0.21,0.4,0.016,-15.31,-18.46,-14.26
+Q8GW19,CAAX prenyl protease 2,Arabidopsis thaliana,Plants,311,88.7,0.794,0.013,Mostly helix,PF02517,Widespread,False,0.447,P27125,-1,1,0.61,0.505,0.023,26.23,-36.54,-0.75
+O50016,AP-2 complex subunit sigma,Zea mays,Plants,132,80.6,0.424,0.409,Helix and sheet,PF01217,Eukaryotes,False,0.597,O74824,-1,1,1.06,0.409,-0.008,-27.76,6.99,22.87
+A8IW99,Mitochondrial cardiolipin hydrolase,Chlamydomonas reinhardtii,Plants,223,88.7,0.413,0.247,Helix and sheet,PF13091,Widespread,False,0.423,A9UM79,-1,1,-0.29,0.377,0.004,-52.29,-3.12,-24.59
+Q8W4Y5,ASC1-like protein,Solanum lycopersicum,Plants,303,88.7,0.736,0.056,Mostly helix,PF03798,Eukaryotes,False,0.526,Q5ZM57,-1,1,-0.26,0.446,-0.01,30.83,-16.76,33.39
+P18663,Large ribosomal subunit protein uL2cz,Glycine max,Plants,274,91.6,0.044,0.493,Mostly sheet,PF03947;PF00181,Widespread,False,0.698,Q9U9L2,72,2,0.15,0.31,0.128,-48.85,-17.27,25.3
+Q6YXP6,Small ribosomal subunit protein uS15c,Physcomitrium patens,Plants,88,83.3,0.716,0.0,Mostly helix,PF00312,Widespread,False,0.669,P29311,48,2,2.25,0.318,0.148,42.55,-9.68,11.91
+P55142,Glutaredoxin-C6,Oryza sativa subsp. japonica,Plants,112,94.2,0.58,0.223,Helix and sheet,PF00462,Widespread,False,0.711,P74593,24,3,-0.22,0.411,-0.009,4.19,-13.37,-11.48
+P50881,Large ribosomal subunit protein uL5,Chlamydomonas reinhardtii,Plants,170,93.9,0.3,0.4,Helix and sheet,PF00281;PF00673,Widespread,False,0.427,I6Y204,-1,1,-0.76,0.376,0.082,-32.6,20.38,-1.16
+Q41350,Osmotin-like protein,Solanum lycopersicum,Plants,252,91.0,0.127,0.56,Mostly sheet,PF00314,Eukaryotes,False,0.363,P04829,-1,1,0.35,0.333,0.012,10.48,36.59,19.16
+Q9XI46,Cytochrome c-type biogenesis CcmH-like mitochondrial protein,Arabidopsis thaliana,Plants,159,87.9,0.805,0.044,Mostly helix,PF03918,Widespread,False,0.488,P04973,-1,1,-1.03,0.384,0.025,20.67,24.19,-23.51
+P00835,"ATP synthase epsilon chain, chloroplastic",Zea mays,Plants,137,93.9,0.307,0.577,Mostly sheet,PF00401;PF02823,Widespread,False,0.484,Q8WTE6,-1,1,0.53,0.453,-0.029,29.13,9.27,43.43
+A8J785,"ATP synthase subunit b', chloroplastic",Chlamydomonas reinhardtii,Plants,209,79.6,0.732,0.0,Mostly helix,PF00430,Widespread,False,0.607,Q9R0C0,2,7,1.3,0.478,0.024,25.35,34.58,-38.51
+B4FUP5,"Chorismate mutase 2, cytosolic",Zea mays,Plants,253,92.3,0.625,0.016,Mostly helix,PF01817,Widespread,False,0.453,P27125,-1,1,-0.81,0.411,-0.028,18.21,-41.31,5.03
+A8HMZ4,Dynein regulatory complex subunit 5,Chlamydomonas reinhardtii,Plants,390,93.8,0.541,0.197,Helix and sheet,PF13516,Eukaryotes,False,0.409,Q7JVI3,73,2,-0.88,0.403,-0.008,25.13,-11.9,-40.86
+A7X680,Inositol-tetrakisphosphate 1-kinase 4,Glycine max,Plants,341,85.3,0.355,0.317,Helix and sheet,PF05770;PF17927,Eukaryotes,False,0.394,P56467,-1,1,-1.07,0.375,-0.009,-30.0,11.5,-19.35
+Q6NQN8,Protein VACUOLELESS GAMETOPHYTES,Arabidopsis thaliana,Plants,248,81.1,0.21,0.383,Mostly sheet,PF03107,Plants,True,0.384,G4WMX4,-1,1,0.18,0.274,-0.004,25.39,1.54,-33.67
+Q6ZJ91,Zinc transporter 4,Oryza sativa subsp. japonica,Plants,396,73.3,0.715,0.003,Mostly helix,PF02535,Widespread,False,0.338,P30669,-1,1,0.57,0.513,0.005,37.78,-35.67,5.94
+B6TPF2,Bifunctional TENA2 protein,Zea mays,Plants,224,93.7,0.817,0.0,Mostly helix,PF03070,Widespread,False,0.537,P95855,28,3,-0.57,0.402,-0.045,26.58,-28.93,22.55
+Q39617,"Protochlorophyllide reductase, chloroplastic",Chlamydomonas reinhardtii,Plants,397,82.2,0.403,0.171,Helix and sheet,PF00106,Widespread,False,0.55,Q7RZR2,17,4,-0.71,0.418,0.033,-37.05,-39.47,-23.57
+Q2MI61,Large ribosomal subunit protein uL22c,Solanum lycopersicum,Plants,155,83.8,0.355,0.348,Helix and sheet,PF00237,Widespread,False,0.714,Q4PM54,74,2,0.9,0.335,0.084,-18.95,43.94,-25.18
+Q2PMP9,Large ribosomal subunit protein uL14c,Glycine max,Plants,122,95.8,0.115,0.656,Mostly sheet,PF00238,Widespread,False,0.982,P56039,46,2,0.16,0.426,0.033,-25.56,27.28,46.98
+P29311,Protein BMH1,Saccharomyces cerevisiae,Fungi,267,91.6,0.85,0.03,Mostly helix,PF00244,Eukaryotes,False,0.916,P93212,62,2,-0.81,0.326,-0.064,41.71,-0.07,25.6
+O94684,RNA polymerase II transcription factor B subunit 3,Schizosaccharomyces pombe,Fungi,318,79.7,0.61,0.079,Mostly helix,PF06391;PF17121,Eukaryotes,False,0.324,G5ECD9,-1,1,0.71,0.305,-0.022,21.55,18.36,-40.03
+Q7SDR1,Endoglucanase gh5-1,Neurospora crassa,Fungi,390,92.0,0.321,0.315,Helix and sheet,PF00734;PF00150,Fungi,True,0.547,Q4KMC8,8,5,1.12,0.364,-0.015,2.44,-24.02,-51.07
+Q4X1I8,Mitochondrial import inner membrane translocase subunit tim21,Aspergillus fumigatus,Fungi,237,77.2,0.262,0.274,Helix and sheet,PF08294,Eukaryotes,False,0.346,Q6YXP8,-1,1,-0.67,0.371,0.042,-3.9,36.02,-12.59
+A0A1D8PM41,Large ribosomal subunit protein eL22,Candida albicans,Fungi,124,85.6,0.315,0.395,Helix and sheet,PF01776,Eukaryotes,False,0.529,Q57581,-1,1,1.15,0.355,-0.024,-25.5,26.09,1.75
+P0CP06,Nascent polypeptide-associated complex subunit alpha,Cryptococcus deneoformans,Fungi,191,74.9,0.398,0.194,Helix and sheet,PF01849;PF19026,Eukaryotes,False,0.329,A7S1L6,-1,1,0.36,0.377,-0.042,20.96,10.63,-14.21
+P0CX31,Small ribosomal subunit protein eS24A,Saccharomyces cerevisiae,Fungi,135,93.3,0.489,0.296,Helix and sheet,PF01282,Widespread,False,0.449,Q7QG28,-1,1,0.87,0.356,0.141,-16.28,42.06,-2.3
+O42906,GPN-loop GTPase 1,Schizosaccharomyces pombe,Fungi,367,81.4,0.668,0.134,Mostly helix,PF03029,Widespread,False,0.469,A7SE07,-1,1,-1.19,0.354,-0.06,-20.25,-19.64,-34.01
+Q7RZR2,3-ketodihydrosphingosine reductase gsl-3,Neurospora crassa,Fungi,362,90.2,0.558,0.171,Mostly helix,PF00106,Widespread,False,0.704,Q7Q732,17,4,-0.88,0.423,-0.003,-41.46,-41.06,-16.94
+Q4WXT2,Golgi apparatus membrane protein tvp18,Aspergillus fumigatus,Fungi,151,87.4,0.742,0.02,Mostly helix,PF10233,Eukaryotes,False,0.622,C6T2J5,-1,1,1.34,0.563,0.033,20.8,-10.34,34.96
+Q5AHZ2,Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit delta,Candida albicans,Fungi,275,85.4,0.436,0.313,Helix and sheet,PF25147,Eukaryotes,False,0.331,P38574,-1,1,-0.28,0.444,0.051,-3.87,59.82,-7.78
+P0CR66,Probable kinetochore protein SPC25,Cryptococcus deneoformans,Fungi,272,84.0,0.621,0.118,Mostly helix,PF08234,Eukaryotes,False,0.541,P42637,18,4,-0.56,0.368,-0.022,11.12,44.46,-38.19
+O59753,DNA repair protein rad14,Schizosaccharomyces pombe,Fungi,289,80.5,0.498,0.128,Mostly helix,PF05181;PF01286,Eukaryotes,False,0.333,Q58652,-1,1,-0.2,0.27,-0.017,19.39,13.43,-29.55
+Q4WW97,Hypoxia responsive morphology factor A,Aspergillus fumigatus,Fungi,292,76.9,0.545,0.099,Mostly helix,PF28647,Fungi,True,0.357,Q6T938,-1,1,-1.32,0.394,0.027,-2.62,5.24,11.72
+P0CP24,Nucleolar protein 16,Cryptococcus deneoformans,Fungi,213,78.1,0.437,0.07,Mostly helix,PF09420,Eukaryotes,False,0.335,Q57837,-1,1,0.7,0.324,0.038,6.09,31.97,-19.05
+P07260,Eukaryotic translation initiation factor 4E,Saccharomyces cerevisiae,Fungi,213,90.4,0.324,0.362,Helix and sheet,PF01652,Eukaryotes,False,0.806,Q4VQY3,63,2,1.53,0.347,-0.042,-37.67,40.57,13.23
+Q9HGN4,Linear element protein Mug20,Schizosaccharomyces pombe,Fungi,151,94.2,0.993,0.0,Mostly helix,,Unassigned,False,0.901,P04268,2,7,2.67,0.377,-0.026,17.08,40.45,-37.72
+Q7SEZ0,U6 snRNA phosphodiesterase 1,Neurospora crassa,Fungi,364,75.3,0.255,0.234,Helix and sheet,PF09749,Eukaryotes,False,0.288,P57705,-1,1,-0.46,0.286,0.016,-17.67,6.8,52.99
+Q4WBU0,AA9 family lytic polysaccharide monooxygenase C,Aspergillus fumigatus,Fungi,349,82.3,0.072,0.398,Mostly sheet,PF03443;PF00734,Fungi,True,0.304,O77932,-1,1,0.0,0.332,-0.014,-8.79,63.26,0.18
+Q59VG6,Delta(7)-sterol 5(6)-desaturase ERG3,Candida albicans,Fungi,386,88.5,0.637,0.041,Mostly helix,PF04116,Widespread,False,0.36,Q6YXP8,-1,1,-0.2,0.415,-0.013,6.77,-41.71,-5.75
+P0CO68,Mitochondrial distribution and morphology protein 12,Cryptococcus deneoformans,Fungi,388,70.1,0.245,0.276,Helix and sheet,PF26544,Fungi,True,0.291,Q8LB08,-1,1,1.5,0.34,-0.034,-5.69,12.65,36.04
+Q12015,DSC E3 ubiquitin ligase complex subunit 3,Saccharomyces cerevisiae,Fungi,292,72.7,0.514,0.127,Mostly helix,PF13373;PF10302,Fungi,True,0.338,Q8U4K3,-1,1,-0.92,0.349,-0.031,21.08,33.5,8.89
+P23566,Ubiquitin-conjugating enzyme E2 2,Schizosaccharomyces pombe,Fungi,151,95.4,0.437,0.291,Helix and sheet,PF00179,Eukaryotes,False,0.905,Q4V908,33,3,-0.25,0.371,-0.007,2.19,21.76,29.36
+P0CQ54,Small ribosomal subunit protein uS10m,Cryptococcus deneoformans,Fungi,255,78.5,0.376,0.216,Helix and sheet,PF00338,Widespread,False,0.346,Q4VQY3,-1,1,0.8,0.384,-0.004,-32.69,30.43,-4.97
+P53839,Glyoxylate reductase 1,Saccharomyces cerevisiae,Fungi,350,96.4,0.42,0.251,Helix and sheet,PF00389;PF02826,Widespread,False,0.882,Q5JEZ2,60,2,-1.44,0.371,-0.02,-51.65,-18.82,2.67
+Q9UU93,Calcineurin subunit B,Schizosaccharomyces pombe,Fungi,174,90.1,0.718,0.046,Mostly helix,PF13202;PF13499,Eukaryotes,False,0.867,Q6PC72,19,4,1.11,0.356,-0.069,27.42,9.53,27.42
+P0CS70,Cytoplasmic tRNA 2-thiolation protein 1,Cryptococcus deneoformans,Fungi,369,85.0,0.469,0.171,Helix and sheet,PF01171;PF16503,Eukaryotes,False,0.466,Q5JJ65,-1,1,-0.74,0.347,-0.003,-25.88,-49.9,-12.7
+P28777,Chorismate synthase ARO2,Saccharomyces cerevisiae,Fungi,376,93.5,0.322,0.388,Helix and sheet,PF01264,Widespread,False,0.361,G4WMX4,-1,1,0.39,0.335,0.003,0.78,-42.81,16.17
+O94655,Ypt/Rab-type GTPase ypt7,Schizosaccharomyces pombe,Fungi,205,87.9,0.39,0.273,Helix and sheet,PF00071,Eukaryotes,False,0.822,P91580,9,5,-0.74,0.385,-0.034,-12.48,-8.35,-26.99
+V5IRP6,Lytic polysaccharide monooxygenase-like protein ham-7,Neurospora crassa,Fungi,229,86.1,0.148,0.48,Mostly sheet,PF20238,Fungi,True,0.405,Q25481,-1,1,-0.21,0.402,-0.026,-7.38,57.12,4.34
+Q5A6R1,Large ribosomal subunit protein eL15,Candida albicans,Fungi,204,96.5,0.436,0.216,Helix and sheet,PF00827,Widespread,False,0.984,P61368,75,2,0.79,0.279,0.201,-45.2,18.86,34.21
+Q5KD76,Acireductone dioxygenase,Cryptococcus deneoformans,Fungi,187,94.4,0.294,0.492,Mostly sheet,PF03079,Widespread,False,0.898,F6W3G8,26,3,0.72,0.332,-0.053,0.93,49.75,34.73
+P38279,Vacuolar histidine transporter YPQ3,Saccharomyces cerevisiae,Fungi,296,81.8,0.78,0.0,Mostly helix,PF04193,Widespread,False,0.511,Q6P257,76,2,-0.11,0.476,-0.01,30.92,-38.17,32.81
+O94328,Meiotically up-regulated gene 118 protein,Schizosaccharomyces pombe,Fungi,141,76.4,0.73,0.0,Mostly helix,PF10444,Eukaryotes,False,0.51,O45717,-1,1,0.26,0.305,0.113,15.28,28.49,-30.7
+Q7S9Y9,Eukaryotic translation initiation factor 3 subunit H,Neurospora crassa,Fungi,359,86.9,0.579,0.175,Mostly helix,PF19445;PF01398,Eukaryotes,False,0.838,A7SA47,77,2,-1.11,0.379,-0.014,37.97,22.6,-42.27
+Q4WCX7,Acyl-protein thioesterase 1,Aspergillus fumigatus,Fungi,241,90.7,0.373,0.299,Helix and sheet,PF02230,Widespread,False,0.669,B5BLW5,54,2,-1.02,0.394,-0.008,-31.97,-12.28,-35.32
+O94048,Porphobilinogen deaminase,Candida albicans,Fungi,340,88.4,0.374,0.312,Helix and sheet,PF01379;PF03900,Widespread,False,0.475,P73123,-1,1,-0.52,0.35,-0.018,-46.37,15.62,-28.67
+P40554,Ubiquitin-related modifier 1,Saccharomyces cerevisiae,Fungi,99,94.5,0.253,0.475,Mostly sheet,PF09138,Eukaryotes,False,0.912,Q16Y28,34,3,0.98,0.384,-0.121,12.85,35.99,8.31
+O94449,Replication factor C subunit 4,Schizosaccharomyces pombe,Fungi,342,87.7,0.661,0.105,Mostly helix,PF00004;PF08542,Widespread,False,0.896,Q9UXF5,52,2,-1.58,0.424,-0.003,-54.57,-32.62,-25.35
+A7UW97,Flap endonuclease 1,Neurospora crassa,Fungi,394,91.6,0.599,0.17,Mostly helix,PF00867;PF00752,Eukaryotes,False,0.797,Q8TIY5,27,3,-0.94,0.358,0.008,-13.75,-48.79,-32.54
+Q4WZ01,Catabolic 3-dehydroquinase 2,Aspergillus fumigatus,Fungi,150,95.6,0.413,0.253,Helix and sheet,PF01220,Widespread,False,0.956,Q9I6P3,3,6,0.87,0.407,-0.02,-20.45,-11.19,-11.81
+P0CP54,"Cytochrome c peroxidase, mitochondrial",Cryptococcus deneoformans,Fungi,377,86.7,0.509,0.114,Mostly helix,PF00141,Widespread,False,0.58,Q9ZV04,67,2,-0.92,0.345,0.011,41.37,-33.59,-16.08
+P50110,Sorting assembly machinery 37 kDa subunit,Saccharomyces cerevisiae,Fungi,327,85.6,0.667,0.138,Mostly helix,PF10568;PF11801,Fungi,True,0.5,O82451,-1,1,-0.91,0.364,0.0,17.18,-27.37,-16.26
+P78795,Eukaryotic translation initiation factor 3 subunit G,Schizosaccharomyces pombe,Fungi,282,76.2,0.191,0.309,Mostly sheet,PF12353;PF00076,Eukaryotes,False,0.351,Q19706,-1,1,-1.0,0.305,0.032,-27.75,45.26,-5.95
+Q7SEE1,"Presequence translocated-associated motor subunit pam17, mitochondrial",Neurospora crassa,Fungi,267,77.0,0.603,0.022,Mostly helix,PF08566,Fungi,True,0.336,Q9WYQ4,-1,1,0.02,0.412,0.067,50.34,-2.32,-8.22
+Q4WJU9,C-8 sterol isomerase erg2,Aspergillus fumigatus,Fungi,239,91.4,0.406,0.368,Helix and sheet,PF04622,Eukaryotes,False,0.447,Q6Q4H1,-1,1,-0.71,0.385,-0.004,14.66,38.12,38.38
+P0CS74,Mediator of RNA polymerase II transcription subunit 31,Cryptococcus deneoformans,Fungi,180,76.3,0.472,0.033,Mostly helix,PF05669,Eukaryotes,False,0.411,P20350,-1,1,-0.78,0.322,-0.011,51.74,-12.93,12.23
+O74824,GTP-binding protein gtr1,Schizosaccharomyces pombe,Fungi,308,91.3,0.468,0.331,Helix and sheet,PF04670,Eukaryotes,False,0.514,P30669,-1,1,-0.97,0.416,-0.019,-6.1,-4.65,-24.13
+P42114,NADH-ubiquinone oxidoreductase 14.8 kDa subunit,Neurospora crassa,Fungi,124,91.8,0.661,0.0,Mostly helix,PF13233,Eukaryotes,False,0.504,A7T0T1,-1,1,0.01,0.355,0.081,16.06,3.08,13.93
+P0CR44,Phosphatidylinositol transfer protein SFH5,Cryptococcus deneoformans,Fungi,297,90.1,0.438,0.202,Helix and sheet,PF00650,Eukaryotes,False,0.406,Q4KMC8,-1,1,0.71,0.401,-0.02,-6.63,-20.88,-8.65
+Q10321,Set1 complex component shg1,Schizosaccharomyces pombe,Fungi,132,87.4,0.879,0.008,Mostly helix,PF05205,Eukaryotes,False,0.531,B1V8A0,-1,1,0.35,0.326,-0.053,27.02,26.63,-8.18
+Q4WF30,FsC-acetyl coenzyme A-N(2)-transacetylase,Aspergillus fumigatus,Fungi,235,83.4,0.336,0.332,Helix and sheet,PF13302,Widespread,False,0.572,Q0IIJ0,78,2,0.64,0.404,-0.004,-25.27,9.13,-0.28
+O13696,Isocitrate dehydrogenase,Schizosaccharomyces pombe,Fungi,356,92.7,0.48,0.281,Helix and sheet,PF00180,Widespread,False,0.563,Q9A8I5,44,2,0.28,0.382,0.003,-30.67,6.01,-43.09
+Q5A302,Endoplasmic reticulum vesicle protein 25,Candida albicans,Fungi,215,90.4,0.46,0.405,Helix and sheet,PF01105,Eukaryotes,False,0.439,P35694,-1,1,-0.78,0.4,-0.005,19.39,45.47,-20.16
+P46984,EKC/KEOPS complex subunit GON7,Saccharomyces cerevisiae,Fungi,123,82.3,0.439,0.154,Helix and sheet,PF08738,Fungi,True,0.492,P91829,-1,1,0.63,0.268,-0.057,21.07,-3.25,-8.13
+P40384,Meiotic recombination protein rec12,Schizosaccharomyces pombe,Fungi,345,86.6,0.51,0.255,Helix and sheet,PF21180;PF04406,Widespread,False,0.385,P30669,-1,1,-0.81,0.391,0.026,-20.46,-4.58,-4.0
+Q1K8C8,Large ribosomal subunit protein bL17m,Neurospora crassa,Fungi,193,89.9,0.648,0.114,Mostly helix,PF01196,Widespread,False,0.425,D6WI29,-1,1,-0.05,0.337,0.078,49.94,-0.14,9.63
+Q4WZC3,"3-hydroxyanthranilate 3,4-dioxygenase 2",Aspergillus fumigatus,Fungi,188,88.6,0.165,0.601,Mostly sheet,PF06052,Widespread,False,0.779,A7RIT9,79,2,-0.29,0.303,-0.048,6.21,38.4,40.88
+Q5A1U8,Ras modification protein ERF4,Candida albicans,Fungi,218,87.6,0.45,0.284,Helix and sheet,PF10256,Eukaryotes,False,0.424,Q5XGI1,-1,1,1.15,0.349,-0.041,11.1,-16.21,50.63
+P0CN06,Defective in cullin neddylation protein 1,Cryptococcus deneoformans,Fungi,274,92.3,0.708,0.091,Mostly helix,PF03556;PF14555,Eukaryotes,False,0.389,O31663,-1,1,-0.72,0.372,-0.033,28.49,10.67,19.93
+Q9URX7,Protein arginine N-methyltransferase 1,Schizosaccharomyces pombe,Fungi,340,94.1,0.294,0.474,Mostly sheet,PF13649;PF22528,Eukaryotes,False,0.449,P57705,-1,1,-1.45,0.379,-0.038,-61.7,-5.99,-5.95
+Q96U08,Mitochondrial glycine transporter,Neurospora crassa,Fungi,348,77.4,0.756,0.026,Mostly helix,PF00153,Eukaryotes,False,0.723,Q8LB08,31,3,-0.58,0.411,0.057,-4.66,-13.46,58.05
+Q4WNW3,Tethering factor for nuclear proteasome sts1,Aspergillus fumigatus,Fungi,312,78.0,0.519,0.01,Mostly helix,PF08559,Eukaryotes,False,0.372,Q95NN1,-1,1,-0.21,0.304,0.006,42.89,-9.07,19.53
+Q5AF03,Glyoxalase 3,Candida albicans,Fungi,236,97.9,0.436,0.36,Helix and sheet,PF01965,Widespread,False,0.646,Q51732,4,6,0.48,0.364,-0.059,-33.8,-3.79,-27.4
+P0CR60,Sorting nexin-3,Cryptococcus deneoformans,Fungi,240,76.4,0.287,0.154,Helix and sheet,PF00787,Eukaryotes,False,0.561,Q1RMH8,80,2,0.97,0.283,-0.008,12.84,20.94,45.53
+Q08417,Sphingoid long-chain base transporter RSB1,Saccharomyces cerevisiae,Fungi,382,80.8,0.791,0.018,Mostly helix,PF04479,Fungi,True,0.556,G4WMX4,0,15,-0.96,0.476,-0.003,5.34,-25.24,34.71
+Q12641,Pyrroline-5-carboxylate reductase,Neurospora crassa,Fungi,332,90.4,0.59,0.166,Mostly helix,PF03807;PF14748,Widespread,False,0.632,Q9A6H4,11,4,0.41,0.434,-0.003,-46.28,-39.92,-0.94
+Q4WTC0,Heat-shock protein cognate,Aspergillus fumigatus,Fungi,341,78.3,0.692,0.0,Mostly helix,PF16546;PF13414;PF13181,Eukaryotes,False,0.359,P93212,-1,1,0.68,0.361,-0.038,42.9,-0.6,39.89
+P43073,N-(5'-phosphoribosyl)anthranilate isomerase,Candida albicans,Fungi,226,92.8,0.376,0.296,Helix and sheet,PF00697,Widespread,False,0.721,Q58499,1,10,-0.6,0.398,-0.027,-0.63,-23.3,-37.01
+P0CQ02,Serine/threonine-protein phosphatase 2A activator 2,Cryptococcus deneoformans,Fungi,382,86.6,0.576,0.084,Mostly helix,PF03095,Eukaryotes,False,0.35,Q8U0C0,-1,1,-1.11,0.366,-0.029,32.01,-6.29,24.96
+P40107,GDP-mannose transporter 1,Saccharomyces cerevisiae,Fungi,337,89.1,0.852,0.0,Mostly helix,PF08449,Eukaryotes,False,0.811,P78383,6,5,0.22,0.499,0.033,27.42,-43.99,-9.55
+Q7SHI3,Cupin-domain-containing oxidoreductase srdD,Neurospora crassa,Fungi,196,92.5,0.112,0.607,Mostly sheet,,Unassigned,False,0.565,Q7XM21,-1,1,-0.96,0.337,-0.015,10.95,42.58,36.5
+Q4WEB4,ATP-dependent RNA helicase fal1,Aspergillus fumigatus,Fungi,398,88.5,0.455,0.239,Helix and sheet,PF00270;PF00271,Widespread,False,0.437,Q9X0C4,-1,1,-1.03,0.379,-0.013,-52.45,-16.23,-19.53
+Q5A7N3,"Mitochondrial zinc maintenance protein 1, mitochondrial",Candida albicans,Fungi,117,84.7,0.573,0.103,Mostly helix,,Unassigned,False,0.487,Q7PQD1,-1,1,-0.43,0.342,0.034,16.86,-0.39,9.55
+P87051,Peptidyl-prolyl cis-trans isomerase ppi1,Schizosaccharomyces pombe,Fungi,155,97.0,0.194,0.561,Mostly sheet,PF00160,Widespread,False,0.939,Q26565,81,2,-1.29,0.355,-0.013,-11.78,15.92,53.44
+P0CN76,Galactose-1-phosphate uridylyltransferase,Cryptococcus deneoformans,Fungi,381,89.5,0.257,0.352,Helix and sheet,PF02744;PF01087,Widespread,False,0.41,Q48248,-1,1,-0.84,0.341,-0.01,-6.95,16.72,3.57
+P21374,Pre-mRNA-splicing factor ISY1,Saccharomyces cerevisiae,Fungi,235,82.9,0.664,0.051,Mostly helix,PF06246,Eukaryotes,False,0.427,Q7JVI3,-1,1,-0.23,0.306,0.034,42.02,-17.28,12.58
+O74803,UV excision repair protein rhp23,Schizosaccharomyces pombe,Fungi,368,70.7,0.465,0.103,Mostly helix,PF00627;PF00240;PF09280,Eukaryotes,False,0.264,Q5TDH0,-1,1,0.8,0.345,-0.073,26.42,43.17,6.91
+O42636,"Complex I intermediate-associated protein 30, mitochondrial",Neurospora crassa,Fungi,278,78.4,0.112,0.482,Mostly sheet,PF08547,Widespread,False,0.439,P35694,-1,1,-1.17,0.342,0.007,-9.47,62.99,14.94
+P0CP94,FK506-binding protein 1,Cryptococcus deneoformans,Fungi,108,95.0,0.194,0.593,Mostly sheet,PF00254,Widespread,False,0.548,Q9CWW6,-1,1,-0.99,0.324,-0.009,0.44,21.21,15.57
+O74796,Origin recognition complex subunit 6,Schizosaccharomyces pombe,Fungi,264,77.9,0.739,0.023,Mostly helix,PF05460,Eukaryotes,False,0.366,Q9HNA2,-1,1,-0.47,0.36,0.011,48.55,17.42,22.23
+Q873W8,Small ribosomal subunit protein uS12,Aspergillus fumigatus,Fungi,145,94.4,0.255,0.345,Helix and sheet,PF00164,Widespread,False,0.646,Q6YXM6,65,2,0.52,0.359,0.145,-29.16,43.87,37.6
+Q59Q43,Protein SYM1,Candida albicans,Fungi,195,88.3,0.851,0.021,Mostly helix,PF04117,Eukaryotes,False,0.785,P19258,82,2,1.38,0.456,0.046,5.14,-37.42,0.29
+P0CN98,Histone H2A,Cryptococcus deneoformans,Fungi,131,89.0,0.534,0.008,Mostly helix,PF00125;PF16211,Eukaryotes,False,0.915,P16886,35,3,0.54,0.382,0.084,58.17,18.26,-9.46
+P50085,Prohibitin-2,Saccharomyces cerevisiae,Fungi,310,83.8,0.619,0.235,Helix and sheet,PF01145,Widespread,False,0.654,Q9BKU4,36,3,-0.14,0.403,0.042,-1.41,55.78,-32.52
+O74469,Exosome complex protein C1739.07,Schizosaccharomyces pombe,Fungi,133,83.3,0.662,0.0,Mostly helix,PF04000,Eukaryotes,False,0.552,G4WMX4,-1,1,0.25,0.338,-0.008,34.5,-9.77,11.52
+P21808,Bombyxin E-1,Bombyx mori,Insects,98,71.5,0.469,0.092,Mostly helix,PF00049,Animals,True,0.474,O31663,-1,1,0.29,0.388,0.02,9.07,14.79,-44.56
+Q10416,Hymenoptaecin,Apis mellifera,Insects,129,80.9,0.155,0.628,Mostly sheet,PF29503,Insects,True,0.51,Q08CH6,83,2,0.14,0.302,0.039,-8.19,34.14,29.11
+Q16MG9,ATPase ASNA1 homolog,Aedes aegypti,Insects,341,80.4,0.554,0.179,Mostly helix,PF02374,Widespread,False,0.55,A7SE07,25,3,-0.74,0.393,-0.035,-17.6,-31.41,-31.31
+B7SB92,Acyl-CoA Delta-12 desaturase,Tribolium castaneum,Insects,358,90.7,0.584,0.123,Mostly helix,,Unassigned,False,0.367,Q59VG6,-1,1,0.05,0.402,0.003,11.4,-44.59,-12.28
+Q9VB68,Serine protease grass,Drosophila melanogaster,Insects,377,86.4,0.183,0.528,Mostly sheet,PF12032;PF00089,Animals,True,0.33,Q7SDR1,84,2,-1.15,0.34,-0.008,38.11,30.29,34.91
+Q16LW2,Partner of Y14 and mago,Aedes aegypti,Insects,253,74.0,0.439,0.099,Mostly helix,PF09282,Eukaryotes,False,0.287,P50110,-1,1,1.17,0.261,0.075,42.19,-14.68,-9.23
+Q7PQD1,Gamma-interferon-inducible lysosomal thiol reductase-like protein,Anopheles gambiae,Insects,241,88.6,0.527,0.166,Mostly helix,PF03227,Eukaryotes,False,0.372,P0CN76,-1,1,-0.34,0.353,-0.004,2.83,-5.01,-6.5
+P48155,Small ribosomal subunit protein eS7,Manduca sexta,Insects,190,90.1,0.426,0.311,Helix and sheet,PF01251,Eukaryotes,False,0.442,O25290,-1,1,0.97,0.358,0.068,-18.58,7.28,7.61
+Q9V6L9,F-box/SPRY domain-containing protein 1,Drosophila melanogaster,Insects,255,94.0,0.263,0.447,Mostly sheet,PF12937;PF00622,Eukaryotes,False,0.952,B4F739,85,2,-0.84,0.361,-0.02,0.52,64.16,14.0
+Q9XTN0,Peptidoglycan recognition protein,Bombyx mori,Insects,196,92.6,0.342,0.26,Helix and sheet,PF01510,Widespread,False,0.443,Q9HNU9,-1,1,-0.23,0.403,-0.005,-19.53,13.37,-6.93
+B0FWC6,NADH-ubiquinone oxidoreductase chain 2,Aedes aegypti,Insects,341,89.1,0.827,0.018,Mostly helix,PF06444;PF00361,Animals,True,0.4,Q8W4Y5,-1,1,3.89,0.56,0.021,19.29,-15.25,9.35
+Q26974,Protein decapentaplegic,Tribolium castaneum,Insects,372,82.2,0.228,0.422,Mostly sheet,PF00019;PF00688,Animals,True,0.288,P28777,-1,1,-1.36,0.328,0.054,5.17,64.93,6.45
+Q7Q6D6,Mediator of RNA polymerase II transcription subunit 8,Anopheles gambiae,Insects,249,78.7,0.59,0.004,Mostly helix,PF10232,Eukaryotes,False,0.329,P06007,-1,1,0.33,0.378,-0.012,37.85,-12.74,2.61
+P13276,Apolipophorin-3,Manduca sexta,Insects,189,76.0,0.841,0.0,Mostly helix,PF07464,Eukaryotes,False,0.556,B6TPF2,-1,1,1.19,0.381,0.0,21.86,-22.73,24.07
+Q7JVI3,Eukaryotic translation initiation factor 3 subunit M,Drosophila melanogaster,Insects,387,71.2,0.78,0.039,Mostly helix,PF18005;PF01399,Eukaryotes,False,0.411,A8HMZ4,-1,1,-1.43,0.388,-0.031,47.05,7.21,30.18
+Q16Y28,Ubiquitin-related modifier 1 homolog,Aedes aegypti,Insects,109,87.7,0.284,0.404,Helix and sheet,PF09138,Eukaryotes,False,0.832,P40554,34,3,0.93,0.413,-0.138,13.84,37.06,13.21
+Q9U9L2,Large ribosomal subunit protein uL2,Anopheles gambiae,Insects,261,93.4,0.111,0.398,Mostly sheet,PF03947;PF00181,Widespread,False,0.73,P18663,72,2,-0.14,0.318,0.153,-47.83,-20.82,28.65
+P31403,V-type proton ATPase 16 kDa proteolipid subunit c,Manduca sexta,Insects,156,88.1,0.878,0.0,Mostly helix,PF00137,Widespread,False,0.585,Q2NKS0,86,2,1.22,0.551,0.013,11.44,-8.2,5.99
+P24492,Diptericin A,Drosophila melanogaster,Insects,106,78.3,0.179,0.557,Mostly sheet,PF31123,Animals,True,0.501,Q6YXP8,83,2,0.33,0.292,-0.009,-11.24,36.83,26.06
+O61367,Arginine kinase,Apis mellifera,Insects,355,96.5,0.476,0.273,Helix and sheet,PF00217;PF02807,Animals,True,0.356,P9WPZ7,-1,1,-1.29,0.338,-0.025,-33.56,15.05,8.16
+D6WI29,Cyclic GMP-AMP synthase-like receptor,Tribolium castaneum,Insects,398,91.5,0.477,0.276,Helix and sheet,PF03281;PF20266,Animals,True,0.324,Q7RZR2,87,2,-0.51,0.369,0.01,65.46,0.58,13.9
+Q25531,V-type proton ATPase subunit d,Manduca sexta,Insects,348,87.5,0.67,0.009,Mostly helix,PF01992,Widespread,False,0.397,Q6YXP8,-1,1,-0.54,0.397,-0.057,17.33,-26.92,10.15
+Q7KRU8,Ferritin heavy chain,Drosophila melanogaster,Insects,205,93.7,0.766,0.02,Mostly helix,PF00210,Widespread,False,0.623,P95855,28,3,-1.5,0.395,-0.024,34.07,-25.73,25.8
+P85798,Prohormone-1,Apis mellifera,Insects,91,78.2,0.901,0.0,Mostly helix,PF29053;PF29048,Insects,True,0.664,Q9I6V2,-1,1,0.06,0.462,0.011,23.18,5.5,-27.75
+Q95NN1,"Tryptophan 2,3-dioxygenase",Tribolium castaneum,Insects,388,88.4,0.652,0.044,Mostly helix,PF03301,Widespread,False,0.363,Q3T124,-1,1,-1.35,0.361,-0.013,17.71,-32.93,31.16
+Q94999,Glutathione S-transferase 2,Anopheles gambiae,Insects,209,96.7,0.679,0.129,Mostly helix,PF00043;PF13417,Widespread,False,0.894,O82451,7,5,-1.2,0.435,-0.005,10.75,-29.35,-12.37
+Q25481,Ecdysteroid-regulated 16 kDa protein,Manduca sexta,Insects,145,90.9,0.0,0.703,Mostly sheet,PF02221,Eukaryotes,False,0.606,V5IRP6,88,2,-0.59,0.393,0.007,-4.72,55.56,-1.42
+Q9V427,Innexin inx2,Drosophila melanogaster,Insects,367,87.7,0.654,0.158,Mostly helix,PF00876,Animals,True,0.37,Q08417,-1,1,-0.69,0.428,-0.016,19.4,-18.98,37.08
+P00630,Phospholipase A2,Apis mellifera,Insects,167,88.0,0.377,0.377,Helix and sheet,PF05826,Animals,True,0.414,A8HMZ4,-1,1,0.66,0.275,0.0,5.64,17.13,-5.74
+B0FWD5,NADH-ubiquinone oxidoreductase chain 4L,Aedes aegypti,Insects,98,88.7,0.827,0.061,Mostly helix,PF00420,Widespread,False,0.78,Q6YXP8,49,2,3.44,0.561,-0.01,28.32,-16.13,8.08
+D6X268,"Essential MCU regulator, mitochondrial",Tribolium castaneum,Insects,90,77.6,0.367,0.122,Mostly helix,PF10161,Animals,True,0.548,A7UW97,-1,1,-0.07,0.411,-0.033,31.23,15.27,-10.56
+P35040,Trypsin-6,Anopheles gambiae,Insects,273,86.1,0.154,0.505,Mostly sheet,PF00089,Widespread,False,0.356,O93715,84,2,-1.29,0.377,-0.018,35.73,27.31,38.13
+P09336,Low molecular mass lipoprotein PBMHPC-19,Bombyx mori,Insects,254,93.5,0.331,0.417,Helix and sheet,PF03260,Widespread,False,0.507,O89101,89,2,-0.43,0.39,0.0,-3.94,9.16,17.96
+O76756,Small ribosomal subunit protein eS8,Apis mellifera,Insects,208,94.6,0.361,0.38,Helix and sheet,PF01201,Widespread,False,0.355,Q17335,-1,1,-0.22,0.298,0.149,-30.21,23.82,51.75
+D6WIX5,"Calcium uniporter protein, mitochondrial",Tribolium castaneum,Insects,367,75.2,0.55,0.147,Mostly helix,PF04678,Eukaryotes,False,0.315,Q5ZM57,-1,1,-1.43,0.365,0.0,38.62,27.95,-10.02
+Q17005,Lysozyme c-1,Anopheles gambiae,Insects,140,93.2,0.364,0.264,Helix and sheet,PF00062,Animals,True,0.441,P56467,90,2,2.27,0.364,0.043,-2.41,8.01,-5.94
+Q9U501,Transcription elongation factor 1 homolog,Manduca sexta,Insects,82,89.1,0.268,0.329,Helix and sheet,PF05129,Eukaryotes,False,0.576,Q4V908,-1,1,1.2,0.28,0.012,-2.9,32.07,-4.75
+Q1HPS4,Eukaryotic translation initiation factor 3 subunit K,Bombyx mori,Insects,218,84.4,0.716,0.05,Mostly helix,PF10075,Eukaryotes,False,0.451,A8HMZ4,-1,1,-0.92,0.399,-0.032,49.49,9.68,26.01
+Q17MI0,Mediator of RNA polymerase II transcription subunit 7,Aedes aegypti,Insects,219,80.5,0.562,0.059,Mostly helix,PF05983,Eukaryotes,False,0.382,P08508,-1,1,0.18,0.324,-0.023,19.54,34.73,-15.91
+G4WMX4,RYamide receptor,Tribolium castaneum,Insects,367,84.7,0.801,0.03,Mostly helix,PF00001,Animals,True,0.575,Q08417,0,15,-0.15,0.458,0.025,-3.48,-28.29,40.32
+P29504,Ubiquitin-ribosomal protein eS31 fusion protein,Manduca sexta,Insects,155,89.3,0.129,0.465,Mostly sheet,PF01599;PF00240,Eukaryotes,False,0.486,Q5TDH0,-1,1,0.14,0.297,0.097,17.54,42.47,3.87
+M9PF61,Aldo-keto reductase 1B,Drosophila melanogaster,Insects,350,90.8,0.38,0.24,Helix and sheet,PF00248,Widespread,False,0.527,Q202J4,91,2,-1.17,0.354,0.003,9.44,-34.16,-41.78
+Q767F1,Juvenile hormone acid O-methyltransferase,Bombyx mori,Insects,278,94.3,0.435,0.313,Helix and sheet,PF13847,Widespread,False,0.599,Q5JIZ3,5,5,-0.21,0.371,-0.018,-55.17,-9.0,-14.17
+B0FWD2,NADH-ubiquinone oxidoreductase chain 3,Aedes aegypti,Insects,109,88.4,0.679,0.0,Mostly helix,PF00507,Widespread,False,0.536,Q5ZM57,-1,1,0.83,0.56,-0.009,31.1,-16.29,-3.85
+D6WJ77,Protein-S-isoprenylcysteine O-methyltransferase,Tribolium castaneum,Insects,281,96.1,0.794,0.025,Mostly helix,PF04140,Widespread,False,0.543,Q5K2N1,68,2,0.48,0.491,-0.004,20.65,-37.92,16.78
+P20350,Protein rhomboid,Drosophila melanogaster,Insects,355,77.6,0.656,0.008,Mostly helix,PF01694,Widespread,False,0.342,Q5MNV6,-1,1,-0.89,0.439,-0.042,45.41,-25.46,2.21
+Q177W0,Kazal-type trypsin inhibitor,Aedes aegypti,Insects,91,86.9,0.407,0.209,Helix and sheet,PF00050,Eukaryotes,False,0.517,Q67EU8,-1,1,0.83,0.407,-0.022,4.51,19.57,-20.1
+P35464,Diuretic hormone receptor,Manduca sexta,Insects,395,77.7,0.6,0.129,Mostly helix,PF00002;PF02793,Animals,True,0.505,Q08417,0,15,-0.4,0.438,0.005,8.31,-35.33,43.59
+P00038,Cytochrome c,Apis mellifera,Insects,108,97.4,0.537,0.12,Mostly helix,PF00034,Widespread,False,0.965,P19974,20,4,0.04,0.278,0.074,-13.43,-5.05,35.72
+Q16Q94,"Glutamyl-tRNA(Gln) amidotransferase subunit C, mitochondrial",Aedes aegypti,Insects,178,77.2,0.236,0.045,Mostly helix,PF02686,Widespread,False,0.407,Q9HR44,-1,1,0.97,0.326,-0.028,51.9,-2.89,-22.87
+P52811,Small ribosomal subunit protein uS15,Anopheles gambiae,Insects,151,94.0,0.623,0.033,Mostly helix,PF08069;PF00312,Widespread,False,0.464,P40384,-1,1,0.17,0.391,0.132,45.04,-4.4,10.22
+Q16RX1,Mediator of RNA polymerase II transcription subunit 21,Aedes aegypti,Insects,141,86.5,0.816,0.0,Mostly helix,PF11221,Eukaryotes,False,0.568,P0AFM6,-1,1,0.2,0.319,-0.064,26.66,30.79,-20.11
+Q7QCK2,Translationally-controlled tumor protein homolog,Anopheles gambiae,Insects,171,87.9,0.31,0.456,Helix and sheet,PF00838,Eukaryotes,False,0.426,P50110,-1,1,0.0,0.351,-0.076,4.57,-18.09,15.25
+P26308,Guanine nucleotide-binding protein subunit beta-1,Drosophila melanogaster,Insects,340,96.9,0.094,0.641,Mostly sheet,PF25391,Eukaryotes,False,0.82,B7QKS1,16,4,-0.59,0.368,-0.015,-7.76,7.31,-50.72
+Q8WRF3,Large ribosomal subunit protein eL32,Apis mellifera,Insects,134,91.9,0.224,0.157,Helix and sheet,PF01655,Widespread,False,0.49,A8HMZ4,-1,1,0.14,0.306,0.209,22.75,-20.51,-31.2
+Q16NX0,Probable methylthioribulose-1-phosphate dehydratase,Aedes aegypti,Insects,243,92.1,0.374,0.313,Helix and sheet,PF00596,Widespread,False,0.908,A7RH72,92,2,-0.97,0.354,-0.008,-30.72,5.04,45.56
+Q8WTE6,Odorant receptor Or2,Anopheles gambiae,Insects,378,89.2,0.833,0.024,Mostly helix,PF02949,Insects,True,0.348,G5ECD9,-1,1,-0.65,0.481,0.026,25.95,-28.12,35.87
+Q9U5N1,V-type proton ATPase subunit C,Manduca sexta,Insects,385,90.8,0.538,0.213,Helix and sheet,PF03223,Eukaryotes,False,0.308,A7SA47,-1,1,-0.71,0.395,0.005,32.95,40.48,-14.06
+Q5UAS1,Large ribosomal subunit protein eL18,Bombyx mori,Insects,183,91.4,0.372,0.164,Helix and sheet,PF17135,Widespread,False,0.418,A0A0E3KBH3,-1,1,1.13,0.377,0.164,1.01,-15.18,1.51
+P85831,Prohormone-4,Apis mellifera,Insects,202,84.1,0.545,0.05,Mostly helix,PF00057;PF28662,Animals,True,0.399,Q5JEZ2,-1,1,-0.02,0.386,-0.03,22.03,-6.35,40.9
+P52812,Small ribosomal subunit protein uS17,Anopheles gambiae,Insects,153,89.2,0.039,0.438,Mostly sheet,PF00366;PF16205,Eukaryotes,False,0.398,Q873W8,-1,1,0.54,0.34,0.17,-24.96,49.54,32.78
+P46429,Glutathione S-transferase 2,Manduca sexta,Insects,203,93.6,0.675,0.133,Mostly helix,PF14497;PF02798,Widespread,False,0.81,O82451,7,5,0.15,0.379,-0.02,10.87,-22.55,-15.6
+Q9V535,RNA-binding protein 8A,Drosophila melanogaster,Insects,165,78.8,0.194,0.333,Mostly sheet,PF00076,Eukaryotes,False,0.484,Q8TRB8,-1,1,-0.68,0.303,-0.055,-27.08,37.7,-2.14
+Q08169,Hyaluronidase Api m2,Apis mellifera,Insects,382,89.7,0.401,0.249,Helix and sheet,PF01630,Animals,True,0.522,Q7SDR1,8,5,-0.64,0.374,0.01,-5.26,-19.48,-52.43
+Q16N38,Zinc finger protein-like 1 homolog,Aedes aegypti,Insects,290,73.3,0.314,0.166,Helix and sheet,PF25998;PF25993,Eukaryotes,False,0.277,P08508,-1,1,0.17,0.31,0.017,25.54,-11.41,-16.44
+Q7QG28,Twinfilin,Anopheles gambiae,Insects,343,91.3,0.353,0.312,Helix and sheet,PF00241,Eukaryotes,False,0.36,Q41764,-1,1,-1.26,0.324,0.003,30.16,31.72,21.67
+O97422,Galactosylgalactosylxylosylprotein 3-beta-glucuronosyltransferase I,Drosophila melanogaster,Insects,306,92.4,0.408,0.245,Helix and sheet,PF03360,Eukaryotes,False,0.4,Q5GA22,-1,1,-0.81,0.402,0.016,-31.06,-42.9,-4.23
+P91849,Histone H4,Apis mellifera,Insects,103,89.0,0.544,0.01,Mostly helix,PF02969,Eukaryotes,False,0.978,Q8MTV8,32,3,0.96,0.33,0.155,47.05,8.72,-6.7
+B0FWD1,Cytochrome c oxidase subunit 3,Aedes aegypti,Insects,262,96.6,0.786,0.046,Mostly helix,PF00510,Widespread,False,0.459,Q08417,-1,1,3.02,0.496,-0.034,13.21,-27.23,22.73
+P34844,Cytochrome b,Anopheles gambiae,Insects,378,97.4,0.706,0.05,Mostly helix,PF00032;PF00033,Widespread,False,0.997,P15547,14,4,0.78,0.534,0.005,13.14,-52.88,25.1
+P04829,"Actin, cytoplasmic A3",Bombyx mori,Insects,376,95.4,0.457,0.306,Helix and sheet,PF00022,Eukaryotes,False,0.992,P69005,37,3,-1.59,0.37,-0.029,-9.51,-54.98,-7.36
+Q17NH9,Mediator of RNA polymerase II transcription subunit 11,Aedes aegypti,Insects,132,85.8,0.848,0.0,Mostly helix,PF10280,Eukaryotes,False,0.63,P29311,-1,1,-0.09,0.333,0.023,29.07,2.67,-3.12
+Q7Q732,Dehydrogenase/reductase SDR family protein 7-like,Anopheles gambiae,Insects,317,93.9,0.653,0.215,Mostly helix,PF00106,Widespread,False,0.827,A9UM79,17,4,-1.18,0.457,0.038,-36.03,-37.91,-16.11
+P31416,Fatty acid-binding protein 1,Manduca sexta,Insects,132,90.8,0.152,0.727,Mostly sheet,PF14651,Animals,True,0.511,Q8U4E6,38,3,1.48,0.28,-0.03,-11.51,20.29,34.12
+Q5BLY5,Venom acid phosphatase Acph-1,Apis mellifera,Insects,388,92.1,0.477,0.206,Helix and sheet,PF00328,Eukaryotes,False,0.41,Q5ZLN1,-1,1,-0.73,0.356,-0.021,-1.8,-40.42,-19.8
+Q17NP0,ATP-dependent,Aedes aegypti,Insects,332,86.4,0.461,0.202,Helix and sheet,PF01256,Widespread,False,0.878,F6RCC2,13,4,-1.19,0.392,0.012,-15.03,-1.95,-40.93
+Q17029,V-type proton ATPase subunit F,Anopheles gambiae,Insects,127,85.1,0.441,0.268,Helix and sheet,PF01990,Widespread,False,0.615,Q5JIR4,61,2,0.05,0.394,-0.024,-14.49,-14.1,-1.58
+Q4FCM6,Bursicon,Manduca sexta,Insects,156,80.1,0.109,0.494,Mostly sheet,PF03045,Animals,True,0.39,Q5A6R1,-1,1,0.47,0.346,0.013,-14.22,28.77,-34.14
+Q6QEJ7,Profilin,Apis mellifera,Insects,126,91.1,0.405,0.476,Helix and sheet,PF00235,Eukaryotes,False,0.662,O74824,93,2,0.1,0.365,-0.016,-22.55,8.38,27.08
+Q16JA2,Cyclin-C,Aedes aegypti,Insects,265,92.5,0.808,0.015,Mostly helix,PF16899;PF00134,Eukaryotes,False,0.424,Q9U2H1,-1,1,-0.36,0.408,-0.008,-20.19,-39.32,23.46
+P31419,General odorant-binding protein 2,Manduca sexta,Insects,161,93.5,0.739,0.068,Mostly helix,PF01395,Insects,True,0.449,O53423,-1,1,0.21,0.429,-0.062,16.32,3.84,30.52
+H9JW43,Chitin deacetylase 8,Bombyx mori,Insects,381,95.5,0.31,0.344,Helix and sheet,PF01522,Widespread,False,0.483,Q7SDR1,-1,1,0.25,0.367,-0.013,0.81,-33.49,-49.66
+Q1DGL6,Molybdopterin synthase catalytic subunit 2,Aedes aegypti,Insects,155,90.7,0.316,0.484,Mostly sheet,PF02391,Widespread,False,0.474,P45633,-1,1,-0.57,0.368,-0.026,-26.19,28.86,14.41
+Q9U6V6,J domain-containing protein,Manduca sexta,Insects,170,73.2,0.518,0.0,Mostly helix,PF00226,Widespread,False,0.394,P29311,-1,1,-0.36,0.282,-0.018,51.13,-12.44,0.18
+P17722,Defensin-1,Apis mellifera,Insects,95,76.5,0.526,0.147,Mostly helix,PF01097,Eukaryotes,False,0.475,Q5XGI1,-1,1,0.33,0.411,-0.011,15.06,4.24,-33.42
+Q178L7,"Succinate dehydrogenase assembly factor 2, mitochondrial",Aedes aegypti,Insects,161,84.3,0.422,0.0,Mostly helix,PF03937,Widespread,False,0.462,P0CN06,-1,1,-0.72,0.342,0.037,18.78,9.63,14.01
+Q86X83,COMM domain-containing protein 2,Homo sapiens,Vertebrates,199,89.0,0.663,0.231,Helix and sheet,PF07258;PF21672,Animals,True,0.447,Q8RWW7,-1,1,-0.35,0.397,-0.015,18.79,-19.72,-4.05
+Q5MNV6,Zinc transporter 7,Gallus gallus,Vertebrates,378,75.7,0.59,0.127,Mostly helix,PF01545,Widespread,False,0.347,Q95NN1,-1,1,-0.18,0.418,-0.021,32.92,-17.71,21.16
+A9UM79,Dehydrogenase/reductase SDR family member 7C,Xenopus tropicalis,Vertebrates,311,88.2,0.633,0.196,Mostly helix,PF00106,Widespread,False,0.842,Q7Q732,17,4,-1.72,0.453,0.013,-40.31,-34.78,-18.28
+Q2NKS0,Leukotriene C4 synthase,Bos taurus,Vertebrates,150,97.5,0.893,0.0,Mostly helix,PF01124,Widespread,False,0.604,P31403,86,2,1.15,0.553,0.053,9.39,-12.56,3.73
+P28311,Defensin alpha 4,Mus musculus,Vertebrates,92,71.3,0.163,0.25,Mostly sheet,PF00879,Vertebrates,True,0.405,P09892,-1,1,0.29,0.304,0.011,3.41,17.22,-29.21
+Q5BKW9,Isoaspartyl peptidase/L-asparaginase,Danio rerio,Vertebrates,310,95.4,0.387,0.387,Helix and sheet,PF01112,Widespread,False,0.906,Q8U4E6,57,2,-0.43,0.4,-0.023,-25.22,-20.25,30.21
+P42558,GTP-binding nuclear protein Ran,Gallus gallus,Vertebrates,216,88.7,0.352,0.292,Helix and sheet,PF00071,Eukaryotes,False,0.745,P91580,9,5,-0.71,0.394,0.005,-11.22,-9.46,-19.84
+Q28H76,tRNA,Xenopus tropicalis,Vertebrates,273,88.0,0.377,0.198,Helix and sheet,PF02390,Widespread,False,0.515,Q5JIZ3,-1,1,-1.26,0.348,0.018,-48.57,4.35,-16.55
+Q17QB3,Acid ceramidase,Bos taurus,Vertebrates,395,90.9,0.397,0.405,Helix and sheet,PF02275;PF15508,Eukaryotes,False,0.373,O24030,-1,1,-0.29,0.387,0.0,-16.07,-20.47,18.31
+P02822,Osteocalcin,Gallus gallus,Vertebrates,97,79.7,0.856,0.0,Mostly helix,PF25890,Vertebrates,True,0.555,P0CR66,-1,1,0.48,0.392,0.01,10.2,29.92,-25.62
+Q28J24,Transcription initiation factor TFIID subunit 8,Xenopus tropicalis,Vertebrates,293,75.4,0.427,0.034,Mostly helix,PF07524;PF10406,Eukaryotes,False,0.273,Q95NN1,-1,1,0.04,0.324,-0.01,55.93,8.4,-5.19
+P18893,Interleukin-10,Mus musculus,Vertebrates,178,85.9,0.657,0.028,Mostly helix,PF00726,Vertebrates,True,0.431,B0FWD1,-1,1,0.07,0.371,0.017,41.83,-33.79,17.04
+Q4KMC8,Fructose-bisphosphate aldolase C-A,Danio rerio,Vertebrates,364,95.2,0.505,0.253,Helix and sheet,PF00274,Widespread,False,0.923,Q42690,8,5,-1.66,0.36,-0.003,1.45,-13.26,-47.64
+Q90891,Dual specificity mitogen-activated protein kinase kinase 2,Gallus gallus,Vertebrates,398,81.6,0.437,0.176,Helix and sheet,PF00069,Widespread,False,0.674,A9S5R3,30,3,-1.44,0.364,-0.01,-23.09,-51.32,18.69
+P28783,Protein S100-A9,Bos taurus,Vertebrates,156,81.8,0.442,0.032,Mostly helix,PF01023,Vertebrates,True,0.463,P04352,-1,1,0.88,0.25,-0.038,29.49,21.5,11.63
+P01699,Immunoglobulin lambda variable 1-44,Homo sapiens,Vertebrates,117,89.6,0.051,0.53,Mostly sheet,PF07686,Animals,True,0.553,Q5AHZ2,-1,1,0.72,0.308,-0.017,-0.86,50.09,-8.97
+P97805,Protein FAM3D,Mus musculus,Vertebrates,223,90.8,0.265,0.43,Mostly sheet,PF15711,Eukaryotes,False,0.443,P34370,-1,1,0.84,0.386,0.036,-11.52,10.43,-31.56
+Q90WW1,Nanos homolog 3,Danio rerio,Vertebrates,159,73.1,0.396,0.126,Mostly helix,PF05741,Animals,True,0.336,A8HMZ4,-1,1,-0.07,0.283,0.019,0.69,15.09,-34.84
+P35062,Histone H2A-III,Gallus gallus,Vertebrates,129,91.0,0.55,0.0,Mostly helix,PF00125;PF16211,Eukaryotes,False,0.937,P16886,35,3,0.53,0.38,0.132,53.48,20.72,-12.66
+Q8NCU1,Uncharacterized protein CCDC197,Homo sapiens,Vertebrates,143,84.0,0.79,0.0,Mostly helix,,Unassigned,False,0.739,Q9ZSZ8,2,7,-0.11,0.315,-0.014,15.6,42.43,-30.41
+O89101,Fibroblast growth factor 18,Mus musculus,Vertebrates,207,86.8,0.15,0.411,Mostly sheet,PF00167,Animals,True,0.373,Q5JEZ2,89,2,-0.78,0.295,0.092,-5.25,11.14,22.4
+Q5ZMH1,Septin-2,Gallus gallus,Vertebrates,349,81.6,0.481,0.215,Helix and sheet,PF00735,Eukaryotes,False,0.483,O42906,-1,1,-0.9,0.35,-0.014,-12.72,-13.93,-32.39
+Q640U3,CXADR-like membrane protein,Xenopus tropicalis,Vertebrates,332,79.1,0.163,0.482,Mostly sheet,PF13927;PF07686,Animals,True,0.286,Q9URX7,-1,1,-0.17,0.325,0.012,4.77,49.58,-14.25
+Q3ZCD0,CD81 antigen,Bos taurus,Vertebrates,236,87.5,0.869,0.013,Mostly helix,PF00335,Eukaryotes,False,0.442,Q9V427,-1,1,0.17,0.483,-0.017,13.67,-7.56,26.83
+Q16627,C-C motif chemokine 14,Homo sapiens,Vertebrates,93,85.4,0.258,0.237,Helix and sheet,PF00048,Vertebrates,True,0.487,Q96U08,-1,1,0.56,0.29,0.043,5.52,12.68,-17.57
+Q8C138,Androgen-dependent TFPI-regulating protein,Mus musculus,Vertebrates,230,92.8,0.787,0.013,Mostly helix,PF04750,Eukaryotes,False,0.517,C6T2J5,-1,1,-0.02,0.474,0.043,22.2,-11.72,24.56
+Q7T3S3,Carbohydrate sulfotransferase 11,Danio rerio,Vertebrates,352,89.2,0.636,0.08,Mostly helix,PF03567,Widespread,False,0.321,O93715,-1,1,-1.0,0.355,0.043,-40.21,-35.04,-41.15
+Q6GLE1,Coiled-coil domain-containing protein 25,Xenopus tropicalis,Vertebrates,206,84.5,0.388,0.296,Helix and sheet,PF05670,Widespread,False,0.427,Q58652,-1,1,-0.04,0.316,-0.01,30.99,34.38,-2.8
+Q1KZG4,Bis(5'-adenosyl)-triphosphatase,Bos taurus,Vertebrates,149,94.7,0.369,0.309,Helix and sheet,PF01230,Widespread,False,0.637,P0CN76,-1,1,0.11,0.396,-0.013,-13.69,16.45,0.94
+Q9QXX3,Group 10 secretory phospholipase A2,Mus musculus,Vertebrates,151,87.6,0.397,0.119,Mostly helix,PF00068,Animals,True,0.459,P39120,-1,1,1.62,0.305,-0.02,11.86,27.14,2.37
+Q7T2V2,Cytosolic sulfotransferase 3,Danio rerio,Vertebrates,301,95.3,0.558,0.143,Mostly helix,PF00685,Widespread,False,0.444,P25824,-1,1,-0.77,0.352,0.0,-35.27,-33.32,-37.5
+P52802,Ephrin-A2,Gallus gallus,Vertebrates,200,80.0,0.13,0.325,Mostly sheet,PF00812,Animals,True,0.431,Q5AHZ2,-1,1,-0.09,0.35,-0.01,3.22,59.83,-1.8
+B4F739,F-box/SPRY domain-containing protein 1,Xenopus tropicalis,Vertebrates,282,91.9,0.213,0.418,Mostly sheet,PF12937;PF00622,Eukaryotes,False,0.863,Q9V6L9,85,2,-1.21,0.365,0.007,4.23,63.3,17.39
+Q3T165,Prohibitin 1,Bos taurus,Vertebrates,272,88.9,0.596,0.283,Helix and sheet,PF01145,Widespread,False,0.959,Q9BKU4,36,3,0.38,0.438,-0.015,-3.39,50.26,-29.59
+Q5XKP0,MICOS complex subunit MIC13,Homo sapiens,Vertebrates,118,86.2,0.847,0.0,Mostly helix,PF15884,Animals,True,0.496,Q96U08,-1,1,0.73,0.415,0.042,29.82,13.84,-3.74
+P04268,Tropomyosin alpha-1 chain,Gallus gallus,Vertebrates,284,91.6,0.993,0.0,Mostly helix,PF00261,Eukaryotes,False,0.928,P42637,18,4,3.12,0.338,-0.095,14.15,43.66,-46.53
+Q5TDH0,Protein DDI1 homolog 2,Homo sapiens,Vertebrates,399,79.5,0.401,0.313,Helix and sheet,PF09668;PF24669;PF00240,Eukaryotes,False,0.263,A7SK27,-1,1,-0.16,0.366,-0.045,22.82,42.18,16.27
+O88856,Protein-tyrosine sulfotransferase 2,Mus musculus,Vertebrates,376,90.8,0.553,0.146,Mostly helix,PF13469,Widespread,False,0.377,P25824,-1,1,-1.47,0.396,0.035,-29.38,-35.56,-37.29
+P08508,Low affinity immunoglobulin gamma Fc region receptor III,Mus musculus,Vertebrates,261,85.3,0.245,0.513,Mostly sheet,PF13895,Animals,True,0.37,Q5A302,-1,1,-0.64,0.345,0.034,12.51,46.61,-14.86
+Q8AXV1,Endophilin-A1,Gallus gallus,Vertebrates,353,85.1,0.618,0.142,Mostly helix,PF03114;PF00018,Eukaryotes,False,0.701,B1V8A0,94,2,-0.88,0.329,-0.037,45.27,36.18,-23.06
+Q5XGI1,Kidney mitochondrial carrier protein 1,Xenopus tropicalis,Vertebrates,291,82.2,0.763,0.003,Mostly helix,PF00153,Eukaryotes,False,0.848,Q96U08,31,3,-1.02,0.416,0.041,-1.0,-14.37,53.15
+Q1RMH8,Sorting nexin-3,Bos taurus,Vertebrates,162,89.6,0.358,0.235,Helix and sheet,PF00787,Eukaryotes,False,0.819,P0CR60,80,2,-0.99,0.333,0.012,7.84,20.46,45.86
+Q9CWW6,Peptidyl-prolyl cis-trans isomerase NIMA-interacting 4,Mus musculus,Vertebrates,131,78.9,0.328,0.328,Helix and sheet,PF13616,Widespread,False,0.463,P0CP94,-1,1,0.72,0.305,0.069,5.63,20.9,13.89
+Q9DDK4,Sphingosine 1-phosphate receptor 1,Danio rerio,Vertebrates,362,80.6,0.685,0.025,Mostly helix,PF00001,Animals,True,0.566,Q08417,0,15,-0.09,0.47,0.055,5.04,-40.12,35.95
+P40220,Cellular retinoic acid-binding protein 1,Gallus gallus,Vertebrates,137,96.0,0.175,0.745,Mostly sheet,PF00061,Animals,True,0.513,Q8U4E6,38,3,-0.78,0.35,-0.022,-16.28,19.09,30.16
+Q0IIJ0,N-alpha-acetyltransferase 50,Bos taurus,Vertebrates,169,92.2,0.308,0.408,Helix and sheet,PF00583,Widespread,False,0.773,Q4WF30,78,2,0.12,0.355,0.03,-20.28,8.82,-0.97
+Q9D658,Protein tyrosine phosphatase type IVA 3,Mus musculus,Vertebrates,173,88.7,0.486,0.202,Helix and sheet,PF22785,Widespread,False,0.491,Q16MG9,-1,1,-0.93,0.364,0.052,-17.93,-32.01,9.25
+Q4V908,Ubiquitin-conjugating enzyme E2 S,Danio rerio,Vertebrates,221,81.0,0.303,0.172,Helix and sheet,PF00179,Eukaryotes,False,0.632,P23566,33,3,-0.52,0.339,0.018,2.86,24.42,33.91
+O73755,Gremlin-1,Gallus gallus,Vertebrates,184,72.9,0.071,0.418,Mostly sheet,PF03045,Animals,True,0.334,Q8U4E6,-1,1,-0.13,0.25,0.065,-19.29,27.61,-34.6
+Q6P257,ER lumen protein-retaining receptor 2,Xenopus tropicalis,Vertebrates,212,93.0,0.802,0.047,Mostly helix,PF00810,Eukaryotes,False,0.697,P38279,76,2,-0.14,0.5,0.019,27.0,-35.04,31.4
+P67964,Vascular endothelial growth factor A,Gallus gallus,Vertebrates,216,83.0,0.231,0.398,Mostly sheet,PF00341;PF14554;PF27240,Vertebrates,True,0.359,Q4FCM6,-1,1,-0.08,0.273,0.074,-8.18,30.83,-34.29
+Q66JG2,Ceramide-1-phosphate transfer protein,Xenopus tropicalis,Vertebrates,215,92.0,0.749,0.023,Mostly helix,PF08718,Eukaryotes,False,0.503,B0FWC6,-1,1,-1.16,0.377,-0.028,15.0,-12.48,17.91
+Q32L00,Alpha-ketoglutarate-dependent dioxygenase alkB homolog 3,Bos taurus,Vertebrates,286,82.2,0.136,0.441,Mostly sheet,PF13532,Widespread,False,0.526,Q7XM21,-1,1,-1.1,0.304,0.0,8.78,53.41,38.54
+P78383,Solute carrier family 35 member B1,Homo sapiens,Vertebrates,322,86.4,0.801,0.028,Mostly helix,PF08449,Eukaryotes,False,0.846,P40107,6,5,-0.64,0.475,0.037,23.06,-39.35,-7.77
+Q6XQH0,Galactose-3-O-sulfotransferase 2,Mus musculus,Vertebrates,394,92.7,0.523,0.145,Mostly helix,PF06990,Animals,True,0.344,Q39617,-1,1,-0.5,0.393,0.005,-32.51,-31.07,-44.06
+Q9YH92,Claudin-7-B,Danio rerio,Vertebrates,215,82.3,0.553,0.153,Mostly helix,PF00822,Animals,True,0.575,C6T2J5,29,3,0.64,0.428,0.037,15.3,-18.61,28.7
+Q9CPU7,F-box only protein 32,Mus musculus,Vertebrates,355,80.0,0.504,0.149,Mostly helix,PF27582;PF27576,Vertebrates,True,0.359,Q7JVI3,-1,1,-0.53,0.355,0.054,51.15,-0.48,23.48
+Q1MTI4,Triosephosphate isomerase A,Danio rerio,Vertebrates,248,96.6,0.504,0.234,Helix and sheet,PF00121,Widespread,False,0.747,Q42690,1,10,-0.82,0.387,-0.044,-2.56,-19.41,-43.95
+Q5ZMV3,Protein Dr1,Gallus gallus,Vertebrates,176,89.1,0.79,0.0,Mostly helix,PF00808,Eukaryotes,False,0.429,Q8LB08,-1,1,0.15,0.364,-0.062,44.07,13.02,-13.13
+A9JSB3,Anaphase-promoting complex subunit 15,Xenopus tropicalis,Vertebrates,120,73.5,0.192,0.0,Little regular structure,PF15243,Eukaryotes,False,0.392,G4WMX4,-1,1,0.0,0.258,-0.342,31.91,19.61,-21.95
+P00157,Cytochrome b,Bos taurus,Vertebrates,379,97.7,0.718,0.058,Mostly helix,PF00032;PF00033,Widespread,False,0.998,P15547,14,4,0.46,0.509,0.003,18.5,-50.95,22.4
+O77932,Decapping and exoribonuclease protein,Homo sapiens,Vertebrates,396,92.7,0.263,0.371,Helix and sheet,PF08652,Eukaryotes,False,0.328,P69005,-1,1,1.33,0.316,0.003,2.09,-56.82,-11.86
+P19258,Mitochondrial inner membrane protein Mpv17,Mus musculus,Vertebrates,176,90.2,0.92,0.006,Mostly helix,PF04117,Eukaryotes,False,0.861,Q59Q43,82,2,0.99,0.472,0.045,2.98,-35.36,4.42
+Q08CH6,Ciliogenesis-associated TTC17-interacting protein,Danio rerio,Vertebrates,356,86.4,0.264,0.506,Mostly sheet,PF21772,Animals,True,0.329,P73562,-1,1,-0.91,0.402,-0.042,-23.79,14.26,34.17
+Q5ZLN1,Phosphoglycerate mutase 1,Gallus gallus,Vertebrates,254,93.8,0.524,0.217,Helix and sheet,PF00300,Widespread,False,0.591,Q5BLY5,-1,1,-1.01,0.39,0.0,-6.17,-40.31,-16.83
+Q6GL11,Charged multivesicular body protein 4b,Xenopus tropicalis,Vertebrates,222,79.4,0.779,0.0,Mostly helix,PF03357,Eukaryotes,False,0.526,P0AFM6,40,2,0.98,0.356,-0.068,34.24,29.19,-29.64
+Q9BGL2,Lecithin retinol acyltransferase,Bos taurus,Vertebrates,230,84.5,0.661,0.213,Mostly helix,PF04970,Widespread,False,0.386,Q4WJU9,-1,1,-1.88,0.435,0.013,20.44,35.06,40.76
+Q8K445,Clarin-1,Mus musculus,Vertebrates,232,91.0,0.616,0.207,Helix and sheet,PF25807,Animals,True,0.524,C6T2J5,29,3,0.27,0.474,0.022,12.5,-15.13,32.26
+B0UXL7,Probable flap endonuclease 1 homolog,Danio rerio,Vertebrates,350,85.0,0.563,0.166,Mostly helix,PF00867;PF00752,Eukaryotes,False,0.815,A7UW97,27,3,-1.43,0.371,0.037,-19.65,-48.51,-30.61
+P21611,Beta-2-microglobulin,Gallus gallus,Vertebrates,119,93.3,0.151,0.613,Mostly sheet,PF07654,Vertebrates,True,0.568,P13077,95,2,-0.51,0.412,-0.017,-7.26,47.06,3.47
+B1WB17,Partner of Y14 and mago,Xenopus tropicalis,Vertebrates,200,78.1,0.525,0.125,Mostly helix,PF09282,Eukaryotes,False,0.39,P27125,-1,1,0.84,0.24,0.035,33.12,-21.1,-10.34
+P38574,Uroplakin-3a,Bos taurus,Vertebrates,287,77.5,0.233,0.247,Helix and sheet,,Unassigned,False,0.319,Q5AHZ2,-1,1,0.26,0.376,-0.017,7.49,55.95,-5.99
+Q9BVM4,Gamma-glutamylaminecyclotransferase,Homo sapiens,Vertebrates,153,92.1,0.124,0.444,Mostly sheet,PF06094,Widespread,False,0.42,Q9XW79,-1,1,0.73,0.353,-0.013,-49.18,26.44,10.94
+Q9R0C0,Biogenesis of lysosome-related organelles complex 1 subunit 6,Mus musculus,Vertebrates,172,83.3,0.703,0.0,Mostly helix,PF14712,Eukaryotes,False,0.724,A8J785,2,7,0.42,0.308,-0.023,19.11,31.9,-38.9
+Q5ZM57,Very-long-chain,Gallus gallus,Vertebrates,362,87.3,0.544,0.251,Helix and sheet,PF04387,Eukaryotes,False,0.451,Q8W4Y5,-1,1,-0.42,0.436,0.025,33.5,-17.08,38.27
+Q3T124,Organic solute transporter subunit alpha,Bos taurus,Vertebrates,340,82.5,0.735,0.059,Mostly helix,PF03619,Eukaryotes,False,0.574,Q08417,0,15,-0.47,0.447,0.026,7.85,-32.6,29.99
+Q70EL3,Ubiquitin carboxyl-terminal hydrolase 50,Homo sapiens,Vertebrates,339,80.8,0.319,0.375,Helix and sheet,PF00443,Eukaryotes,False,0.333,O93715,-1,1,0.34,0.342,-0.009,12.33,6.22,60.79
+Q6T938,Acidic fibroblast growth factor intracellular-binding protein B,Danio rerio,Vertebrates,355,92.3,0.763,0.031,Mostly helix,PF05427,Eukaryotes,False,0.332,A9S5R3,-1,1,-0.8,0.403,-0.023,14.66,1.86,46.7
+Q90830,Cartilage-associated protein,Gallus gallus,Vertebrates,271,86.6,0.69,0.015,Mostly helix,PF23557,Animals,True,0.397,P29311,-1,1,-0.61,0.373,-0.018,47.31,-11.36,30.87
+Q6PBF4,"Cytochrome c, testis-specific",Xenopus tropicalis,Vertebrates,105,97.6,0.562,0.124,Mostly helix,PF00034,Widespread,False,0.986,P00038,20,4,-0.29,0.267,0.076,-10.54,0.19,38.59
+Q969S6,Transmembrane protein 203,Homo sapiens,Vertebrates,136,85.1,0.897,0.0,Mostly helix,,Unassigned,False,0.686,Q08417,-1,1,0.61,0.603,0.015,19.27,-22.5,15.38
+Q6PC72,Calcium and integrin-binding family member 2,Danio rerio,Vertebrates,187,88.9,0.652,0.091,Mostly helix,PF13499,Eukaryotes,False,0.811,Q9UU93,19,4,-0.05,0.374,-0.086,26.83,15.71,27.6
+P26932,Calponin-1,Gallus gallus,Vertebrates,292,73.3,0.384,0.003,Mostly helix,PF00402;PF00307,Animals,True,0.324,Q08417,-1,1,-1.08,0.308,0.027,-6.38,-17.27,31.1
+Q9YH06,High mobility group protein B1,Gallus gallus,Vertebrates,215,77.2,0.712,0.0,Mostly helix,PF00505;PF09011,Eukaryotes,False,0.444,P40644,-1,1,1.17,0.233,-0.023,41.85,6.02,-36.92
+Q66KE3,Cleavage and polyadenylation specificity factor subunit 4,Xenopus tropicalis,Vertebrates,269,76.3,0.201,0.108,Helix and sheet,PF14608;PF15663;PF00098,Eukaryotes,False,0.299,A8HMZ4,-1,1,0.77,0.271,0.03,54.63,11.99,8.7
+P04973,Clathrin light chain A,Bos taurus,Vertebrates,243,71.6,0.626,0.0,Mostly helix,PF01086,Eukaryotes,False,0.348,Q9I6V2,-1,1,-0.37,0.333,-0.095,23.31,24.33,-30.09
+P91829,Nuclear hormone receptor family member nhr-69,Caenorhabditis elegans,Other animals,373,85.1,0.59,0.097,Mostly helix,PF00104;PF00105,Animals,True,0.336,O31663,-1,1,-0.78,0.386,0.0,6.97,-26.21,7.95
+Q26565,Peptidyl-prolyl cis-trans isomerase,Schistosoma mansoni,Other animals,161,97.8,0.155,0.584,Mostly sheet,PF00160,Widespread,False,0.905,P87051,81,2,-0.0,0.329,0.012,-11.56,12.28,50.04
+A7RH72,Probable methylthioribulose-1-phosphate dehydratase,Nematostella vectensis,Other animals,271,88.4,0.288,0.31,Helix and sheet,PF00596,Widespread,False,0.815,Q16NX0,92,2,-0.58,0.336,0.03,-35.54,6.23,46.08
+F6Y089,Inosine triphosphate pyrophosphatase,Ciona intestinalis,Other animals,192,93.3,0.411,0.318,Helix and sheet,PF01725,Widespread,False,0.899,Q8TJS1,12,4,-0.18,0.307,-0.021,-32.97,-3.83,10.0
+Q16981,Neuronal calcium sensor 1,Aplysia californica,Other animals,191,85.9,0.712,0.073,Mostly helix,PF00036;PF13499,Eukaryotes,False,0.743,Q6PC72,19,4,-0.49,0.346,-0.052,22.19,11.73,31.23
+P69005,"Actin, cytoskeletal 2B",Strongylocentrotus purpuratus,Other animals,376,95.3,0.447,0.301,Helix and sheet,PF00022,Eukaryotes,False,0.992,P04829,37,3,-1.58,0.38,-0.032,-8.18,-52.66,-11.75
+Q95WZ4,Salivary protein 15,Ixodes scapularis,Other animals,135,74.6,0.163,0.2,Helix and sheet,PF12115,Animals,True,0.463,P57705,-1,1,1.16,0.319,0.03,3.63,2.98,-24.41
+Q9BKU4,Mitochondrial prohibitin complex protein 1,Caenorhabditis elegans,Other animals,275,88.7,0.611,0.276,Helix and sheet,PF01145,Widespread,False,0.948,Q3T165,36,3,0.77,0.44,0.0,0.56,53.01,-27.05
+P42637,Tropomyosin-1,Schistosoma mansoni,Other animals,284,92.0,0.993,0.0,Mostly helix,PF00261,Eukaryotes,False,0.928,P04268,18,4,2.85,0.331,-0.102,18.57,46.81,-42.86
+A7T0T1,Hemerythrin-like protein,Nematostella vectensis,Other animals,156,84.5,0.647,0.0,Mostly helix,PF01814,Widespread,False,0.608,B0FWD1,-1,1,0.14,0.359,-0.026,7.86,-23.14,18.54
+P91580,Putative Ras-related protein Rab-33,Ciona intestinalis,Other animals,218,83.0,0.353,0.252,Helix and sheet,PF00071,Eukaryotes,False,0.775,O94655,9,5,-1.38,0.339,0.0,-19.18,-8.86,-28.79
+A0A8B6XWW9,Cyclic GMP-AMP synthase-like receptor,Hydra vulgaris,Other animals,341,90.1,0.528,0.276,Helix and sheet,PF03281;PF20266,Animals,True,0.352,O74824,87,2,-0.03,0.378,0.012,66.24,3.85,17.61
+P31319,cAMP-dependent protein kinase regulatory subunit,Aplysia californica,Other animals,378,84.8,0.434,0.352,Helix and sheet,PF00027;PF02197,Eukaryotes,False,0.278,Q4WEB4,-1,1,-1.51,0.362,-0.029,43.84,31.13,10.12
+B7QK46,Glutaminyl-peptide cyclotransferase,Ixodes scapularis,Other animals,353,93.3,0.368,0.224,Helix and sheet,PF04389,Widespread,False,0.397,B5BLW5,-1,1,-0.69,0.382,-0.025,-10.82,3.5,-12.67
+P41956,"Succinate dehydrogenase cytochrome b560 subunit, mitochondrial",Caenorhabditis elegans,Other animals,182,88.8,0.709,0.005,Mostly helix,PF01127,Widespread,False,0.453,P35464,-1,1,0.0,0.456,0.071,22.71,-9.31,0.39
+A7RL75,Tetratricopeptide repeat protein 36 homolog,Nematostella vectensis,Other animals,181,84.8,0.845,0.0,Mostly helix,PF13181,Widespread,False,0.608,Q4WTC0,-1,1,-0.15,0.403,-0.066,39.09,-0.97,35.15
+Q1RLC9,U1 small nuclear ribonucleoprotein C,Ciona intestinalis,Other animals,122,73.2,0.377,0.049,Mostly helix,PF06220,Eukaryotes,False,0.419,P0CP06,-1,1,1.85,0.32,0.049,25.25,10.73,-19.58
+O01391,Ubiquitin carboxyl-terminal hydrolase,Aplysia californica,Other animals,214,92.9,0.416,0.234,Helix and sheet,PF01088,Eukaryotes,False,0.429,D6WI29,-1,1,-0.59,0.383,-0.07,-18.76,-9.01,23.79
+P40644,High mobility group protein 1 homolog,Strongylocentrotus purpuratus,Other animals,200,80.7,0.625,0.0,Mostly helix,PF00505;PF09011,Eukaryotes,False,0.475,Q9YH06,-1,1,1.47,0.27,0.09,42.29,0.68,-37.2
+B7QKS1,Probable cytosolic iron-sulfur protein assembly protein CIAO1 homolog,Ixodes scapularis,Other animals,315,96.3,0.0,0.781,Mostly sheet,PF00400,Eukaryotes,False,0.886,A8J3F6,16,4,0.67,0.321,-0.041,-2.73,5.37,-54.66
+Q26534,Cathepsin L,Schistosoma mansoni,Other animals,319,93.6,0.376,0.282,Helix and sheet,PF08246;PF00112,Eukaryotes,False,0.365,Q8U0C0,96,2,-0.26,0.345,-0.019,-46.7,5.33,24.69
+A7SA47,Eukaryotic translation initiation factor 3 subunit H,Nematostella vectensis,Other animals,332,77.1,0.596,0.193,Mostly helix,PF19445;PF01398,Eukaryotes,False,0.903,Q7S9Y9,77,2,-0.59,0.319,-0.039,41.96,23.96,-39.51
+Q4H3N8,Transcription and mRNA export factor ENY2,Ciona intestinalis,Other animals,104,93.7,0.923,0.01,Mostly helix,PF10163,Eukaryotes,False,0.594,Q8LB08,-1,1,0.06,0.346,0.029,24.72,24.67,-3.34
+Q52SK7,Hydralysin,Hydra vulgaris,Other animals,244,95.8,0.139,0.742,Mostly sheet,,Unassigned,False,0.334,Q9URX7,-1,1,-0.55,0.324,-0.012,-13.16,44.09,22.78
+P16886,Late histone H2A.L3,Strongylocentrotus purpuratus,Other animals,126,92.4,0.556,0.008,Mostly helix,PF00125;PF16211,Eukaryotes,False,0.959,P35062,35,3,0.37,0.413,0.135,56.71,16.06,-15.07
+Q4PM15,Ragulator complex protein LAMTOR5 homolog,Ixodes scapularis,Other animals,91,95.3,0.297,0.505,Mostly sheet,PF16672,Eukaryotes,False,0.765,Q6QEJ7,93,2,1.96,0.407,-0.055,-19.61,7.82,22.65
+Q9U2H1,Cyclin-dependent kinase-like 1,Caenorhabditis elegans,Other animals,353,81.0,0.363,0.218,Helix and sheet,PF00069,Widespread,False,0.678,A9S5R3,30,3,-0.67,0.343,0.017,-19.21,-45.77,19.13
+C4PYP8,Anamorsin homolog,Schistosoma mansoni,Other animals,272,77.6,0.276,0.158,Helix and sheet,PF05093,Eukaryotes,False,0.423,Q5JIZ3,-1,1,0.42,0.346,-0.037,-38.79,5.6,-10.59
+F6RCC2,ATP-dependent,Ciona intestinalis,Other animals,359,84.8,0.465,0.203,Helix and sheet,PF01256,Widespread,False,0.813,Q17NP0,13,4,-1.52,0.393,0.008,-19.48,0.55,-42.22
+B7PKZ1,Salivary cystatin-L2,Ixodes scapularis,Other animals,132,88.7,0.144,0.492,Mostly sheet,PF00031,Eukaryotes,False,0.488,Q4X1I8,-1,1,0.27,0.348,-0.023,-6.97,35.01,-18.68
+O45405,Chloride intracellular channel exl-1,Caenorhabditis elegans,Other animals,238,95.4,0.588,0.189,Mostly helix,,Unassigned,False,0.63,O82451,7,5,-0.74,0.349,-0.05,3.63,-26.65,-15.2
+P30669,Guanine nucleotide-binding protein G(s) subunit alpha,Schistosoma mansoni,Other animals,379,92.7,0.559,0.169,Mostly helix,PF00503,Eukaryotes,False,0.422,O74824,-1,1,-1.17,0.356,0.013,-14.9,-0.53,-26.94
+F6X2V8,S-methyl-5'-thioadenosine phosphorylase,Ciona intestinalis,Other animals,280,92.5,0.35,0.336,Helix and sheet,PF01048,Widespread,False,0.697,P12758,39,2,-0.57,0.368,-0.007,-15.26,10.52,-19.55
+P29241,ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase,Aplysia californica,Other animals,282,92.9,0.39,0.223,Helix and sheet,PF02267,Animals,True,0.436,Q39617,-1,1,-0.56,0.376,0.014,-7.35,-17.14,-21.63
+Q964Q0,Ixolaris,Ixodes scapularis,Other animals,165,87.0,0.121,0.448,Mostly sheet,PF00014,Animals,True,0.39,Q8TTC6,-1,1,0.02,0.267,-0.067,-11.32,22.51,-16.61
+P34370,Inositol polyphosphate 5-phosphatase,Caenorhabditis elegans,Other animals,398,95.3,0.221,0.538,Mostly sheet,PF22669;PF17751,Animals,True,0.39,Q9HNU9,-1,1,-1.56,0.379,0.003,-10.12,-20.62,-40.55
+P25792,Cathepsin B-like cysteine proteinase,Schistosoma mansoni,Other animals,340,92.5,0.294,0.335,Helix and sheet,PF00112;PF08127,Eukaryotes,False,0.326,Q9LHJ9,96,2,0.28,0.285,0.009,-50.27,2.81,27.1
+A7SE07,Cytosolic Fe-S cluster assembly factor NUBP2 homolog,Nematostella vectensis,Other animals,270,89.0,0.43,0.315,Helix and sheet,PF10609,Widespread,False,0.755,O25678,25,3,0.15,0.363,-0.022,-20.89,-26.56,-28.9
+Q8T888,Dynein axonemal light chain 1,Ciona intestinalis,Other animals,190,95.0,0.189,0.374,Mostly sheet,PF12799,Widespread,False,0.729,A8HMZ4,-1,1,0.82,0.368,-0.016,25.63,-19.08,-41.66
+A0A8B7DWS6,Hydra actinoporin-like toxin 1,Hydra vulgaris,Other animals,186,86.4,0.118,0.586,Mostly sheet,PF06369,Animals,True,0.448,A8J3F6,-1,1,-0.5,0.409,0.038,-0.19,34.78,16.53
+Q16982,Neurocalcin,Aplysia californica,Other animals,193,86.0,0.71,0.062,Mostly helix,PF13499,Eukaryotes,False,0.73,Q6PC72,19,4,-1.23,0.321,-0.041,21.12,12.05,25.4
+O45717,Protein nud-2,Caenorhabditis elegans,Other animals,293,79.1,0.737,0.0,Mostly helix,,Unassigned,False,0.479,P0CR66,-1,1,0.95,0.29,-0.068,11.58,36.33,-41.62
+B1NWS1,N.vectensis toxin 1 2,Nematostella vectensis,Other animals,85,79.8,0.365,0.306,Helix and sheet,PF00706,Animals,True,0.545,P13077,-1,1,2.77,0.388,0.012,6.74,24.48,-12.97
+Q6Q4H1,Bifunctional arginine demethylase and lysyl-hydroxylase PSR,Hydra vulgaris,Other animals,385,88.8,0.312,0.296,Helix and sheet,PF02373,Eukaryotes,False,0.493,Q7XM21,-1,1,-0.03,0.304,0.021,8.4,48.27,45.02
+P33095,Small ribosomal subunit protein uS8,Strongylocentrotus purpuratus,Other animals,130,92.3,0.415,0.423,Helix and sheet,PF00410,Widespread,False,0.848,Q2PMQ0,71,2,0.01,0.4,0.069,16.82,25.37,31.02
+B7Q5K1,Queuine tRNA-ribosyltransferase accessory subunit 2,Ixodes scapularis,Other animals,394,93.9,0.454,0.294,Helix and sheet,PF01702,Widespread,False,0.536,Q4KMC8,8,5,-0.19,0.388,-0.02,8.68,-14.19,-41.94
+O45824,C-type lectin domain-containing protein 38,Caenorhabditis elegans,Other animals,382,83.9,0.262,0.34,Helix and sheet,PF00059,Animals,True,0.326,P74193,-1,1,0.43,0.361,-0.008,-42.93,-15.4,-43.86
+A7SM54,Ubiquitin-fold modifier-conjugating enzyme 1,Nematostella vectensis,Other animals,169,92.5,0.426,0.26,Helix and sheet,PF08694,Eukaryotes,False,0.622,Q4V908,33,3,1.52,0.361,0.012,2.22,27.16,26.57
+Q7Z0T3,Temptin,Aplysia californica,Other animals,125,90.6,0.216,0.128,Helix and sheet,PF24784,Eukaryotes,False,0.492,Q6T938,-1,1,0.41,0.312,-0.064,2.68,25.97,0.44
+Q4PM54,Large ribosomal subunit protein uL22,Ixodes scapularis,Other animals,185,92.1,0.357,0.346,Helix and sheet,PF00237,Widespread,False,0.603,Q2MI61,74,2,-0.47,0.33,0.135,-23.88,44.01,-24.17
+Q9XW79,Serine/threonine-protein phosphatase 4 catalytic subunit 1,Caenorhabditis elegans,Other animals,333,91.2,0.387,0.303,Helix and sheet,PF00149,Widespread,False,0.405,Q9ZFK4,-1,1,-1.16,0.369,-0.045,2.29,-22.72,-28.23
+A0A3Q0KJ78,Nucleoside diphosphate kinase,Schistosoma mansoni,Other animals,143,97.8,0.566,0.161,Mostly helix,PF00334,Widespread,False,0.471,P39120,-1,1,-1.0,0.357,0.007,-42.28,23.23,6.13
+F6W3G8,Acireductone dioxygenase,Ciona intestinalis,Other animals,184,94.4,0.25,0.522,Mostly sheet,PF03079,Widespread,False,0.912,Q5KD76,26,3,-0.8,0.348,-0.049,0.0,52.08,39.22
+P61368,Large ribosomal subunit protein eL15,Hydra vulgaris,Other animals,204,95.7,0.426,0.221,Helix and sheet,PF00827,Widespread,False,0.984,Q5A6R1,75,2,0.67,0.314,0.191,-40.81,16.44,34.14
+P09892,Small cardioactive peptides,Aplysia californica,Other animals,136,70.5,0.25,0.324,Helix and sheet,,Unassigned,False,0.463,A8HMZ4,-1,1,1.12,0.368,0.007,-1.86,21.47,-25.75
+Q5Q995,Protein KRTCAP2 homolog,Ixodes scapularis,Other animals,135,80.7,0.793,0.022,Mostly helix,PF09775,Eukaryotes,False,0.632,B0FWC6,-1,1,1.78,0.504,0.059,22.99,-18.49,2.74
+P19974,Cytochrome c 2.1,Caenorhabditis elegans,Other animals,111,97.0,0.532,0.144,Mostly helix,PF00034,Widespread,False,0.939,P00038,20,4,-0.74,0.324,0.054,-12.33,-5.08,42.23
+P29498,14 kDa fatty acid-binding protein,Schistosoma mansoni,Other animals,133,91.2,0.158,0.782,Mostly sheet,PF00061,Animals,True,0.516,Q8U4E6,38,3,0.72,0.316,0.008,-15.76,16.49,35.38
+A7SXZ6,Probable tRNA N6-adenosine threonylcarbamoyltransferase,Nematostella vectensis,Other animals,335,96.8,0.51,0.284,Helix and sheet,PF00814,Widespread,False,0.617,P04829,37,3,-1.01,0.379,-0.009,-8.58,-48.09,-6.46
+Q19706,Eukaryotic translation initiation factor 3 subunit G,Caenorhabditis elegans,Other animals,262,71.5,0.221,0.332,Mostly sheet,PF12353;PF00076,Eukaryotes,False,0.377,P78795,-1,1,-0.47,0.34,-0.015,-28.99,44.68,2.46
+Q86QS6,Acidic leucine-rich nuclear phosphoprotein 32-related protein,Schistosoma mansoni,Other animals,275,77.5,0.08,0.251,Mostly sheet,PF14580,Eukaryotes,False,0.477,A8HMZ4,-1,1,0.86,0.295,-0.164,27.53,-23.93,-43.47
+A7RTB3,SOSS complex subunit C homolog,Nematostella vectensis,Other animals,114,73.6,0.43,0.088,Mostly helix,PF15925,Eukaryotes,False,0.511,D6WI29,-1,1,0.64,0.298,0.018,40.68,-9.12,-22.0
+F6Q2R9,Beta/gamma-crystallin,Ciona intestinalis,Other animals,84,98.3,0.143,0.726,Mostly sheet,PF00030,Animals,True,0.556,Q7SHI3,-1,1,2.34,0.321,-0.095,8.18,45.81,28.0
+P15547,Cytochrome b,Strongylocentrotus purpuratus,Other animals,380,97.0,0.734,0.061,Mostly helix,PF00032;PF00033,Widespread,False,0.995,P00157,14,4,0.7,0.537,0.003,13.18,-47.7,21.6
+B7QDG3,NAD(P)H-hydrate epimerase,Ixodes scapularis,Other animals,275,89.5,0.425,0.2,Helix and sheet,PF03853,Widespread,False,0.519,Q5JHM9,-1,1,-0.25,0.349,0.004,-44.75,-0.68,0.36
+O44125,Large ribosomal subunit protein eL37,Schistosoma mansoni,Other animals,88,93.8,0.227,0.205,Helix and sheet,PF01907,Widespread,False,0.514,P29311,-1,1,3.31,0.17,0.295,37.2,5.46,19.89
+P15545,Cytochrome c oxidase subunit 2,Strongylocentrotus purpuratus,Other animals,229,95.9,0.384,0.345,Helix and sheet,PF00116;PF02790,Widespread,False,0.405,Q95NN1,-1,1,0.78,0.454,-0.074,2.72,46.37,23.78
+Q8MUP7,Salivary protein Salp9,Ixodes scapularis,Other animals,102,72.0,0.0,0.392,Mostly sheet,PF07771,Animals,True,0.422,Q9ZSZ8,-1,1,0.14,0.294,-0.137,11.17,15.17,-18.11
+Q17335,Alcohol dehydrogenase class-3,Caenorhabditis elegans,Other animals,384,97.1,0.326,0.391,Helix and sheet,PF08240;PF00107,Widespread,False,0.746,O93715,56,2,-0.42,0.391,-0.016,-51.0,-8.6,10.07
+P35661,Glutathione S-transferase class-mu 26 kDa isozyme,Schistosoma mansoni,Other animals,195,94.0,0.533,0.2,Helix and sheet,PF14497;PF02798,Widespread,False,0.776,O82451,7,5,0.02,0.364,-0.005,8.27,-23.59,-9.64
+A7SK27,Probable ethanolamine kinase,Nematostella vectensis,Other animals,349,94.5,0.547,0.221,Helix and sheet,PF01633,Widespread,False,0.691,O31663,50,2,-0.35,0.378,-0.04,-12.52,-56.69,12.8
+Q8MTV8,Histone H4,Aplysia californica,Other animals,103,88.8,0.544,0.01,Mostly helix,PF15511,Eukaryotes,False,0.978,P91849,32,3,0.38,0.33,0.165,49.34,13.85,-7.02
+P15216,Fibropellin-2,Strongylocentrotus purpuratus,Other animals,325,70.8,0.372,0.375,Helix and sheet,PF00008,Animals,True,0.283,O94449,-1,1,0.67,0.258,-0.077,11.52,29.25,-9.17
+B7Q1Q9,Transcription initiation factor IIA subunit 2,Ixodes scapularis,Other animals,118,86.2,0.475,0.39,Helix and sheet,PF02751;PF02268,Eukaryotes,False,0.466,P9WPZ7,-1,1,0.36,0.424,0.034,44.2,25.45,5.49
+P09383,Hypoxanthine-guanine phosphoribosyltransferase,Schistosoma mansoni,Other animals,284,82.8,0.335,0.32,Helix and sheet,PF00156,Widespread,False,0.426,P9WPZ7,-1,1,0.04,0.38,-0.021,-39.29,-21.79,11.67
+A7S1L6,GDP-fucose transporter 1,Nematostella vectensis,Other animals,339,82.2,0.894,0.012,Mostly helix,PF03151,Eukaryotes,False,0.784,Q8RWW7,6,5,-0.26,0.478,0.027,20.25,-46.23,-9.98
+Q202J4,Dermonecrotic toxin SPH,Ixodes scapularis,Other animals,364,83.8,0.305,0.225,Helix and sheet,PF31089,Eukaryotes,False,0.529,Q7SDR1,91,2,-1.4,0.363,-0.008,10.32,-28.86,-49.23
+G5ECD9,G protein-coupled receptor aex-2,Caenorhabditis elegans,Other animals,321,88.2,0.838,0.031,Mostly helix,PF00001,Animals,True,0.606,Q08417,0,15,0.48,0.464,0.044,-1.69,-39.75,40.2
+A7RIT9,"3-hydroxyanthranilate 3,4-dioxygenase",Nematostella vectensis,Other animals,272,96.0,0.132,0.654,Mostly sheet,PF06052,Widespread,False,0.543,Q4WZC3,79,2,-0.6,0.338,-0.059,2.86,36.52,44.31
+Q27441,Pro-neuropeptide Y,Aplysia californica,Other animals,92,77.1,0.609,0.0,Mostly helix,PF00159,Animals,True,0.508,Q9XI46,-1,1,0.12,0.391,0.022,15.99,20.14,-19.9
+P15553,NADH-ubiquinone oxidoreductase chain 6,Strongylocentrotus purpuratus,Other animals,165,79.9,0.879,0.0,Mostly helix,PF00499,Widespread,False,0.497,Q6YXP8,-1,1,1.86,0.558,-0.012,33.45,-21.22,4.81
+B7PCV3,Ixochymostatin,Ixodes scapularis,Other animals,91,94.4,0.242,0.418,Mostly sheet,PF01826,Animals,True,0.481,P13077,-1,1,0.84,0.308,-0.011,2.19,28.72,-7.25
+Q19564,D-aspartate oxidase 2,Caenorhabditis elegans,Other animals,334,96.0,0.401,0.401,Helix and sheet,PF01266,Widespread,False,0.409,Q9X0C4,-1,1,-0.95,0.344,0.006,-38.28,-1.03,-19.4
+P25824,Adenylate kinase,Schistosoma mansoni,Other animals,197,89.6,0.66,0.173,Mostly helix,PF00406,Widespread,False,0.9,Q9A8T2,42,2,-0.98,0.381,0.025,-30.51,-28.3,-33.22
+B1V8A0,Endophilin-A homolog,Caenorhabditis elegans,Other animals,381,84.3,0.598,0.134,Mostly helix,PF03114;PF07653,Eukaryotes,False,0.652,Q8AXV1,94,2,-0.6,0.312,-0.016,45.92,38.6,-18.52
+P20287,Glyceraldehyde-3-phosphate dehydrogenase,Schistosoma mansoni,Other animals,338,97.7,0.311,0.42,Helix and sheet,PF02800;PF00044,Widespread,False,0.45,P56467,-1,1,-0.61,0.396,0.006,-38.08,-7.98,-10.93
