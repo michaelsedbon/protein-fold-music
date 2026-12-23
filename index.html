@@ -192,6 +192,7 @@ header p{max-width:62ch}
 .key span{display:block;font-size:10px;color:var(--mute);font-family:var(--mono)}
 .key.co{background:#1c1c1c}
 .key.on{background:var(--kc);color:#111;border-color:var(--kc)}
+.card[data-now="1"]{border-color:var(--ink)}
 .key.on span{color:#111}
 </style>
 <nav id="tabs" role="tablist" aria-label="Panels">
@@ -422,7 +423,7 @@ header p{max-width:62ch}
 <section class="panel" id="atlas">
   <div>
     <h2>Explore fold space</h2>
-    <p class="mute small" style="max-width:80ch">61 hand-picked AlphaFold models (one per fold family, a Human health group and a Seven-helix family around rhodopsin), plus the 602 atlas proteins grouped by lineage. The map places each by how much helix and sheet it has. Helix-rich proteins sit over a steady tonic bass with fast notes, sheet-rich ones move slower over the fifth with dense chords, and disordered proteins lose their chords and drift.</p>
+    <p class="mute small" style="max-width:80ch">61 hand-picked AlphaFold models (one per fold family, a Human health group and a Seven-helix family around rhodopsin), plus the atlas proteins grouped by lineage. The map places each by how much helix and sheet it has. Helix-rich proteins sit over a steady tonic bass with fast notes, sheet-rich ones move slower over the fifth with dense chords, and disordered proteins lose their chords and drift.</p>
   </div>
   <div id="atlasGrid">
     <canvas id="scatter" aria-label="Fold map: helix fraction against sheet fraction"></canvas>
@@ -462,7 +463,7 @@ header p{max-width:62ch}
   <div id="cmpBar">
     <label class="f">Compare with<select id="selCmp"></select></label>
     <button class="btn primary" id="btnCmp">Compare</button>
-    <button class="btn" id="btnRank" title="Compares with the 61 hand-picked proteins. For the 602 atlas proteins, the closest shapes are listed in Protein space.">Rank the hand-picked set against this one</button>
+    <button class="btn" id="btnRank" title="Compares with the 61 hand-picked proteins. For the atlas proteins, the closest shapes are listed here and in Protein space.">Rank the hand-picked set against this one</button>
     <button class="btn" id="btnCmpClear">Clear</button>
     <span style="display:flex;flex-direction:column;gap:3px">
       <label class="c"><input type="checkbox" id="chkGhostB" checked> Show it superposed in 3D (white)</label>
@@ -573,7 +574,11 @@ a{color:var(--ink)}
 </style>
 <script>
 (function(){const T=[...document.querySelectorAll("#tabs button")];
-window.showTab=function(id){if(id==="mutSec"&&typeof mutSync==="function"&&typeof cur!=="undefined"&&cur)try{mutSync();}catch(e){}
+window.showTab=function(id){
+  if(id==="spaceSec"&&typeof spFocus==="function")try{spFocus();}catch(e){}
+  if(id==="cmpSec"&&typeof cmpNear==="function")try{cmpNear();}catch(e){}
+  if(id==="atlas"&&typeof atlasFocus==="function")try{atlasFocus();}catch(e){}
+  if(id==="mutSec"&&typeof mutSync==="function"&&typeof cur!=="undefined"&&cur)try{mutSync();}catch(e){}
   if(id==="evoSec"&&typeof evoSync==="function"&&typeof cur!=="undefined"&&cur)try{evoSync();}catch(e){}T.forEach(b=>{const on=b.dataset.t===id,s=document.getElementById(b.dataset.t);b.setAttribute("aria-selected",on);if(s)s.classList.toggle("tabhide",!on);});dispatchEvent(new Event("resize"));};
 T.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.t)));showTab("score");})();
 </script>
@@ -1277,8 +1282,15 @@ function buildAtlas(){
     const b=document.createElement("button"); b.className="card"; b.setAttribute("aria-current",String(cur&&P.id===cur.id)); b.title=P.note||"";
     const cv=document.createElement("canvas"); cv.width=cv.height=88; thumb(cv,P);
     const t=document.createElement("div"),n=document.createElement("b"),s=document.createElement("span"); n.textContent=P.name; s.textContent=P.n+" aa · "+P.cls;
-    t.append(n,s); b.append(cv,t); b.addEventListener("click",()=>load(P.id,true)); G.append(b);
+    t.append(n,s); b.append(cv,t); if(cur&&P.id===cur.id) b.dataset.now="1"; b.addEventListener("click",()=>load(P.id,true)); G.append(b);
   }
+}
+function atlasFocus(){ // make sure the loaded protein's card is the one you see
+  if(!cur) return;
+  const here=LIB.find(P=>P.id===cur.id)||(cur.base&&LIB.find(P=>P.id===cur.base.id));
+  if(here&&!inCls(here,S.cls)){ S.cls=inCls(here,"All")?"All":(here.cls||"All"); buildAtlas(); drawScatter(); }
+  const b=$("cards").querySelector('[data-now="1"]');
+  if(b) b.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
 }
 function thumb(cv,P){
   const g=cv.getContext("2d"),n=P.n,s=88/n; g.fillStyle=CLASSCOL[CLASSES.indexOf(P.cls)]||"#fff"; g.globalAlpha=0.9;
@@ -1398,6 +1410,18 @@ function alignFolds(A,B){
 /* ---------- compare two folds ---------- */
 let cmp=null, ghostB=null, rank=null, rankPts=[], rankHover=null;
 function clearCmp(){ cmp=null; if(ghostB&&scene){scene.remove(ghostB);ghostB.geometry.dispose();} ghostB=null; $("cmpOut").textContent="Pick a second protein and press Compare."; $("lgB").hidden=true; }
+function cmpNear(){ // the loaded protein's nearest shapes in the atlas, ready to compare
+  const L=$("cmpList"); if(!AT||!sp.pts||rank) return; const k=(typeof spWhich==="function")?spWhich():-1;
+  if(k<0){ if(!L.childElementCount) $("rankMsg").textContent="Rank every protein to fill this map. Click a dot or a row to compare."; return; }
+  const a=AT.p[k]; if(!a.nb||!a.nb.length) return;
+  $("rankMsg").textContent="The shapes closest to "+a.name+" in the atlas. Click one to load it and compare.";
+  L.textContent="";
+  for(const [j,tm] of a.nb){ const b=AT.p[j], btn=document.createElement("button");
+    const nm=document.createElement("b"); nm.textContent=b.name; const sp_=document.createElement("span"); sp_.textContent=LN(b.lin)+" · TM "+tm.toFixed(2);
+    btn.append(nm,sp_); btn.title="Load "+b.name+" and compare it with "+a.name;
+    btn.addEventListener("click",()=>{ const keep=cur; spSelect(j,true); setTimeout(()=>{ const sel=$("selCmp"); const o=[...sel.options].find(o=>o.value===keep.id); if(o){ sel.value=keep.id; $("btnCmp").click(); } },900); });
+    L.append(btn); }
+}
 function fillCmp(){ const sel=$("selCmp"),keep=sel.value; sel.textContent=""; for(const P of LIB) if(P!==cur) sel.add(new Option(P.name+" ("+P.cls+")",P.id)); if([...sel.options].some(o=>o.value===keep)) sel.value=keep; }
 function simpleTube(pts,rad){
   const curve=new THREE.CatmullRomCurve3(pts,false,"centripetal"),Sn=(pts.length-1)*3+1,K=6,pos=new Float32Array(Sn*K*3),nor=new Float32Array(Sn*K*3),idx=[];
@@ -1553,7 +1577,17 @@ function initSpace(){
   spPaint();
   buildAtlas(); if(cur) spSync();
 }
-function spSync(){ if(!AT||!sp.pts||!cur) return; const k=AT.p.findIndex(a=>a.id===cur.id||a.cur===cur.id); if(k>=0){ if(k!==sp.sel){spMark(k);spInfo(k);} } else spMark(-1); }
+function spWhich(){ if(!AT||!cur) return -1; const ids=[cur.id,cur.base&&cur.base.id,(cur.id||"").split(/[:#]/)[0]].filter(Boolean);
+  for(const id of ids){ const k=AT.p.findIndex(a=>a.id===id||a.cur===id); if(k>=0) return k; } return -1; }
+function spSync(){ if(!AT||!sp.pts||!cur) return; const k=spWhich(); if(k>=0){ if(k!==sp.sel){spMark(k);spInfo(k);} } else { spMark(-1); spMsg(); } }
+function spMsg(){ const I=$("spInfo"); I.textContent=""; const d=document.createElement("div"); d.className="mute";
+  d.textContent=cur?cur.name+" is not one of the atlas proteins, so it has no place on this map. Load an atlas protein, or click any point.":""; I.append(d); }
+function spFocus(){ // bring the loaded protein to the middle of the view
+  if(!sp.pts) return; const k=spWhich(); if(k<0){ spSync(); return; }
+  const a=AT.p[k]; spMark(k); spInfo(k);
+  const t=sp.controls.target, c=sp.camera, d=c.position.clone().sub(t); if(d.length()>120) d.setLength(120);
+  t.set(a.x,a.y,a.z); c.position.copy(t).add(d); sp.controls.update();
+}
 function spFrame(){ if(!sp.renderer) return; sp.controls.autoRotate=$("chkSpSpin").checked&&!matchMedia("(prefers-reduced-motion:reduce)").matches; sp.controls.update(); if(sp.halo.visible){const s=20+3*Math.sin(performance.now()/260);sp.halo.scale.set(s,s,1);} sp.renderer.render(sp.scene,sp.camera); }
 
 /* ---------- family trees ---------- */
@@ -1826,7 +1860,7 @@ function load(id,autoplay){
   $("nowName").textContent=P.name; $("nowTag").textContent=P.cls+" · "+P.n+" aa"+(P.org?" · "+P.org:"");
   const a=$("nowLink"); if(P.custom){a.hidden=true;}else{a.hidden=false;a.href="https://alphafold.ebi.ac.uk/entry/"+encodeURIComponent(P.id);a.textContent="AF-"+P.id+"-F1 in AlphaFold DB";}
   $("note").textContent=P.note||"";
-  clearCmp(); rank=null; $("cmpList").textContent=""; $("rankMsg").textContent="Rank every protein to fill this map. Click a dot or a row to compare."; fillCmp();
+  clearCmp(); rank=null; $("cmpList").textContent=""; $("rankMsg").textContent="Rank every protein to fill this map. Click a dot or a row to compare."; fillCmp(); if(typeof cmpNear==="function"&&!$("cmpSec").classList.contains("tabhide")) setTimeout(cmpNear,0);
   compose(); build3d(); showStats();
   if(prevRegion&&P.keepReg){ setRegion(prevRegion[0],prevRegion[1]); }
   else if(prevRegion){ const m=carryLoop(prev,P,prevRegion); if(m){ setRegion(m[0],m[1]); $("loopInfo").textContent+=" · same segment as "+(prevRegion[0]+1)+" to "+(prevRegion[1]+1)+" in "+prev.name; } else { loopUI(); $("loopInfo").textContent+=" · the looped segment has no match in this protein, so the loop was cleared"; } }
