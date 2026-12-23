@@ -68,6 +68,7 @@ header p{max-width:62ch}
     <span class="tag" id="nowTag"></span>
     <a id="nowLink" class="small" href="https://alphafold.ebi.ac.uk/" target="_blank" rel="noopener">AlphaFold DB</a>
   </div>
+  <div id="hdTools"><button class="btn" id="btnFull">Full screen</button></div>
 </header>
 
 <style>
@@ -77,7 +78,7 @@ header p{max-width:62ch}
 #midiMsg{font-size:12px}
 </style>
 <section class="panel" id="transport" aria-label="Playback and mapping controls">
-  <div class="grp">
+  <div class="grp" id="grpT" role="group" aria-label="Transport" data-k="Transport">
     <button class="btn primary" id="btnPlay">▶ Play</button>
     <button class="btn" id="btnStop">Stop</button>
     <label class="c"><input type="checkbox" id="chkLoop"> Loop</label>
@@ -85,13 +86,13 @@ header p{max-width:62ch}
     <button class="btn" id="btnLoopClear" hidden>Whole protein</button>
   </div>
   <div class="sep"></div>
-  <div class="grp">
+  <div class="grp" id="grpP" role="group" aria-label="Pitch" data-k="Pitch">
     <label class="f">Scale<select id="selScale"></select></label>
     <label class="f">Root<select id="selRoot"></select></label>
     <label class="f">Order amino acids by<select id="selOrder"></select></label>
   </div>
   <div class="sep"></div>
-  <div class="grp">
+  <div class="grp" id="grpM" role="group" aria-label="Mapping" data-k="Mapping">
     <label class="f">Tempo <output id="outTempo">132</output><input type="range" id="rngTempo" min="50" max="240" value="132"></label>
     <label class="f">Contact distance <output id="outCut">8 Å</output><input type="range" id="rngCut" min="5" max="12" step="0.5" value="8"></label>
     <label class="f">Skip chain neighbours <output id="outSep">6</output><input type="range" id="rngSep" min="3" max="24" value="6"></label>
@@ -99,12 +100,12 @@ header p{max-width:62ch}
     <label class="f">Volume<input type="range" id="rngVol" min="0" max="100" value="70"></label>
   </div>
   <div class="sep"></div>
-  <div class="grp" style="flex-direction:column;align-items:flex-start;gap:3px">
+  <div class="grp col" id="grpR" role="group" aria-label="Rules" data-k="Rules">
     <label class="c"><input type="checkbox" id="chkRhythm" checked> Rhythm from helix, sheet, loop</label>
     <label class="c"><input type="checkbox" id="chkBass" checked> Bass follows helices and strands</label>
     <label class="c"><input type="checkbox" id="chkWander" checked> Disordered regions drift</label>
   </div>
-  <div class="grp" id="midiGrp" hidden>
+  <div class="grp" id="midiGrp" role="group" aria-label="MIDI and audio link" data-k="Link" hidden>
     <button class="btn" id="btnMidiOut">Connect MIDI out</button>
     <label class="f">Send notes to<select id="selMidi" disabled><option value="">Off</option></select></label>
     <span style="display:flex;flex-direction:column;gap:3px">
@@ -117,11 +118,11 @@ header p{max-width:62ch}
       <label class="f">Send sound to<select id="selAudioOut" disabled><option value="">System default</option></select></label>
     </span>
   </div>
-  <div class="grp" style="margin-left:auto;flex-direction:column;align-items:flex-end;gap:3px">
-    <button class="btn" id="btnFull">Full screen</button>
+  <div class="grp" id="grpIO" role="group" aria-label="Link and export" data-k="I/O">
+    <button class="btn" id="btnLink" type="button" aria-expanded="false" aria-controls="midiGrp">MIDI / audio link</button>
     <button class="btn" id="btnMidi" hidden>Save MIDI (.zip)</button>
-    <span id="midiMsg" class="mute"></span>
   </div>
+  <span id="midiMsg" class="mute" role="status"></span>
 </section>
 
 <style>
@@ -480,6 +481,172 @@ a{color:var(--ink)}
 (function(){const T=[...document.querySelectorAll("#tabs button")];
 window.showTab=function(id){T.forEach(b=>{const on=b.dataset.t===id,s=document.getElementById(b.dataset.t);b.setAttribute("aria-selected",on);if(s)s.classList.toggle("tabhide",!on);});dispatchEvent(new Event("resize"));};
 T.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.t)));showTab("score");})();
+</script>
+<style>
+/* Layout pass: full-screen instrument. 20px gutters, 8px spacing scale, 26px controls.
+   --stage-h and --panel-h are set by the script below from the real header/transport/tab heights. */
+:root{--gut:20px;--ctl:26px;--stage-h:calc(100vh - 230px);--panel-h:calc(100vh - 37px)}
+[hidden]{display:none!important}
+body{padding:0}
+
+/* controls on one height */
+.btn,select,input[type=text],input[type=number]{height:var(--ctl);padding:0 10px;line-height:1;white-space:nowrap}
+label.btn{display:inline-flex;align-items:center}
+select{padding:0 4px 0 8px}
+input[type=range]{height:var(--ctl);margin:0}
+label.f{gap:2px;line-height:16px}
+label.f>span:first-child{min-height:16px;white-space:nowrap}
+label.f:has(>output){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}
+label.f:has(>output)>input{grid-column:1/-1;width:100%}
+label.f output{font-size:11px;letter-spacing:0;text-transform:none;white-space:nowrap}
+.q{width:14px;height:14px;font:500 9px/1 var(--mono);display:inline-grid;place-items:center;margin-left:0;letter-spacing:0}
+.btn+.q{width:18px;height:var(--ctl);margin-left:-9px;border-color:var(--line);align-self:flex-end}
+.btn+.q:hover{border-color:var(--ink)}
+.row .q{margin-left:0;width:14px;height:14px}
+#transport .grp>label.c,#moveBar>label.c,#loopBar>label.c,#spCtl>label.c,#own>label.c,#viewOpts label.c{min-height:var(--ctl)}
+#moveBar,#loopBar,#evoBar,#cmpBar,#spCtl,#own{gap:8px}
+
+/* header: one row */
+header{padding:8px var(--gut);gap:4px 24px;flex-wrap:nowrap;align-items:center;min-height:42px}
+header>div:first-child{display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline;min-width:0;flex:1 1 auto}
+h1{white-space:nowrap}
+header p{max-width:none;flex:1 1 44ch;min-width:0;line-height:1.45}
+#now{flex:0 1 auto;justify-content:flex-end;gap:2px 14px;min-width:0}
+#hdTools{display:flex;gap:8px;flex:none}
+@media (max-width:1099px){header{flex-wrap:wrap}}
+
+/* transport: named clusters on a hairline grid */
+#transport{padding:0;gap:0;overflow:hidden;display:grid;align-items:stretch;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-areas:"t m m" "p r io" "lk lk lk" "msg msg msg"}
+#transport .sep{display:none}
+#transport .grp{position:relative;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;align-content:flex-end;
+  padding:22px 12px 8px var(--gut);border:0;border-left:1px solid var(--line);border-top:1px solid var(--line);margin:-1px 0 0 -1px;min-width:0}
+#transport .grp::before{content:attr(data-k);position:absolute;left:var(--gut);top:5px;font-size:10px;line-height:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+#grpT{grid-area:t}#grpP{grid-area:p}#grpM{grid-area:m}#grpR{grid-area:r}#grpIO{grid-area:io}#midiGrp{grid-area:lk}
+#grpP select{letter-spacing:.06em}
+#selOrder{max-width:236px}
+#grpM{gap:8px 24px}
+#grpM label.f{flex:1 1 auto;max-width:260px}
+#grpM label.f:has(select){flex:0 0 auto}
+#transport .grp.col{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-end;gap:0}
+#transport .grp.col label.c{min-height:0;line-height:16px;white-space:nowrap}
+#grpIO{justify-content:flex-end;padding-right:var(--gut)}
+#btnLink::after{content:"\00a0\25BE"}
+#btnLink[aria-expanded=true]{background:#fff!important;color:#000;border-color:#fff}
+#btnLink[aria-expanded=true]::after{content:"\00a0\25B4"}
+#transport:not(.linkopen) #midiGrp{display:none}
+#transport:has(#midiGrp[hidden]) #btnLink{display:none}
+#transport:has(#midiGrp[hidden]):has(#btnMidi[hidden]) #grpIO{display:none}
+#midiMsg{grid-area:msg;padding:5px var(--gut);border-top:1px solid var(--line);margin-top:-1px;font-size:11px;line-height:16px}
+#midiMsg:empty{display:none}
+@media (min-width:2200px){
+  #transport{grid-template-columns:auto auto minmax(0,1fr) auto auto;grid-template-areas:"t p m r io" "lk lk lk lk lk" "msg msg msg msg msg"}
+  #grpM{flex-wrap:nowrap}
+}
+@media (max-width:1099px){
+  #transport{display:flex;flex-wrap:wrap}
+  #transport .grp{flex:1 1 auto}
+  #midiGrp,#midiMsg{flex-basis:100%}
+}
+
+/* stage: height tied to the viewport, contact map square and as large as its column allows */
+#stage{height:var(--stage-h);grid-template-columns:minmax(0,1fr) clamp(420px,calc(var(--stage-h) - 204px),44vw)}
+#v3wrap{min-height:0}
+#view3d{min-height:0;flex:1 1 0}
+#readout{left:var(--gut);top:14px}
+#viewOpts{right:var(--gut);top:12px;gap:8px 12px}
+#legend3d{left:var(--gut);bottom:10px}
+#moveBar{padding:8px var(--gut) 10px;align-items:flex-end}
+#moveBar p{max-width:150ch;line-height:1.45}
+#side{padding:12px var(--gut);gap:10px;min-height:0;overflow:hidden}
+#side>div:first-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:baseline}
+#side>div:first-child>p{grid-column:1/-1;grid-row:2;max-width:80ch}
+#side h2{margin:0}
+.cmLegend{margin:0;justify-content:flex-end;gap:4px 12px}
+@media (max-width:1700px){#side>div:first-child{grid-template-columns:minmax(0,1fr)}#side>div:first-child>p{grid-row:auto}.cmLegend{justify-content:flex-start}}
+#cmapWrap{flex:1 1 0;min-height:0;width:100%;max-width:none;aspect-ratio:auto;margin:0;container-type:size;display:grid;place-items:center}
+#cmap{width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+#stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gut);border-top:1px solid var(--line);flex:none}
+#stats div{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:baseline;gap:8px;background:none;border:0;border-bottom:1px solid var(--line);padding:2px 0;min-width:0}
+#stats b{display:inline;font:400 12px/16px var(--mono);white-space:nowrap}
+#stats span{font-size:10.5px;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);min-width:0}
+#note{flex:none;max-width:80ch}
+@media (max-width:899px){
+  #stage{height:auto;grid-template-columns:minmax(0,1fr)}
+  #v3wrap{border-right:0}
+  #view3d{flex:none;height:60vh;min-height:360px}
+  #side{overflow:visible}
+  #cmapWrap{flex:none;aspect-ratio:1;max-width:520px;margin:0 auto}
+}
+
+/* tab bar stays in reach; the open panel fills what is left of the screen */
+#tabs{position:sticky;top:0;z-index:20;background:#000;border-bottom:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto}
+#tabs button{flex:none;height:36px;padding:0 18px;white-space:nowrap}
+#tabs~section.panel{border-top:0;padding:16px var(--gut) 24px;gap:12px;min-height:var(--panel-h)}
+#about{align-content:start}
+#about p{max-width:72ch}
+
+/* panel heads: number + title left, description right; footnotes in readable columns */
+#mixSec>div:first-child,#spaceSec>div:first-child,#evoSec>div:first-child,#atlas>div:first-child,#cmpSec>div:first-child,#scoreHead>div:first-child{display:grid;grid-template-columns:minmax(200px,280px) minmax(0,96ch);gap:4px 24px;align-items:baseline}
+#mixSec>div:first-child>p,#spaceSec>div:first-child>p,#evoSec>div:first-child>p,#atlas>div:first-child>p,#cmpSec>div:first-child>p{max-width:none!important}
+section.panel h2{margin:0}
+section.panel>p.small{max-width:96ch!important}
+#mixSec>p.small,#evoSec>p.small,#cmpSec>p.small{max-width:168ch!important;columns:2 60ch;column-gap:32px}
+@media (max-width:1099px){#mixSec>div:first-child,#spaceSec>div:first-child,#evoSec>div:first-child,#atlas>div:first-child,#cmpSec>div:first-child,#scoreHead>div:first-child{grid-template-columns:minmax(0,1fr)}}
+
+/* score: the roll takes the spare height */
+#score{gap:8px}
+#scoreHead{gap:8px 24px}
+#scoreHead>div:first-child{flex:1 1 760px}
+#score>p.small{max-width:none!important}
+#loopBar>strong{font:400 10px/14px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-right:4px}
+#loopBar input[type=number]{padding:0 6px}
+#over{flex:none}
+#roll{flex:1 1 0;height:0;min-height:200px;max-height:760px}
+#keys{flex:none}
+
+/* synth strips: label and help stay on one line, values do not wrap */
+.row{grid-template-columns:92px minmax(0,1fr) 46px;letter-spacing:.04em;font-size:10px}
+.row>span:first-child{display:flex;align-items:center;gap:4px;white-space:nowrap;min-width:0}
+.row output{white-space:nowrap;font-size:10.5px;letter-spacing:0}
+.row select{height:22px;padding:0 4px 0 6px}
+.row input[type=range]{height:20px}
+.strip,.fxbox{padding:10px 12px;gap:4px}
+#strips,#fxRow{gap:8px}
+@media (min-width:2200px){
+  #mixSec{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:12px var(--gut);align-content:start}
+  #mixSec>div:first-child,#mixSec>p{grid-column:1/-1}
+  #fxRow{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+}
+
+/* other panels: heights follow the screen */
+#spView{height:clamp(420px,calc(var(--panel-h) - 150px),860px)}
+#evoWrap{max-height:max(420px,calc(var(--panel-h) - 230px))}
+#atlasGrid{grid-template-columns:minmax(0,clamp(420px,30vw,640px)) minmax(0,1fr);gap:var(--gut)}
+#cards{max-height:max(300px,calc(var(--panel-h) - 290px))}
+#cmpGrid{grid-template-columns:minmax(0,clamp(520px,34vw,760px)) minmax(0,1fr);gap:var(--gut)}
+@media (max-width:899px){#atlasGrid,#cmpGrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+/* Layout: measure the chrome, give the stage the rest of the first screen. On tall screens the open tab panel shares that screen. */
+(function(){
+  const R=document.documentElement,E=id=>document.getElementById(id),hd=document.querySelector("main>header"),tr=E("transport"),tb=E("tabs"),bl=E("btnLink");
+  const NEED=504,STAGE=600; let last="";
+  function lay(){
+    const vh=innerHeight,avail=vh-hd.offsetHeight-tr.offsetHeight-tb.offsetHeight; let H,P;
+    if(avail-NEED>=STAGE){H=avail-NEED;P=NEED;} else {H=Math.max(560,avail);P=Math.max(320,vh-tb.offsetHeight);}
+    const k=H+"|"+P; if(k===last) return; last=k;
+    R.style.setProperty("--stage-h",H+"px"); R.style.setProperty("--panel-h",P+"px");
+    dispatchEvent(new Event("resize"));
+  }
+  addEventListener("resize",lay);
+  if(window.ResizeObserver){const ro=new ResizeObserver(lay);[hd,tr,tb].forEach(e=>ro.observe(e));}
+  lay();
+  bl.addEventListener("click",()=>{bl.setAttribute("aria-expanded",tr.classList.toggle("linkopen"));});
+  tb.addEventListener("click",e=>{const b=e.target.closest("button[data-t]"),s=b&&E(b.dataset.t); if(!s) return;
+    requestAnimationFrame(()=>{const t=tb.getBoundingClientRect().top; if(t>1&&s.getBoundingClientRect().bottom>innerHeight+1) scrollTo({top:scrollY+t,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});});});
+})();
 </script>
 </main>
 
