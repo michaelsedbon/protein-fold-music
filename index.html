@@ -359,7 +359,7 @@ const PLDDT=p=>p>=90?"#3d7bf0":p>=70?"#65cbf3":p>=50?"#ffdb13":"#ff7d45";
 
 /* ---------- state ---------- */
 let LIB=[], cur=null;
-let S={scale:"Major pentatonic",root:0,order:Object.keys(ORDERS)[0],tempo:132,cut:8,sep:6,voices:3,rhythm:true,bass:true,wander:true,loop:false,color:"ss",spin:true,vol:70,id:"P01542",cls:"All"};
+let S={scale:"Major pentatonic",root:0,order:Object.keys(ORDERS)[0],tempo:132,cut:8,sep:6,voices:3,rhythm:true,bass:true,wander:true,loop:true,color:"ss",spin:true,vol:70,id:"P08100",cls:"Human health",startLoop:[178,193]};
 let offs=[];
 let aaIdx={}, pitch=[], events=[], startBeat=new Float32Array(1), total=0, partners=[], ncont=[], pMin=40, pMax=80;
 let region=null; // [first residue, last residue] to loop, or null for the whole chain
@@ -507,9 +507,9 @@ const PRESETS={
   "Square lead":{wave:"square",wave2:"square",ratio2:1.005,mix2:0.6,cutoff:2400,res:2,env:1,a:0.005,d:0.3,s:0.6,r:0.2}};
 const DRUMS=[[36,"Kick"],[38,"Snare"],[39,"Clap"],[42,"Closed hat"],[46,"Open hat"]];
 function defaultMix(){
-  const base=[["Melody","Marimba",0.8,0,0.15,0.3],["Chords","Soft keys",0.55,-0.25,0.1,0.35],["Bass","Sub bass",0.8,0,0,0.08],["Second voice","Bell",0.5,0.3,0.2,0.4],["Drums",null,0.75,0,0,0.1]];
+  const base=[["Melody","Acid bass",0.8,0,0.75,0.82],["Chords","Sub bass",0.55,-0.25,0.69,0.7],["Bass","Soft keys",0,0,0,0.08],["Second voice","Bell",0,0.3,0.2,0.4],["Drums",null,0,0,0,0.1]];
   return {t:base.map(([name,preset,level,pan,dly,rev])=>({name,preset,level,pan,dly,rev,oct:0,mute:false,solo:false,out:"both",...(preset?PRESETS[preset]:{})})),
-    fx:{drive:0,chorus:0.2,chRate:0.8,dlyTime:0.75,dlyFb:0.35,revSize:2.4,revLevel:0.9},drums:"fold",density:1};
+    fx:{drive:0,chorus:0.21,chRate:0.8,dlyTime:0.75,dlyFb:0.35,revSize:2.4,revLevel:0.9},drums:"fold",density:1};
 }
 function makeIR(sec){ const len=Math.floor(ctx.sampleRate*sec), ir=ctx.createBuffer(2,len,ctx.sampleRate);
   for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);} return ir; }
@@ -1278,6 +1278,7 @@ async function start(saved){
   }catch(e){ $("nowName").textContent="Structures could not be loaded"; $("nowTag").textContent="Load a .pdb or .cif file below to continue"; return; }
   if(!renderer){ build3d=()=>{}; mark3d=()=>{}; paintTube=()=>{}; recolorBase=()=>{}; }
   load(S.id,false);
+  if(!(saved&&saved.S)&&S.startLoop&&cur.n>=S.startLoop[1]) setRegion(S.startLoop[0]-1,S.startLoop[1]-1); // opening loop, first visit only
   requestAnimationFrame(frame);
   if(!renderer) setInterval(()=>{ if(!cur) return; if(playing&&ctx) pos=(ctx.currentTime-t0)/spb(); const i=resAt(Math.min(pos,total-0.001)); if(i!==lastRes){lastRes=i;onResidue(i);} drawAll(); },40);
 }
