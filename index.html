@@ -66,6 +66,7 @@ header p{max-width:62ch}
   <div id="now" aria-live="polite">
     <span id="nowName">Loading structures…</span>
     <span class="tag" id="nowTag"></span>
+    <button class="btn" id="btnFav" aria-pressed="false" title="Keep this protein in your favourites">\u2606 Favourite</button>
     <a id="nowLink" class="small" href="https://alphafold.ebi.ac.uk/" target="_blank" rel="noopener">AlphaFold DB</a>
   </div>
   <div id="hdTools"><button class="btn" id="btnFull">Full screen</button></div>
@@ -117,6 +118,10 @@ header p{max-width:62ch}
       <button class="btn" id="btnAudioOut">List audio outputs</button>
       <label class="f">Send sound to<select id="selAudioOut" disabled><option value="">System default</option></select></label>
     </span>
+  </div>
+  <div class="grp" id="grpC" role="group" aria-label="Cues" data-k="Cues">
+    <div id="cueRow"></div>
+    <button class="btn" id="btnCueSave">Save cue</button>
   </div>
   <div class="grp" id="grpIO" role="group" aria-label="Link and export" data-k="I/O">
     <button class="btn" id="btnLink" type="button" aria-expanded="false" aria-controls="midiGrp">MIDI / audio link</button>
@@ -428,6 +433,7 @@ header p{max-width:62ch}
   <div id="atlasGrid">
     <canvas id="scatter" aria-label="Fold map: helix fraction against sheet fraction"></canvas>
     <div>
+      <div id="favRow"></div>
       <div id="chips"></div>
       <div id="cards"></div>
     </div>
@@ -553,6 +559,16 @@ a{color:var(--ink)}
 .tol.now{background:#fff;color:#000;border-color:#fff}
 .tol.now i{color:#000}
 #mutList{display:flex;flex-wrap:wrap;gap:4px 10px;max-height:150px;overflow:auto}
+#cueRow{display:flex;gap:4px;flex-wrap:wrap}
+#cueRow button{background:#000;border:1px solid var(--line);color:var(--mute);min-width:30px;height:26px;padding:0 6px;font:400 11px var(--mono);letter-spacing:.06em}
+#cueRow button:hover{border-color:var(--ink);color:var(--ink)}
+#cueRow button.set{color:var(--ink);border-color:var(--mute)}
+#cueRow button.set[aria-current="true"]{background:#fff;color:#000;border-color:#fff}
+#btnFav[aria-pressed="true"]{color:var(--mut);border-color:var(--mut)}
+#favRow{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+#favRow button{background:#000;border:1px solid var(--line);padding:4px 9px;font-size:11px;color:var(--ink);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#favRow button:hover{border-color:var(--mut)}
+#favRow .mute{align-self:center;font-size:11px}
 #mutHow{border-top:1px solid var(--line);padding-top:10px}
 #mutHow>summary{cursor:pointer;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);list-style:none}
 #mutHow>summary::-webkit-details-marker{display:none}
@@ -798,7 +814,7 @@ function segOf(i){ const k=kind(i); let a=i,b=i; while(a>0&&kind(a-1)===k)a--; w
 function setRegion(a,b){
   if(a==null){region=null;}else{region=[Math.max(0,Math.min(a,b)),Math.min(cur.n-1,Math.max(a,b))]; S.loop=true; $("chkLoop").checked=true;
     if(pos<loopBegin()||pos>=loopEnd()){pos=loopBegin()+0.001;resync();lastRes=-1;}}
-  $("btnLoopClear").hidden=!region; $("btnLoopSeg").textContent=region?"Looping "+(region[0]+1)+" to "+(region[1]+1):"Loop this segment"; lastPos=-1; preWrap=false; loopUI();
+  $("btnLoopClear").hidden=!region; $("btnLoopSeg").textContent=region?"Looping "+(region[0]+1)+" to "+(region[1]+1):"Loop this segment"; lastPos=-1; preWrap=false; loopUI(); if(typeof cueUI==="function") cueUI();
 }
 const kind=i=>cur.plddt[i]<70?"D":cur.ss[i];
 let playing=false, pos=0, t0=0, evPtr=0, lastRes=-1;
@@ -1645,6 +1661,92 @@ function evoSync(){
   const me=cur; needFam(key).then(F=>{ if(cur!==me) return; let i=me.famNode; if(i==null){ i=F.nodes.findIndex(n=>n.t&&n.acc===me.id); if(i>=0){ me.fam=F.key; me.col=Array.from(b64(F.nodes[i].col,Uint16Array)); me.famNode=i; evo.cache[F.key+":"+i]=me; } }
     $("evoMsg").textContent=""; evoShow(F,i==null?-1:i); }).catch(()=>{ $("evoMsg").textContent="The tree file for this family could not be loaded."; });
 }
+/* ---------- favourites and cues ---------- */
+const STORE={ get(k,d){ try{ const v=localStorage.getItem("pfm."+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem("pfm."+k,JSON.stringify(v)); return true; }catch(e){ return false; } } };
+let favs=STORE.get("favs",[]), cues=STORE.get("cues",[]);
+const NCUE=8;
+function pref(P){ // a small reference that can bring this protein back later
+  P=P||cur; if(!P) return null;
+  if(P.base&&P.mutSet&&P.mutSet.size) return {k:"mut",b:pref(P.base),m:[...P.mutSet].map(i=>[i,P.seq[i]]),name:P.name};
+  if(P.fam&&P.famNode!=null) return {k:"fam",f:P.fam,i:P.famNode,name:P.name};
+  if(P.atlasK!=null) return {k:"at",i:P.atlasK,id:P.id,name:P.name};
+  if(LIB.some(q=>q.id===P.id&&!q.custom)) return {k:"lib",id:P.id,name:P.name};
+  return {k:"raw",name:P.name,P:{id:P.id,name:P.name,cls:P.cls||"Yours",org:P.org||"",note:P.note||"",custom:true,
+    seq:P.seq,plddt:Array.from(P.plddt),ca:Array.from(P.ca),cb:Array.from(P.cb)}};
+}
+function sameRef(a,b){ return !!a&&!!b&&JSON.stringify(a)===JSON.stringify(b); }
+function loadRef(r,done){ // bring a referenced protein back, then call done()
+  if(!r) return; const fin=()=>{ if(done) setTimeout(done,0); };
+  if(r.k==="lib"){ const P=LIB.find(q=>q.id===r.id); if(P){ load(P,false); fin(); } return; }
+  if(r.k==="at"){ withAtlas(r.i,P=>{ if(P) load(P,false); fin(); }); return; }
+  if(r.k==="fam"){ needFam(r.f).then(F=>{ load(famNode(F,r.i),false); fin(); }).catch(()=>{}); return; }
+  if(r.k==="raw"){ let P=LIB.find(q=>q.id===r.P.id); if(!P){ P=prep(Object.assign({},r.P)); LIB.push(P); buildAtlas(); } load(P,false); fin(); return; }
+  if(r.k==="mut"){ loadRef(r.b,()=>{ const B=cur; if(!B) return; const Q=Object.assign({},B), sq=B.seq.split("");
+      for(const [i,a] of r.m) if(i<sq.length) sq[i]=a;
+      Q.seq=sq.join(""); Q.id=B.id+"#cue"; Q.custom=true; Q.cls="Evolved"; Q.base=B; Q.keepReg=true;
+      Q.mutSet=new Set(r.m.map(m=>m[0])); Q.name=r.name||B.name+" (variant)";
+      Q.note="A saved variant of "+B.name+" with "+r.m.length+" change"+(r.m.length===1?"":"s")+". Invented, not folded.";
+      load(Q,false); fin(); }); return; }
+}
+function cueState(){ return {s:S.scale,r:S.root,o:S.order,t:S.tempo,c:S.cut,p:S.sep,v:S.voices,y:S.rhythm,b:S.bass,w:S.wander}; }
+function applyState(q){ if(!q) return; S.scale=q.s;S.root=q.r;S.order=q.o;S.tempo=q.t;S.cut=q.c;S.sep=q.p;S.voices=q.v;
+  if(q.y!=null){S.rhythm=q.y;S.bass=q.b;S.wander=q.w;} syncControls(); }
+function cueSave(slot){
+  if(!cur) return; const r=pref(cur); if(!r){ $("midiMsg").textContent="This protein cannot be saved as a cue."; return; }
+  let i=slot; if(i==null){ i=cues.findIndex(c=>!c); if(i<0) i=cues.length<NCUE?cues.length:0; }
+  cues[i]={ref:r,reg:region?region.slice():null,st:cueState(),
+    name:(r.name||cur.name)+(region?" "+(region[0]+1)+"\u2013"+(region[1]+1):"")};
+  if(!STORE.set("cues",cues)) $("midiMsg").textContent="This browser would not store the cue, so it will be lost when the page closes.";
+  cueUI();
+}
+function cueGo(i){
+  const c=cues[i]; if(!c) { cueSave(i); return; }
+  applyState(c.st);
+  loadRef(c.ref,()=>{ if(c.reg&&cur&&c.reg[1]<cur.n) setRegion(c.reg[0],c.reg[1]); else if(!c.reg){ setRegion(null); S.loop=!!S.loop; }
+    recompose(); cueUI(); });
+}
+function cueClear(i){ cues[i]=null; while(cues.length&&!cues[cues.length-1]) cues.pop(); STORE.set("cues",cues); cueUI(); }
+function cueUI(){
+  const R=$("cueRow"); if(!R) return; R.textContent="";
+  const now=cur?pref(cur):null;
+  for(let i=0;i<NCUE;i++){
+    const c=cues[i], b=document.createElement("button");
+    b.textContent=String(i+1); b.className=c?"set":"";
+    const live=c&&sameRef(c.ref,now)&&((!c.reg&&!region)||(c.reg&&region&&c.reg[0]===region[0]&&c.reg[1]===region[1]));
+    b.setAttribute("aria-current",String(!!live));
+    b.title=c?c.name+" \u2014 click to go there, shift-click to clear":"Empty cue "+(i+1)+" \u2014 click to save what is playing now";
+    b.setAttribute("aria-label",c?"Cue "+(i+1)+": "+c.name:"Empty cue "+(i+1));
+    b.addEventListener("click",e=>{ if(e.shiftKey&&c) cueClear(i); else cueGo(i); });
+    R.append(b);
+  }
+}
+function favUI(){
+  const B=$("btnFav"); if(B&&cur){ const r=pref(cur), on=favs.some(f=>sameRef(f.ref,r)); B.setAttribute("aria-pressed",String(on)); B.textContent=(on?"\u2605":"\u2606")+" Favourite"; }
+  const R=$("favRow"); if(!R) return; R.textContent="";
+  if(!favs.length){ const m=document.createElement("span"); m.className="mute"; m.textContent="No favourites yet. Press Favourite next to the protein's name to keep one here."; R.append(m); return; }
+  const h=document.createElement("span"); h.className="mute"; h.textContent="Favourites:"; R.append(h);
+  favs.forEach((f,i)=>{ const b=document.createElement("button"); b.textContent=f.name; b.title=f.name+" \u2014 click to load, shift-click to remove";
+    b.addEventListener("click",e=>{ if(e.shiftKey){ favs.splice(i,1); STORE.set("favs",favs); favUI(); } else loadRef(f.ref); }); R.append(b); });
+}
+function favToggle(){
+  if(!cur) return; const r=pref(cur); if(!r) return;
+  const i=favs.findIndex(f=>sameRef(f.ref,r));
+  if(i>=0) favs.splice(i,1); else favs.push({ref:r,name:r.name||cur.name});
+  STORE.set("favs",favs); favUI();
+}
+function initCues(){
+  on("btnFav","click",favToggle);
+  on("btnCueSave","click",()=>cueSave(null));
+  addEventListener("keydown",e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey) return;
+    const t=e.target; if(t&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
+    const m=/^Digit([1-9])$/.exec(e.code||"")||(/^[1-9]$/.test(e.key)?[0,e.key]:null); if(!m) return;
+    const d=+m[1]-1; if(d>=NCUE) return;
+    e.preventDefault(); if(e.shiftKey) cueSave(d); else cueGo(d);
+  });
+  cueUI(); favUI();
+}
 /* ---------- evolving a protein: screen, population, generations ---------- */
 const BAA="ARNDCQEGHILKMFPSTWYV", bIdx={}; for(let i=0;i<20;i++) bIdx[BAA[i]]=i;
 const BL62="83224334233332354124"+"9421542412631233121"+"a51444511421254021"+"a1463310311343011"+"d101133132133223"+"962412541343232"+"92411521343122"+"a200211242211"+"c11323232261"+"86154123137"+"8264123235"+"931343122"+"94233335"+"a022573"+"b33012"+"85122"+"9224"+"f61"+"b3"+"8";
@@ -1864,7 +1966,7 @@ function load(id,autoplay){
   compose(); build3d(); showStats();
   if(prevRegion&&P.keepReg){ setRegion(prevRegion[0],prevRegion[1]); }
   else if(prevRegion){ const m=carryLoop(prev,P,prevRegion); if(m){ setRegion(m[0],m[1]); $("loopInfo").textContent+=" · same segment as "+(prevRegion[0]+1)+" to "+(prevRegion[1]+1)+" in "+prev.name; } else { loopUI(); $("loopInfo").textContent+=" · the looped segment has no match in this protein, so the loop was cleared"; } }
-  onResidue(resAt(pos)); buildAtlas(); drawRank(); spSync(); evoSync(); mutSync(); drawScatter(); drawAll();
+  onResidue(resAt(pos)); buildAtlas(); drawRank(); spSync(); evoSync(); mutSync(); drawScatter(); drawAll(); if(typeof cueUI==="function"){ cueUI(); favUI(); }
   if(was&&autoplay){ play(); }
 }
 function carryLoop(A,B,reg){ // find in B the stretch that matches residues reg[0]..reg[1] of A
@@ -2002,6 +2104,8 @@ function buildMixer(){
 
 /* ---------- explainers ---------- */
 const HELP={
+  btnCueSave:"Stores what is playing now \u2014 the protein, the looped segment and the sound settings \u2014 in the first free cue. Press a cue's number to go straight back to it, press 1 to 8 on the keyboard, or shift and a number to save into that slot.",
+  btnFav:"Keeps this protein in your favourites, listed at the top of the fold library. They stay in this browser.",
   selMutReg:"Which part of the protein may change. The looped segment is the stretch you are looping now, so you hear the same bars evolve.",
   rngMutN:"How many changes are attempted in each variant each generation. More means faster drift and a rougher result.",
   selMutStr:"How credible a change must be to be accepted. Strict settings mostly allow what the protein's relatives already carry at that position; loose settings allow anything chemistry tolerates.",
@@ -2244,7 +2348,7 @@ function frame(t){
 async function start(saved){
   if(saved&&saved.S) Object.assign(S,saved.S);
   if(!S.mix||!S.mix.t||S.mix.t.length!==5) S.mix=defaultMix();
-  fillControls(); buildMixer(); initMut(); addHelp();
+  fillControls(); buildMixer(); initMut(); initCues(); addHelp();
   try{ init3d(); }catch(e){ $("rdSub").textContent="3D view is not available in this browser."; renderer=null; }
   try{
     if(window.STRUCTURES) LIB=window.STRUCTURES.map(prep);
