@@ -53,7 +53,7 @@ canvas{display:block;max-width:100%}
 
 <style>
 header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
-header p{max-width:62ch}
+header p{max-width:446px}
 #now{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
 #nowName{font:700 22px/1.2 var(--display)}
 .tag{font:500 12px var(--mono);border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--mute)}
@@ -176,8 +176,7 @@ header p{max-width:62ch}
   </div>
   <div class="panel" id="side">
     <div>
-      <h2>Contact map</h2>
-      <p class="mute small">Every dot is a pair of residues close in space. The crosshair follows the note being played. Click to jump there.</p>
+      <span class="cmTitle"><h2 id="cmapHead">Contact map</h2></span>
       <div class="cmLegend"><span><i style="background:var(--helix)"></i>Helix on helix</span><span><i style="background:var(--strand)"></i>Strand on strand</span><span><i style="background:#fff"></i>Other contacts</span></div>
     </div>
     <div id="cmapWrap"><canvas id="cmap"></canvas></div>
@@ -204,6 +203,7 @@ header p{max-width:62ch}
 .key.co{background:#1c1c1c}
 .key.on{background:var(--kc);color:#111;border-color:var(--kc)}
 .card[data-now="1"]{border-color:var(--ink)}
+.cmTitle{display:flex;align-items:baseline;gap:3px}
 /* help marks: a dim glyph, never a box competing with the control beside it */
 .q{border:0!important;background:transparent!important;box-shadow:none!important;
    width:auto!important;min-width:11px;height:auto!important;padding:0 1px;
@@ -212,7 +212,7 @@ header p{max-width:62ch}
 .q:hover,.q:focus-visible{color:var(--accent);opacity:1}
 .btn+.q{margin-left:6px!important}
 .q+.btn,.q+label,.q+span{margin-left:4px}
-#svRows{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:10px}
+#svRows{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:10px;max-width:1000px}
 .svRow{display:flex;gap:10px;align-items:center;background:var(--bg);padding:7px 10px}
 .svRow>.n{min-width:22px;color:var(--mute);font-size:11px}
 .svRow>.t{flex:1 1 auto;min-width:0}
@@ -276,11 +276,11 @@ header p{max-width:62ch}
 <section class="panel" id="mixSec">
   <div>
     <h2>Synth, effects and routing</h2>
-    <p class="mute small" style="max-width:90ch">Each voice has its own synth and channel strip. Out decides where a voice goes: the built-in synth, MIDI, or both. Delay and Reverb are shared effects that each strip sends into. On MIDI, the voices use channels 1 to 4 and drums use channel 10 with standard drum notes.</p>
+    <p class="mute small" style="max-width:648px">Each voice has its own synth and channel strip. Out decides where a voice goes: the built-in synth, MIDI, or both. Delay and Reverb are shared effects that each strip sends into. On MIDI, the voices use channels 1 to 4 and drums use channel 10 with standard drum notes.</p>
   </div>
   <div id="strips"></div>
   <div id="fxRow"></div>
-  <p class="mute small" style="max-width:90ch">Drums play one step per residue. Fold groove: kick on the most buried residues, snare where a helix or strand begins, clap on entering a long-range contact, open hat on glycine and proline, closed hat elsewhere with confidence as loudness. Hydrophobic pulse: kick on greasy residues and snare on charged ones, which beats every 3 to 4 steps in a helix and every 2 in a strand. Disordered stretches thin out to faint hats.</p>
+  <p class="mute small" style="max-width:648px">Drums play one step per residue. Fold groove: kick on the most buried residues, snare where a helix or strand begins, clap on entering a long-range contact, open hat on glycine and proline, closed hat elsewhere with confidence as loudness. Hydrophobic pulse: kick on greasy residues and snare on charged ones, which beats every 3 to 4 steps in a helix and every 2 in a strand. Disordered stretches thin out to faint hats.</p>
 </section>
 
 <style>
@@ -309,13 +309,13 @@ header p{max-width:62ch}
 #spFind{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 #spFind h3{font:600 14px var(--body);margin:0 0 2px}
 #spFind .list{display:flex;flex-direction:column;gap:4px;max-height:300px;overflow:auto;padding-right:4px;margin-top:6px}
-#spNotes{max-width:95ch}
+#spNotes{max-width:684px}
 #spNotes li{margin:2px 0}
 </style>
 <section class="panel" id="spaceSec">
   <div>
     <h2>Protein space</h2>
-    <p class="mute small" style="max-width:90ch" id="spLead">A 3D map of protein shapes. Proteins with similar folds sit close together. The axes have no meaning; only distances do. Drag to rotate, scroll to zoom, click a point to load and play that protein.</p>
+    <p class="mute small" style="max-width:648px" id="spLead">A 3D map of protein shapes. Proteins with similar folds sit close together. The axes have no meaning; only distances do. Drag to rotate, scroll to zoom, click a point to load and play that protein.</p>
   </div>
   <div id="spGrid">
     <div id="spView"><div id="spTip"></div></div>
@@ -368,7 +368,7 @@ header p{max-width:62ch}
 <section class="panel" id="evoSec">
   <div>
     <h2>Family tree</h2>
-    <p class="mute small" style="max-width:92ch">How one protein family diversified. The tips on the right are proteins alive today. Every branching point is an ancestor that no longer exists: its sequence is inferred from its descendants, and its shape is borrowed from the closest living relative. Click a tip or a branching point to load and play it. With a loop set, the same stretch keeps playing as you move, so you can hear one piece of the protein change through time.</p>
+    <p class="mute small" style="max-width:662px">How one protein family diversified. The tips on the right are proteins alive today. Every branching point is an ancestor that no longer exists: its sequence is inferred from its descendants, and its shape is borrowed from the closest living relative. Click a tip or a branching point to load and play it. With a loop set, the same stretch keeps playing as you move, so you can hear one piece of the protein change through time.</p>
   </div>
   <div id="evoBar">
     <label class="f">Family<select id="selFam"><option value="">Choose a family</option></select></label>
@@ -380,7 +380,7 @@ header p{max-width:62ch}
     <div id="evoWrap"><canvas id="evoTree"></canvas></div>
     <div id="evoInfo"><span class="mute">Load a protein that belongs to one of these families, or choose a family, to see its tree.</span></div>
   </div>
-  <p class="mute small" style="max-width:92ch">Living proteins are cousins, not ancestors of one another. What is older or younger here are the branching points: the path from a protein back to the left edge lists its ancestors, oldest last, and everything to the right of a branching point descends from it. Trees were built with MAFFT and IQ-TREE (LG+G4) and rooted at the midpoint, so the position of the oldest ancestor is approximate. The drawing shows the branching order only; branch lengths are not to scale. Ancestral residues the method is unsure about play with the same drifting sound as disordered regions.</p>
+  <p class="mute small" style="max-width:662px">Living proteins are cousins, not ancestors of one another. What is older or younger here are the branching points: the path from a protein back to the left edge lists its ancestors, oldest last, and everything to the right of a branching point descends from it. Trees were built with MAFFT and IQ-TREE (LG+G4) and rooted at the midpoint, so the position of the oldest ancestor is approximate. The drawing shows the branching order only; branch lengths are not to scale. Ancestral residues the method is unsure about play with the same drifting sound as disordered regions.</p>
 </section>
 
 <style>
@@ -468,30 +468,10 @@ header p{max-width:62ch}
     </div>
   </details>
 </section>
-<section class="panel" id="savedSec">
-  <div>
-    <h2>Saved</h2>
-    <p class="mute small" style="max-width:85ch">Cues mark stretches <em>on a protein</em>. Each protein keeps its own eight, and they come back whenever you load it. A cue holds the stretch alone, so pressing one moves the loop and leaves your scale, tempo, note value and synth exactly as they are. Favourites are the proteins themselves, and they are not tied to any one of them. Keyboard: <b>1</b>–<b>8</b> loop a cue, <b>Shift</b> and a digit saves over one.</p>
-  </div>
-  <h3 style="margin:18px 0 0;font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)">Cues</h3>
-  <p class="mute small" id="svWho" style="margin:6px 0 0"></p>
-  <div id="svRows"></div>
-  <h3 style="margin:22px 0 0;font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)">Favourites</h3>
-  <div id="svFavs"></div>
-  <h3 style="margin:22px 0 0;font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)">Carry them with you</h3>
-  <p class="mute small" style="max-width:85ch;margin:8px 0 0">A browser keeps this for one site on one machine, so the copy you run from a file and the copy on the web each have their own. Save every protein’s cues and all your favourites to a file to move them, or to keep them safe.</p>
-  <div id="svFile">
-    <button class="btn primary" id="btnSvExport">Save to a file</button>
-    <button class="btn" id="btnSvImport">Load from a file</button>
-    <label class="f" style="margin-left:8px">On loading<select id="selSvMode"><option value="merge">Add to what is here</option><option value="replace">Replace what is here</option></select></label>
-    <input type="file" id="svFileIn" accept=".json,application/json" hidden>
-    <span id="svMsg" class="mute small"></span>
-  </div>
-</section>
 <section class="panel" id="atlas">
   <div>
     <h2>Explore fold space</h2>
-    <p class="mute small" style="max-width:80ch">61 hand-picked AlphaFold models (one per fold family, a Human health group and a Seven-helix family around rhodopsin), plus the atlas proteins grouped by lineage and by named fold — Rossmann, TIM barrel, OB fold, immunoglobulin and 40 others, under Famous folds. The map places each by how much helix and sheet it has. Helix-rich proteins sit over a steady tonic bass with fast notes, sheet-rich ones move slower over the fifth with dense chords, and disordered proteins lose their chords and drift.</p>
+    <p class="mute small" style="max-width:576px">61 hand-picked AlphaFold models (one per fold family, a Human health group and a Seven-helix family around rhodopsin), plus the atlas proteins grouped by lineage and by named fold — Rossmann, TIM barrel, OB fold, immunoglobulin and 40 others, under Famous folds. The map places each by how much helix and sheet it has. Helix-rich proteins sit over a steady tonic bass with fast notes, sheet-rich ones move slower over the fifth with dense chords, and disordered proteins lose their chords and drift.</p>
   </div>
   <div id="atlasGrid">
     <canvas id="scatter" aria-label="Fold map: helix fraction against sheet fraction"></canvas>
@@ -518,7 +498,7 @@ header p{max-width:62ch}
 <style>
 #cmpSec{padding:14px;display:flex;flex-direction:column;gap:12px}
 #cmpBar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}
-#cmpOut{font-size:15px;max-width:90ch}
+#cmpOut{font-size:15px;max-width:648px}
 #cmpGrid{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:18px}
 @media (max-width:900px){#cmpGrid{grid-template-columns:minmax(0,1fr)}}
 #cmpPlot{width:100%;aspect-ratio:1.5;background:#000000;border-radius:6px;cursor:pointer}
@@ -531,7 +511,7 @@ header p{max-width:62ch}
 <section class="panel" id="cmpSec">
   <div>
     <h2>Same fold, different sequence</h2>
-    <p class="mute small" style="max-width:85ch">Compare the loaded protein with another by 3D shape. The TM-score runs from 0 to 1 and above 0.5 usually means the same fold. Sequence identity is the share of superposed positions with the same amino acid. A high score with low identity is a shape that evolution kept while rewriting the letters.</p>
+    <p class="mute small" style="max-width:612px">Compare the loaded protein with another by 3D shape. The TM-score runs from 0 to 1 and above 0.5 usually means the same fold. Sequence identity is the share of superposed positions with the same amino acid. A high score with low identity is a shape that evolution kept while rewriting the letters.</p>
   </div>
   <div id="cmpBar">
     <label class="f">Compare with<select id="selCmp"></select></label>
@@ -548,7 +528,7 @@ header p{max-width:62ch}
     <canvas id="cmpPlot" aria-label="Structure similarity against sequence identity"></canvas>
     <div><p class="mute small" id="rankMsg">Rank every protein to fill this map. Click a dot or a row to compare.</p><div id="cmpList"></div></div>
   </div>
-  <p class="mute small" style="max-width:90ch">In the duet, each position of the loaded protein also plays the amino acid the second protein has at the matching place in space, as a bell. Identical residues sound in unison and different ones form an interval, so you hear how far the sequences have drifted on a shared scaffold. Scores are computed in the page with a compact TM-align style method and can run a little below the reference program.</p>
+  <p class="mute small" style="max-width:648px">In the duet, each position of the loaded protein also plays the amino acid the second protein has at the matching place in space, as a bell. Identical residues sound in unison and different ones form an interval, so you hear how far the sequences have drifted on a shared scaffold. Scores are computed in the page with a compact TM-align style method and can run a little below the reference program.</p>
 </section>
 
 <style>
@@ -556,6 +536,26 @@ header p{max-width:62ch}
 #about h3{font:600 14px var(--body);margin:0 0 3px}
 #about p{font-size:13.5px;color:var(--mute)}
 </style>
+<section class="panel" id="savedSec">
+  <div>
+    <h2>Saved</h2>
+    <p class="mute small" style="max-width:612px">Cues mark stretches <em>on a protein</em>. Each protein keeps its own eight, and they come back whenever you load it. A cue holds the stretch alone, so pressing one moves the loop and leaves your scale, tempo, note value and synth exactly as they are. Favourites are the proteins themselves, and they are not tied to any one of them. Keyboard: <b>1</b>–<b>8</b> loop a cue, <b>Shift</b> and a digit saves over one.</p>
+  </div>
+  <h3 style="margin:18px 0 0;font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)">Cues</h3>
+  <p class="mute small" id="svWho" style="margin:6px 0 0"></p>
+  <div id="svRows"></div>
+  <h3 style="margin:22px 0 0;font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)">Favourites</h3>
+  <div id="svFavs"></div>
+  <h3 style="margin:22px 0 0;font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)">Carry them with you</h3>
+  <p class="mute small" style="max-width:612px;margin:8px 0 0">A browser keeps this for one site on one machine, so the copy you run from a file and the copy on the web each have their own. Save every protein’s cues and all your favourites to a file to move them, or to keep them safe.</p>
+  <div id="svFile">
+    <button class="btn primary" id="btnSvExport">Save to a file</button>
+    <button class="btn" id="btnSvImport">Load from a file</button>
+    <label class="f" style="margin-left:8px">On loading<select id="selSvMode"><option value="merge">Add to what is here</option><option value="replace">Replace what is here</option></select></label>
+    <input type="file" id="svFileIn" accept=".json,application/json" hidden>
+    <span id="svMsg" class="mute small"></span>
+  </div>
+</section>
 <section class="panel" id="about">
   <div><h3>Pitch</h3><p>The 20 amino acids are sorted by the property you pick, then laid on 20 consecutive steps of the scale. With hydrophobicity, buried greasy residues sing high and charged surface residues low.</p></div>
   <div><h3>Chords from contacts</h3><p>For each residue, the nearest residues within the contact distance (Cβ to Cβ) that are far apart along the chain play their own notes an octave lower. More contacts also means a louder note.</p></div>
@@ -665,10 +665,10 @@ a{color:var(--ink)}
 #mutHow>summary::before{content:"+ ";}
 #mutHow[open]>summary::before{content:"\2212 ";}
 #mutHow>summary:hover{color:var(--ink)}
-.howBody{max-width:96ch;display:flex;flex-direction:column;gap:8px;padding-top:10px}
+.howBody{max-width:691px;display:flex;flex-direction:column;gap:8px;padding-top:10px}
 .howBody p{font-size:12px;line-height:1.6}
 .howBody h3{margin:6px 0 0}
-.howT{border-collapse:collapse;font-size:11.5px;width:100%;max-width:92ch}
+.howT{border-collapse:collapse;font-size:11.5px;width:100%;max-width:662px}
 .howT th:first-child,.howT td:first-child{width:52%}
 .howT th:nth-child(2),.howT td:nth-child(2){width:16%}
 .howT th{text-align:left;font-weight:400;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;padding:4px 10px 4px 0;border-bottom:1px solid var(--line)}
@@ -757,17 +757,17 @@ header p{max-width:none;flex:1 1 44ch;min-width:0;line-height:1.45}
 }
 
 /* stage: height tied to the viewport, contact map square and as large as its column allows */
-#stage{height:var(--stage-h);grid-template-columns:minmax(0,1fr) clamp(420px,calc(var(--stage-h) - 204px),44vw)}
+#stage{height:var(--stage-h);grid-template-columns:minmax(0,1fr) clamp(440px,calc(var(--stage-h) - 150px),46vw)}
 #v3wrap{min-height:0}
 #view3d{min-height:0;flex:1 1 0}
 #readout{left:var(--gut);top:14px}
 #viewOpts{right:var(--gut);top:12px;gap:8px 12px}
 #legend3d{left:var(--gut);bottom:10px}
 #moveBar{padding:8px var(--gut) 10px;align-items:flex-end}
-#moveBar p{max-width:150ch;line-height:1.45}
+#moveBar p{max-width:1080px;line-height:1.45}
 #side{padding:12px var(--gut);gap:10px;min-height:0;overflow:hidden}
 #side>div:first-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:baseline}
-#side>div:first-child>p{grid-column:1/-1;grid-row:2;max-width:80ch}
+#side>div:first-child>p{grid-column:1/-1;grid-row:2;max-width:576px}
 #side h2{margin:0}
 .cmLegend{margin:0;justify-content:flex-end;gap:4px 12px}
 @media (max-width:1700px){#side>div:first-child{grid-template-columns:minmax(0,1fr)}#side>div:first-child>p{grid-row:auto}.cmLegend{justify-content:flex-start}}
@@ -777,13 +777,14 @@ header p{max-width:none;flex:1 1 44ch;min-width:0;line-height:1.45}
 #stats div{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:baseline;gap:8px;background:none;border:0;border-bottom:1px solid var(--line);padding:2px 0;min-width:0}
 #stats b{display:inline;font:400 12px/16px var(--mono);white-space:nowrap}
 #stats span{font-size:10.5px;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);min-width:0}
-#note{flex:none;max-width:80ch}
+#note{flex:none;max-width:576px}
 @media (max-width:899px){
   #stage{height:auto;grid-template-columns:minmax(0,1fr)}
   #v3wrap{border-right:0}
   #view3d{flex:none;height:60vh;min-height:360px}
   #side{overflow:visible}
-  #cmapWrap{flex:none;aspect-ratio:1;max-width:520px;margin:0 auto}
+  #cmapWrap{flex:1 1 0;min-height:260px;aspect-ratio:auto;max-width:none;margin:0;display:grid;place-items:center}
+#cmap{width:auto;height:100%;max-width:100%;max-height:100%;aspect-ratio:1}
 }
 
 /* tab bar stays in reach; the open panel fills what is left of the screen */
@@ -791,14 +792,14 @@ header p{max-width:none;flex:1 1 44ch;min-width:0;line-height:1.45}
 #tabs button{flex:none;height:36px;padding:0 18px;white-space:nowrap}
 #tabs~section.panel{border-top:0;padding:16px var(--gut) 24px;gap:12px;min-height:var(--panel-h)}
 #about{align-content:start}
-#about p{max-width:72ch}
+#about p{max-width:518px}
 
 /* panel heads: number + title left, description right; footnotes in readable columns */
 #mixSec>div:first-child,#spaceSec>div:first-child,#evoSec>div:first-child,#atlas>div:first-child,#cmpSec>div:first-child,#scoreHead>div:first-child{display:grid;grid-template-columns:minmax(200px,280px) minmax(0,96ch);gap:4px 24px;align-items:baseline}
 #mixSec>div:first-child>p,#spaceSec>div:first-child>p,#evoSec>div:first-child>p,#atlas>div:first-child>p,#cmpSec>div:first-child>p{max-width:none!important}
 section.panel h2{margin:0}
-section.panel>p.small{max-width:96ch!important}
-#mixSec>p.small,#evoSec>p.small,#cmpSec>p.small{max-width:168ch!important;columns:2 60ch;column-gap:32px}
+section.panel>p.small{max-width:691px!important}
+#mixSec>p.small,#evoSec>p.small,#cmpSec>p.small{max-width:1210px!important;columns:2 60ch;column-gap:32px}
 @media (max-width:1099px){#mixSec>div:first-child,#spaceSec>div:first-child,#evoSec>div:first-child,#atlas>div:first-child,#cmpSec>div:first-child,#scoreHead>div:first-child{grid-template-columns:minmax(0,1fr)}}
 
 /* score: the roll takes the spare height */
@@ -2063,7 +2064,7 @@ function svRename(holder,get,set){
   inp.addEventListener("blur",()=>fin(true));
 }
 function svDetail(c){
-  if(!c) return "loop a stretch, then press Save here";
+  if(!c) return "";
   return "residues "+(c.reg[0]+1)+" to "+(c.reg[1]+1)+" \u00b7 "+(c.reg[1]-c.reg[0]+1)+" residues";
 }
 function svRow(n,title,detail,now,empty){
@@ -2080,7 +2081,8 @@ function svUI(){
   if(R){
     R.textContent="";
     const L=cueList(), k=cueKey(), who=cueOwner(), h=$("svWho");
-    if(h) h.textContent=k?("On "+who+" \u00b7 "+L.filter(Boolean).length+" of 8 used. Every protein keeps its own."):
+    if(h) h.textContent=k?("On "+who+" \u00b7 "+L.filter(Boolean).length+" of 8 used. Every protein keeps its own."+
+      (L.filter(Boolean).length?"":" Loop a stretch on the score, then press Save here.")):
                           "This protein cannot hold cues.";
     for(let i=0;i<NCUE;i++){
       const c=L[i], live=!!(c&&region&&c.reg[0]===region[0]&&c.reg[1]===region[1]);
@@ -2100,7 +2102,7 @@ function svUI(){
     if(!favs.length){ const m=document.createElement("p"); m.className="mute small"; m.style.margin="10px 0 0";
       m.textContent="None yet. Press Favourite beside the protein's name, or the star in the header."; F.append(m); return; }
     const box=document.createElement("div"); box.id="svFavRows"; box.className=""; box.style.cssText=document.getElementById("svRows")?getComputedStyle($("svRows")).cssText:"";
-    const wrap=document.createElement("div"); wrap.style.cssText="display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:10px";
+    const wrap=document.createElement("div"); wrap.style.cssText="display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:10px;max-width:1000px";
     const nowr=cur?pref(cur):null;
     favs.forEach((f,i)=>{
       const d=svRow("\u2605",f.name,f.ref&&f.ref.k==="mut"?"an evolved variant":(f.ref&&f.ref.k==="fam"?"from a family tree":"from the library"),sameRef(f.ref,nowr),false);
@@ -2321,6 +2323,12 @@ function mutRun(n){
   tick();
 }
 function mutStop(){ if(mut.timer) clearTimeout(mut.timer); mut.timer=0; mut.left=0; $("btnMutRun").textContent="Run 20 generations"; }
+function mutEmpty(){
+  const L=$("mutLog"); if(!L||L.childElementCount) return;
+  const p=document.createElement("p"); p.className="mute small"; p.style.margin="10px 0 0";
+  p.textContent="No generations yet. Press Run 20 generations to let a population drift, or One generation to step through it by hand.";
+  L.append(p);
+}
 function mutUI(){
   const L=$("mutLog"); L.textContent="";
   const r=mut.reg||[0,0];
@@ -2338,7 +2346,7 @@ function mutUI(){
   const ml=$("mutList"); ml.textContent="";
   const best=mut.log.length?mut.log[mut.log.length-1]:null;
   if(!best||!best.muts.length) ml.textContent="None yet.";
-  else for(const m of best.muts){ const sp=document.createElement("span"); sp.style.color="var(--mut)"; sp.textContent=(AA3[m.from]||m.from)+" "+(m.i+1)+" → "+(AA3[m.to]||m.to); ml.append(sp); }
+  else for(const m of best.muts){ const sp=document.createElement("span"); sp.style.color="var(--mut)"; sp.textContent=(AA3[m.from]||m.from)+" "+(m.i+1)+" → "+(AA3[m.to]||m.to); ml.append(sp); }  mutEmpty();
 }
 function mutTol(i){
   const box=$("mutTol"); if(!mut.P0||!cur||i==null||i<0){ box.textContent=""; return; }
@@ -2638,6 +2646,7 @@ function buildMixer(){
 /* ---------- explainers ---------- */
 const HELP={
   selRate:"How much of a beat one residue takes. Quarter note is one residue per beat of Ableton\'s tempo; eighth is two, sixteenth four. The shape of the rhythm is unchanged \u2014 helices stay shorter than strands \u2014 it is the whole score that speeds up or slows down against the beat, so it stays in time with Ableton either way. Triplet values divide the beat in three.",
+  cmapHead:"Every dot is a pair of residues that sit close together in the folded structure, so the two are played as a chord. The diagonal is the chain against itself. Blocks off the diagonal are parts of the chain that are far apart in sequence but touch in space. The crosshair follows the note being played, and clicking anywhere jumps the music there.",
   btnSilent:"Switches this app\'s own synth off while the MIDI keeps flowing, so the sound comes from Ableton\'s instruments alone. Switch it back on to hear the app. The setting is remembered. To send the app\'s own sound into Ableton you need a virtual audio device such as BlackHole.",
   btnAbleton:"Hands control to Ableton in one press: this app finds your MIDI port, listens there for Live's play, stop, tempo and position, and sends its notes back down the same cable. It remembers the port for next time. The panel shows the two switches to turn on in Live.",
   btnCueSave:"Stores what is playing now \u2014 the protein, the looped segment and the sound settings \u2014 in the first free cue. Press a cue's number to go straight back to it, press 1 to 8 on the keyboard, or shift and a number to save into that slot.",
