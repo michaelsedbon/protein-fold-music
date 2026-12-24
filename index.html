@@ -124,7 +124,7 @@ header p{max-width:62ch}
     <button class="btn" id="btnCueSave">Save cue</button>
   </div>
   <div class="grp" id="grpIO" role="group" aria-label="Link and export" data-k="I/O">
-    <button class="btn primary" id="btnAbleton" type="button" aria-pressed="false" hidden>Ableton mode</button>
+    <button class="btn primary" id="btnAbleton" type="button" aria-pressed="false" hidden>Ableton mode</button><button class="btn" id="btnSilent" type="button" aria-pressed="false" hidden>App sound on</button>
     <button class="btn" id="btnLink" type="button" aria-expanded="false" aria-controls="midiGrp">MIDI / audio link</button>
     <button class="btn" id="btnMidi" hidden>Save MIDI (.zip)</button>
   </div>
@@ -567,6 +567,7 @@ a{color:var(--ink)}
 #btnAbleton[aria-pressed="false"]{animation:abCall 1.4s steps(1,end) infinite}
 @keyframes abCall{0%,49.9%{border-color:var(--accent);color:var(--accent)}50%,100%{border-color:var(--ink);color:var(--ink)}}
 @media (prefers-reduced-motion:reduce){#btnAbleton[aria-pressed="false"]{animation:none;border-color:var(--accent);color:var(--accent)}}
+#btnSilent.off{color:var(--accent);border-color:var(--accent)}
 #abState.warn{color:var(--accent)}
 #abPanel{grid-column:1/-1;border:1px solid var(--ink);padding:12px 14px;display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .abPortLbl{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.14em}
@@ -977,7 +978,7 @@ function driveCurve(a){ const n=1024,c=new Float32Array(n),k=a*40; for(let i=0;i
 function audio(){
   if(ctx) return ctx;
   ctx=new (window.AudioContext||window.webkitAudioContext)();
-  master=ctx.createGain(); master.gain.value=S.vol/100*0.9;
+  master=ctx.createGain(); master.gain.value=S.silent?0:S.vol/100*0.9;
   const comp=ctx.createDynamicsCompressor(); comp.threshold.value=-14; comp.ratio.value=5; master.connect(comp); comp.connect(ctx.destination);
   G={strips:[],revSize:0};
   G.dry=ctx.createGain(); G.shaper=ctx.createWaveShaper(); G.shaper.oversample="2x"; G.dry.connect(G.shaper);
@@ -1115,6 +1116,19 @@ function abSay(){
   if(ext.run&&ctx&&ctx.state!=="running"){ el.textContent="Ableton is playing \u2014 click anywhere on this page so the browser may make sound"; el.classList.add("warn"); return; }
   el.textContent=(ext.run?"following Ableton at ":"Ableton is here, stopped, at ")+S.tempo.toFixed(1)+" BPM";
 }
+function silUI(){
+  const b=$("btnSilent"); if(!b) return;
+  b.setAttribute("aria-pressed",String(!!S.silent));
+  b.textContent=S.silent?"App sound off":"App sound on";
+  b.classList.toggle("off",!!S.silent);
+  if(master&&ctx){
+    const g=S.silent?0:S.vol/100*0.9;
+    if(ctx.state==="running"){ const t=ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value,t); master.gain.linearRampToValueAtTime(g,t+0.02); }
+    else { master.gain.cancelScheduledValues(0); master.gain.value=g; }
+  }
+  STORE.set("silent",S.silent?"1":"");
+}
+function silToggle(){ S.silent=!S.silent; silUI(); }
 function abFlash(){ if(!abOn) return; const d=$("abDot"); d.classList.add("beat"); setTimeout(()=>d.classList.remove("beat"),90); }
 async function abRestore(){
   if(!midiOK||!STORE.get("abPort2","")) return;
@@ -2306,6 +2320,7 @@ function buildMixer(){
 
 /* ---------- explainers ---------- */
 const HELP={
+  btnSilent:"Switches this app\'s own synth off while the MIDI keeps flowing, so the sound comes from Ableton\'s instruments alone. Switch it back on to hear the app. The setting is remembered. To send the app\'s own sound into Ableton you need a virtual audio device such as BlackHole.",
   btnAbleton:"Hands control to Ableton in one press: this app finds your MIDI port, listens there for Live's play, stop, tempo and position, and sends its notes back down the same cable. It remembers the port for next time. The panel shows the two switches to turn on in Live.",
   btnCueSave:"Stores what is playing now \u2014 the protein, the looped segment and the sound settings \u2014 in the first free cue. Press a cue's number to go straight back to it, press 1 to 8 on the keyboard, or shift and a number to save into that slot.",
   btnFav:"Keeps this protein in your favourites, listed at the top of the fold library. They stay in this browser.",
@@ -2401,7 +2416,7 @@ function qBtn(text){
 document.addEventListener("click",()=>{pop.hidden=true;}); addEventListener("keydown",e=>{ if(e.key==="Escape") pop.hidden=true; });
 function addHelp(){
   for(const id in HELP){
-    const el=$(id); if(!el||el.dataset.q) continue; el.dataset.q="1"; const lab=el.closest("label"), q=qBtn(HELP[id]);
+    const el=$(id); if(!el||el.dataset.q) continue; el.dataset.q="1"; const lab=el.closest("label"), q=qBtn(HELP[id]); el._q=q; if(el.hidden) q.hidden=true;
     if(!lab) el.insertAdjacentElement("afterend",q);
     else if(lab.classList.contains("c")){ q.style.marginLeft="2px"; lab.append(q); }
     else { const sp=document.createElement("span"); sp.style.cssText="display:flex;gap:6px;align-items:center"; q.style.marginLeft="0"; sp.append(lab.firstChild,q); lab.prepend(sp); }
@@ -2471,7 +2486,7 @@ on("selAudioOut","change",async e=>{ audio(); try{ await ctx.setSinkId(e.target.
 on("chkKeepLoop","change",e=>{S.keepLoop=e.target.checked;});
 on("rngCut","input",e=>{S.cut=+e.target.value;$("outCut").textContent=S.cut+" Å";recompose();});
 on("rngSep","input",e=>{S.sep=+e.target.value;$("outSep").textContent=S.sep;recompose();});
-on("rngVol","input",e=>{S.vol=+e.target.value;if(master)master.gain.value=S.vol/100*0.9;});
+on("rngVol","input",e=>{S.vol=+e.target.value;if(master)master.gain.value=S.silent?0:S.vol/100*0.9;});
 on("chkLoop","change",e=>{S.loop=e.target.checked; preWrap=false; loopUI();});
 on("chkRhythm","change",e=>{S.rhythm=e.target.checked;recompose();});
 on("chkBass","change",e=>{S.bass=e.target.checked;recompose();});
@@ -2484,10 +2499,12 @@ on("btnSweep","click",()=>{ if(!renderer) return; audio(); ctx.resume();
 on("rngPlane","input",e=>{ if(!renderer) return; audio(); ctx.resume(); if(!sw.active){beginSweep();$("btnSweep").textContent="Resume sweep";} sw.auto=false; movePlane(sw.lo+(sw.hi-sw.lo)*e.target.value/1000); if(!sw.auto) $("btnSweep").textContent=sw.d>=sw.hi-1e-3?"Close the plane":"Resume sweep"; });
 on("btnFull","click",async()=>{ try{ if(document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }catch(e){ $("midiMsg").textContent="Full screen is blocked in this view. Open the page in its own tab."; } });
 document.addEventListener("fullscreenchange",()=>{ $("btnFull").textContent=document.fullscreenElement?"Exit full screen":"Full screen"; });
-if(midiOK){ $("midiGrp").hidden=false; $("btnAbleton").hidden=false; }
+if(midiOK) for(const id of ["midiGrp","btnAbleton","btnSilent"]){ const el=$(id); el.hidden=false; if(el._q) el._q.hidden=false; }
 on("btnAbleton","click",abToggle);
-on("abPortSel","change",abPortChange);
+on("btnSilent","click",silToggle);
+  on("abPortSel","change",abPortChange);
   on("abClose","click",()=>$("abPanel").hidden=true);
+S.silent=STORE.get("silent","")==="1"; silUI();
 abRestore();
 on("btnMidiOut","click",async()=>{ try{ midiAccess=await navigator.requestMIDIAccess(); fillPorts(); midiAccess.onstatechange=fillPorts; $("btnMidiOut").textContent="Rescan MIDI ports"; }catch(e){ $("midiMsg").textContent="The browser refused MIDI access. Allow it in the site permissions and try again."; } });
 on("selMidi","change",e=>{ midiPanic(); midiOut=midiAccess?midiAccess.outputs.get(e.target.value)||null:null; });
