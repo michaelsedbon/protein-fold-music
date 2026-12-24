@@ -567,6 +567,7 @@ a{color:var(--ink)}
 #btnAbleton[aria-pressed="false"]{animation:abCall 1.4s steps(1,end) infinite}
 @keyframes abCall{0%,49.9%{border-color:var(--accent);color:var(--accent)}50%,100%{border-color:var(--ink);color:var(--ink)}}
 @media (prefers-reduced-motion:reduce){#btnAbleton[aria-pressed="false"]{animation:none;border-color:var(--accent);color:var(--accent)}}
+#abState.warn{color:var(--accent)}
 #abPanel{grid-column:1/-1;border:1px solid var(--ink);padding:12px 14px;display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .abHead{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .abHead b{font-weight:500}
@@ -1009,7 +1010,7 @@ function clockStart(at){ if(!midiOut||!S.midiClock||midiIn) return; try{ midiOut
 function clockTick(now,s){ if(!clkRun||!midiOut) return; try{ while(clkT<now+0.2){ midiOut.send([0xF8],toMs(clkT)); clkT+=s/24; } }catch(e){} }
 /* ---------- Ableton mode: one button does everything on this side ---------- */
 const AB_PREFERRED=/IAC|loopMIDI|Network|Bus|LoopBe|virtual/i;
-let abOn=false, abBeat=0;
+let abOn=false, abBeat=0, abLastClock=0, abWatch=null, abSeen=false;
 function abPick(){
   const outs=[...midiAccess.outputs.values()], ins=[...midiAccess.inputs.values()];
   if(!ins.length) return null;
@@ -1051,13 +1052,17 @@ function abSet(on,port){
     for(const t of S.mix.t) if(t.out==="synth") t.out="both";
     buildMixer&&buildMixer();
     STORE.set("abPort",port.name||"");
+    abSeen=false; abLastClock=0;
+    $("abState").classList.remove("warn");
     $("abState").textContent="waiting for Ableton on "+(port.name||"a MIDI port");
     abSteps(port.name||"this port");
+    clearInterval(abWatch); abWatch=setInterval(abSay,1500);
   }else{
     STORE.set("abPort","");
     if(midiIn){ midiIn.onmidimessage=null; midiIn=null; }
     $("selMidiIn").value=""; ext.run=false;
-    $("abState").textContent="";
+    clearInterval(abWatch); abWatch=null; abSeen=false;
+    $("abState").classList.remove("warn"); $("abState").textContent="";
   }
 }
 async function abToggle(){
@@ -1080,6 +1085,17 @@ async function abToggle(){
     return;
   }
   abSet(true,port);
+}
+function abSay(){
+  if(!abOn) return;
+  const el=$("abState"), port=STORE.get("abPort","that port"), quiet=performance.now()-abLastClock;
+  if(!abSeen||quiet>2500){
+    el.textContent=abSeen?"Ableton went quiet \u2014 is it still open?":"nothing arriving on "+port+" \u2014 in Ableton switch on Sync for Output: "+port;
+    el.classList.add("warn"); return;
+  }
+  el.classList.remove("warn");
+  if(ext.run&&ctx&&ctx.state!=="running"){ el.textContent="Ableton is playing \u2014 click anywhere on this page so the browser may make sound"; el.classList.add("warn"); return; }
+  el.textContent=(ext.run?"following Ableton at ":"Ableton is here, stopped, at ")+S.tempo.toFixed(1)+" BPM";
 }
 function abFlash(){ if(!abOn) return; const d=$("abDot"); d.classList.add("beat"); setTimeout(()=>d.classList.remove("beat"),90); }
 async function abRestore(){
@@ -2382,13 +2398,14 @@ function extPlay(){ audio(); if(ctx.state!=="running"){ ctx.resume(); } ext.lin=
 function onExt(e){
   const d=e.data, st=d[0];
   if(st===0xF8){
-    if(++abBeat%24===0){ abFlash(); if(abOn) $("abState").textContent=(ext.run?"following Ableton at ":"Ableton is here, stopped, at ")+S.tempo.toFixed(1)+" BPM"; }
+    abLastClock=performance.now(); abSeen=true;
+    if(++abBeat%24===0){ abFlash(); if(abOn) abSay(); }
     const t=e.timeStamp; if(ext.last){ ext.ivs.push(t-ext.last); if(ext.ivs.length>48) ext.ivs.shift(); } ext.last=t; if(ext.run) ext.clocks++;
     if(ext.ivs.length>=24&&ext.clocks%12===0){ const bpm=60000/(ext.ivs.reduce((a,b)=>a+b,0)/ext.ivs.length*24); if(bpm>30&&bpm<300&&Math.abs(bpm-S.tempo)>0.3) setTempo(Math.round(bpm*10)/10); }
   }
-  else if(st===0xFA){ if(abOn) $("abState").textContent="following Ableton"; pos=S.loop&&region?loopBegin():0; ext.clocks=0; ext.run=true; lastRes=-1; extPlay(); }
+  else if(st===0xFA){ abLastClock=performance.now(); abSeen=true; if(abOn) abSay(); pos=S.loop&&region?loopBegin():0; ext.clocks=0; ext.run=true; lastRes=-1; extPlay(); }
   else if(st===0xFB){ ext.run=true; extPlay(); }
-  else if(st===0xFC){ ext.run=false; if(playing) pause(); if(abOn) $("abState").textContent="Ableton stopped"; }
+  else if(st===0xFC){ ext.run=false; if(playing) pause(); if(abOn) abSay(); }
   else if(st===0xF2&&d.length>=3){ const spp=d[1]|(d[2]<<7); ext.clocks=spp*6; pos=extMap(spp/4); ext.lin=ext.clocks/24; resync(); lastRes=-1; }
 }
 function extLock(now,s){ // keep in phase with the incoming clock by nudging, never by jumping unless far off
