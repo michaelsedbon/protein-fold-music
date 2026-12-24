@@ -129,7 +129,7 @@ header p{max-width:62ch}
     <button class="btn" id="btnMidi" hidden>Save MIDI (.zip)</button>
   </div>
   <div id="abPanel" hidden>
-    <div class="abHead"><b>Ableton mode</b><i id="abDot" aria-hidden="true"></i><span id="abState" class="mute"></span><button class="btn" id="abClose" type="button">Close</button></div>
+    <div class="abHead"><b>Ableton mode</b><i id="abDot" aria-hidden="true"></i><span id="abState" class="mute"></span><label class="abPortLbl">Port <select id="abPortSel"></select></label><button class="btn" id="abClose" type="button" style="margin-left:0">Close</button></div>
     <div id="abSteps"></div>
   </div>
   <span id="midiMsg" class="mute" role="status"></span>
@@ -569,6 +569,8 @@ a{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){#btnAbleton[aria-pressed="false"]{animation:none;border-color:var(--accent);color:var(--accent)}}
 #abState.warn{color:var(--accent)}
 #abPanel{grid-column:1/-1;border:1px solid var(--ink);padding:12px 14px;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.abPortLbl{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.14em}
+.abPortLbl select{font:inherit;letter-spacing:0;text-transform:none}
 .abHead{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .abHead b{font-weight:500}
 .abHead .btn{margin-left:auto}
@@ -1009,16 +1011,31 @@ function midiPanic(){ if(!midiOut) return; try{ midiOut.clear&&midiOut.clear(); 
 function clockStart(at){ if(!midiOut||!S.midiClock||midiIn) return; try{ midiOut.send([pos<0.01||(region&&Math.abs(pos-loopBegin())<0.01)?0xFA:0xFB],toMs(at)); clkT=at; clkRun=true; }catch(e){} }
 function clockTick(now,s){ if(!clkRun||!midiOut) return; try{ while(clkT<now+0.2){ midiOut.send([0xF8],toMs(clkT)); clkT+=s/24; } }catch(e){} }
 /* ---------- Ableton mode: one button does everything on this side ---------- */
-const AB_PREFERRED=/IAC|loopMIDI|Network|Bus|LoopBe|virtual/i;
+const AB_RANK=[/\bIAC\b/i,/loopMIDI|LoopBe|virtual|Bus\s*\d/i,/\bbus\b/i,/Network|Session/i];
 let abOn=false, abBeat=0, abLastClock=0, abWatch=null, abSeen=false;
-function abPick(){
+function abNm(o){ return o&&o.name||""; }
+function abScore(n){ for(let k=0;k<AB_RANK.length;k++) if(AB_RANK[k].test(n)) return k; return AB_RANK.length; }
+function abPick(want){
   const outs=[...midiAccess.outputs.values()], ins=[...midiAccess.inputs.values()];
   if(!ins.length) return null;
-  const saved=STORE.get("abPort",""), nm=o=>o.name||"";
-  const choose=list=>list.find(o=>nm(o)===saved)||list.find(o=>AB_PREFERRED.test(nm(o)))||(list.length===1?list[0]:null);
+  const saved=want||STORE.get("abPort2","");
+  const choose=list=>list.find(o=>abNm(o)===saved)
+    ||list.slice().sort((a,b)=>abScore(abNm(a))-abScore(abNm(b)))[0]||null;
   const i=choose(ins); if(!i) return null;
-  const o=outs.find(x=>nm(x)===nm(i))||choose(outs);
-  return {in:i,out:o||null,name:nm(i)};
+  const o=outs.find(x=>abNm(x)===abNm(i))||choose(outs);
+  return {in:i,out:o||null,name:abNm(i)};
+}
+function abFillPorts(sel){
+  const el=$("abPortSel"); if(!el) return;
+  el.textContent="";
+  for(const i of [...midiAccess.inputs.values()].sort((a,b)=>abScore(abNm(a))-abScore(abNm(b)))){
+    const o=document.createElement("option"); o.value=abNm(i); o.textContent=abNm(i);
+    if(abNm(i)===sel) o.selected=true; el.append(o);
+  }
+}
+function abPortChange(){
+  const want=$("abPortSel").value, port=abPick(want);
+  if(port) abSet(true,port);
 }
 function abSteps(portName){
   const box=$("abSteps"); box.textContent="";
@@ -1051,14 +1068,15 @@ function abSet(on,port){
     if(midiIn){ midiIn.onmidimessage=onExt; audio(); }
     for(const t of S.mix.t) if(t.out==="synth") t.out="both";
     buildMixer&&buildMixer();
-    STORE.set("abPort",port.name||"");
+    STORE.set("abPort2",port.name||"");
     abSeen=false; abLastClock=0;
     $("abState").classList.remove("warn");
     $("abState").textContent="waiting for Ableton on "+(port.name||"a MIDI port");
     abSteps(port.name||"this port");
+    abFillPorts(port.name||"");
     clearInterval(abWatch); abWatch=setInterval(abSay,1500);
   }else{
-    STORE.set("abPort","");
+    STORE.set("abPort2","");
     if(midiIn){ midiIn.onmidimessage=null; midiIn=null; }
     $("selMidiIn").value=""; ext.run=false;
     clearInterval(abWatch); abWatch=null; abSeen=false;
@@ -1088,7 +1106,7 @@ async function abToggle(){
 }
 function abSay(){
   if(!abOn) return;
-  const el=$("abState"), port=STORE.get("abPort","that port"), quiet=performance.now()-abLastClock;
+  const el=$("abState"), port=STORE.get("abPort2","that port"), quiet=performance.now()-abLastClock;
   if(!abSeen||quiet>2500){
     el.textContent=abSeen?"Ableton went quiet \u2014 is it still open?":"nothing arriving on "+port+" \u2014 in Ableton switch on Sync for Output: "+port;
     el.classList.add("warn"); return;
@@ -1099,7 +1117,7 @@ function abSay(){
 }
 function abFlash(){ if(!abOn) return; const d=$("abDot"); d.classList.add("beat"); setTimeout(()=>d.classList.remove("beat"),90); }
 async function abRestore(){
-  if(!midiOK||!STORE.get("abPort","")) return;
+  if(!midiOK||!STORE.get("abPort2","")) return;
   try{
     midiAccess=await navigator.requestMIDIAccess({sysex:false}); midiAccess.onstatechange=fillPorts; fillPorts();
     const port=abPick(); if(port) abSet(true,port);
@@ -2468,7 +2486,8 @@ on("btnFull","click",async()=>{ try{ if(document.fullscreenElement) await docume
 document.addEventListener("fullscreenchange",()=>{ $("btnFull").textContent=document.fullscreenElement?"Exit full screen":"Full screen"; });
 if(midiOK){ $("midiGrp").hidden=false; $("btnAbleton").hidden=false; }
 on("btnAbleton","click",abToggle);
-on("abClose","click",()=>$("abPanel").hidden=true);
+on("abPortSel","change",abPortChange);
+  on("abClose","click",()=>$("abPanel").hidden=true);
 abRestore();
 on("btnMidiOut","click",async()=>{ try{ midiAccess=await navigator.requestMIDIAccess(); fillPorts(); midiAccess.onstatechange=fillPorts; $("btnMidiOut").textContent="Rescan MIDI ports"; }catch(e){ $("midiMsg").textContent="The browser refused MIDI access. Allow it in the site permissions and try again."; } });
 on("selMidi","change",e=>{ midiPanic(); midiOut=midiAccess?midiAccess.outputs.get(e.target.value)||null:null; });
