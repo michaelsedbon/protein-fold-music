@@ -204,10 +204,21 @@ header p{max-width:62ch}
 .key.co{background:#1c1c1c}
 .key.on{background:var(--kc);color:#111;border-color:var(--kc)}
 .card[data-now="1"]{border-color:var(--ink)}
+.btn+.q,.q+.btn{margin-left:3px}
+#svRows{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:10px}
+.svRow{display:flex;gap:10px;align-items:center;background:var(--bg);padding:7px 10px}
+.svRow>.n{min-width:22px;color:var(--mute);font-size:11px}
+.svRow>.t{flex:1 1 auto;min-width:0}
+.svRow>.t b{font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svRow>.t span{color:var(--mute);font-size:11px;letter-spacing:.04em}
+.svRow.empty>.t b{color:var(--mute);font-weight:400}
+.svRow[data-now="1"]{box-shadow:inset 2px 0 0 var(--accent)}
+.svRow input{background:transparent;border:1px solid var(--line);color:var(--ink);font:inherit;padding:3px 6px;width:100%}
+#svFile{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
 .key.on span{color:#111}
 </style>
 <nav id="tabs" role="tablist" aria-label="Panels">
-<button role="tab" data-t="score">Score</button><button role="tab" data-t="mixSec">Synth and routing</button><button role="tab" data-t="spaceSec">Protein space</button><button role="tab" data-t="evoSec">Family tree</button><button role="tab" data-t="mutSec">Evolve</button><button role="tab" data-t="atlas">Fold library</button><button role="tab" data-t="cmpSec">Compare folds</button><button role="tab" data-t="about">About</button>
+<button role="tab" data-t="score">Score</button><button role="tab" data-t="mixSec">Synth and routing</button><button role="tab" data-t="spaceSec">Protein space</button><button role="tab" data-t="evoSec">Family tree</button><button role="tab" data-t="mutSec">Evolve</button><button role="tab" data-t="atlas">Fold library</button><button role="tab" data-t="cmpSec">Compare folds</button><button role="tab" data-t="savedSec">Saved</button><button role="tab" data-t="about">About</button>
 </nav>
 <section class="panel" id="score">
   <div id="scoreHead">
@@ -430,6 +441,25 @@ header p{max-width:62ch}
       <p>It does not fold the variant, and the shape on screen stays the original's. It knows nothing about the protein's job: an active site, a binding partner, a ligand or a membrane will often be the real reason a position cannot change, and a residue conserved for those reasons is only caught here when the relatives happen to show it. Agreement among relatives is also not independent evidence, since they are related to each other, so a family of close cousins overstates its case. Treat a passing score as "this looks like something evolution has allowed", not as "this protein still works".</p>
     </div>
   </details>
+</section>
+<section class="panel" id="savedSec">
+  <div>
+    <h2>Saved</h2>
+    <p class="mute small" style="max-width:85ch">Eight cues and as many favourites as you like, kept in this browser. A cue holds everything you were listening to: the protein, the looped stretch, the scale, the tempo and the note value. A favourite holds the protein alone. Keyboard: <b>1</b>–<b>8</b> jump to a cue, <b>Shift</b> and a digit saves over one.</p>
+  </div>
+  <h3 style="margin:18px 0 0;font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)">Cues</h3>
+  <div id="svRows"></div>
+  <h3 style="margin:22px 0 0;font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)">Favourites</h3>
+  <div id="svFavs"></div>
+  <h3 style="margin:22px 0 0;font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)">Carry them with you</h3>
+  <p class="mute small" style="max-width:85ch;margin:8px 0 0">A browser keeps this for one site on one machine, so the copy you run from a file and the copy on the web each have their own. Save them to a file to move them, or to keep them safe.</p>
+  <div id="svFile">
+    <button class="btn primary" id="btnSvExport">Save to a file</button>
+    <button class="btn" id="btnSvImport">Load from a file</button>
+    <label class="f" style="margin-left:8px">On loading<select id="selSvMode"><option value="merge">Add to what is here</option><option value="replace">Replace what is here</option></select></label>
+    <input type="file" id="svFileIn" accept=".json,application/json" hidden>
+    <span id="svMsg" class="mute small"></span>
+  </div>
 </section>
 <section class="panel" id="atlas">
   <div>
@@ -1855,9 +1885,11 @@ function loadRef(r,done){ // bring a referenced protein back, then call done()
       Q.note="A saved variant of "+B.name+" with "+r.m.length+" change"+(r.m.length===1?"":"s")+". Invented, not folded.";
       load(Q,false); fin(); }); return; }
 }
-function cueState(){ return {s:S.scale,r:S.root,o:S.order,t:S.tempo,c:S.cut,p:S.sep,v:S.voices,y:S.rhythm,b:S.bass,w:S.wander}; }
+function cueState(){ return {s:S.scale,r:S.root,o:S.order,t:S.tempo,c:S.cut,p:S.sep,v:S.voices,y:S.rhythm,b:S.bass,w:S.wander,n:S.rate,l:S.loop}; }
 function applyState(q){ if(!q) return; S.scale=q.s;S.root=q.r;S.order=q.o;S.tempo=q.t;S.cut=q.c;S.sep=q.p;S.voices=q.v;
-  if(q.y!=null){S.rhythm=q.y;S.bass=q.b;S.wander=q.w;} syncControls(); }
+  if(q.y!=null){S.rhythm=q.y;S.bass=q.b;S.wander=q.w;}
+  if(q.n!=null) S.rate=q.n; if(q.l!=null) S.loop=!!q.l;
+  syncControls(); }
 function cueSave(slot){
   if(!cur) return; const r=pref(cur); if(!r){ $("midiMsg").textContent="This protein cannot be saved as a cue."; return; }
   let i=slot; if(i==null){ i=cues.findIndex(c=>!c); if(i<0) i=cues.length<NCUE?cues.length:0; }
@@ -1873,8 +1905,105 @@ function cueGo(i){
     recompose(); cueUI(); });
 }
 function cueClear(i){ cues[i]=null; while(cues.length&&!cues[cues.length-1]) cues.pop(); STORE.set("cues",cues); cueUI(); }
+function rateName(v){ const r=RATES.find(x=>+x[0]===+(v||1)); return r?r[1].split(" \u00b7 ")[0]:"Quarter note"; }
+function svBtn(txt,title,fn,cls){
+  const b=document.createElement("button"); b.className="btn "+(cls||""); b.textContent=txt;
+  if(title) b.title=title; b.addEventListener("click",fn); return b;
+}
+function svRename(holder,get,set){
+  const b=holder.querySelector("b"), old=get();
+  const inp=document.createElement("input"); inp.value=old; inp.setAttribute("aria-label","Name");
+  b.replaceWith(inp); inp.focus(); inp.select();
+  const fin=keep=>{ const v=keep?inp.value.trim()||old:old; set(v); svUI(); };
+  inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); fin(true); } else if(e.key==="Escape") fin(false); });
+  inp.addEventListener("blur",()=>fin(true));
+}
+function svDetail(c){
+  if(!c) return "press Save here to keep what is playing now";
+  const bits=[];
+  if(c.reg) bits.push("residues "+(c.reg[0]+1)+"\u2013"+(c.reg[1]+1)+(c.st&&c.st.l?", looping":""));
+  else bits.push("whole chain");
+  if(c.st){ bits.push(rateName(c.st.n)); bits.push(Math.round(c.st.t)+" BPM"); if(c.st.s) bits.push(c.st.s); }
+  return bits.join(" \u00b7 ");
+}
+function svRow(n,title,detail,now,empty){
+  const d=document.createElement("div"); d.className="svRow"+(empty?" empty":"");
+  if(now) d.setAttribute("data-now","1");
+  const a=document.createElement("span"); a.className="n"; a.textContent=n;
+  const t=document.createElement("div"); t.className="t";
+  const b=document.createElement("b"); b.textContent=title;
+  const sp=document.createElement("span"); sp.textContent=detail;
+  t.append(b,sp); d.append(a,t); return d;
+}
+function svUI(){
+  const R=$("svRows");
+  if(R){
+    R.textContent="";
+    const now=cur?pref(cur):null;
+    for(let i=0;i<NCUE;i++){
+      const c=cues[i];
+      const live=c&&sameRef(c.ref,now)&&((!c.reg&&!region)||(c.reg&&region&&c.reg[0]===region[0]&&c.reg[1]===region[1]));
+      const d=svRow(String(i+1),c?c.name:"Empty",svDetail(c),live,!c);
+      if(c){
+        d.append(svBtn("Go","Load this cue",()=>cueGo(i),"primary"),
+                 svBtn("Rename","Give this cue a name of your own",()=>svRename(d,()=>cues[i].name,v=>{cues[i].name=v;STORE.set("cues",cues);})),
+                 svBtn("Save here","Replace it with what is playing now",()=>cueSave(i)),
+                 svBtn("Clear","Empty this slot",()=>cueClear(i)));
+      } else d.append(svBtn("Save here","Keep what is playing now in this slot",()=>cueSave(i),"primary"));
+      R.append(d);
+    }
+  }
+  const F=$("svFavs");
+  if(F){
+    F.textContent="";
+    if(!favs.length){ const m=document.createElement("p"); m.className="mute small"; m.style.margin="10px 0 0";
+      m.textContent="None yet. Press Favourite beside the protein's name, or the star in the header."; F.append(m); return; }
+    const box=document.createElement("div"); box.id="svFavRows"; box.className=""; box.style.cssText=document.getElementById("svRows")?getComputedStyle($("svRows")).cssText:"";
+    const wrap=document.createElement("div"); wrap.style.cssText="display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:10px";
+    const nowr=cur?pref(cur):null;
+    favs.forEach((f,i)=>{
+      const d=svRow("\u2605",f.name,f.ref&&f.ref.k==="mut"?"an evolved variant":(f.ref&&f.ref.k==="fam"?"from a family tree":"from the library"),sameRef(f.ref,nowr),false);
+      d.append(svBtn("Load","Load this protein",()=>loadRef(f.ref),"primary"),
+               svBtn("Rename","Give it a name of your own",()=>svRename(d,()=>favs[i].name,v=>{favs[i].name=v;STORE.set("favs",favs);})),
+               svBtn("Remove","Take it off the list",()=>{favs.splice(i,1);STORE.set("favs",favs);favUI();svUI();}));
+      wrap.append(d);
+    });
+    F.append(wrap);
+  }
+}
+function svExport(){
+  const data={app:"protein-fold-music",v:1,saved:new Date().toISOString(),cues:cues,favs:favs};
+  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
+  const u=URL.createObjectURL(blob), a=document.createElement("a");
+  a.href=u; a.download="protein-fold-music-saves.json"; document.body.append(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),2000);
+  const nc=cues.filter(Boolean).length;
+  $("svMsg").textContent=nc+" cue"+(nc===1?"":"s")+" and "+favs.length+" favourite"+(favs.length===1?"":"s")+" written to protein-fold-music-saves.json";
+}
+function svImport(file){
+  const fr=new FileReader();
+  fr.onerror=()=>{ $("svMsg").textContent="That file could not be read."; };
+  fr.onload=()=>{
+    let d; try{ d=JSON.parse(fr.result); }catch(e){ $("svMsg").textContent="That is not a saves file \u2014 it is not valid JSON."; return; }
+    if(!d||d.app!=="protein-fold-music"||!Array.isArray(d.cues)&&!Array.isArray(d.favs)){ $("svMsg").textContent="That file is not from this app."; return; }
+    const inC=Array.isArray(d.cues)?d.cues:[], inF=Array.isArray(d.favs)?d.favs:[];
+    let addedC=0, addedF=0;
+    if($("selSvMode").value==="replace"){
+      cues=inC.slice(0,NCUE); addedC=cues.filter(Boolean).length;
+      favs=inF.filter(f=>f&&f.ref); addedF=favs.length;
+    }else{
+      for(const c of inC){ if(!c||!c.ref) continue; let i=cues.findIndex(x=>!x); if(i<0){ if(cues.length>=NCUE) break; i=cues.length; } cues[i]=c; addedC++; }
+      for(const f of inF){ if(!f||!f.ref) continue; if(favs.some(x=>sameRef(x.ref,f.ref))) continue; favs.push(f); addedF++; }
+    }
+    STORE.set("cues",cues); STORE.set("favs",favs);
+    cueUI(); favUI(); svUI();
+    $("svMsg").textContent="Loaded "+addedC+" cue"+(addedC===1?"":"s")+" and "+addedF+" favourite"+(addedF===1?"":"s")+
+      (($("selSvMode").value==="merge"&&inC.filter(Boolean).length>addedC)?" \u2014 the rest would not fit in the eight slots":"");
+  };
+  fr.readAsText(file);
+}
 function cueUI(){
-  const R=$("cueRow"); if(!R) return; R.textContent="";
+  const R=$("cueRow"); if(!R){ svUI(); return; } R.textContent="";
   const now=cur?pref(cur):null;
   for(let i=0;i<NCUE;i++){
     const c=cues[i], b=document.createElement("button");
@@ -1886,6 +2015,7 @@ function cueUI(){
     b.addEventListener("click",e=>{ if(e.shiftKey&&c) cueClear(i); else cueGo(i); });
     R.append(b);
   }
+  svUI();
 }
 function favUI(){
   const B=$("btnFav"); if(B&&cur){ const r=pref(cur), on=favs.some(f=>sameRef(f.ref,r)); B.setAttribute("aria-pressed",String(on)); B.textContent=(on?"\u2605":"\u2606")+" Favourite"; }
@@ -1893,7 +2023,8 @@ function favUI(){
   if(!favs.length){ const m=document.createElement("span"); m.className="mute"; m.textContent="No favourites yet. Press Favourite next to the protein's name to keep one here."; R.append(m); return; }
   const h=document.createElement("span"); h.className="mute"; h.textContent="Favourites:"; R.append(h);
   favs.forEach((f,i)=>{ const b=document.createElement("button"); b.textContent=f.name; b.title=f.name+" \u2014 click to load, shift-click to remove";
-    b.addEventListener("click",e=>{ if(e.shiftKey){ favs.splice(i,1); STORE.set("favs",favs); favUI(); } else loadRef(f.ref); }); R.append(b); });
+    b.addEventListener("click",e=>{ if(e.shiftKey){ favs.splice(i,1); STORE.set("favs",favs); favUI(); svUI(); } else loadRef(f.ref); }); R.append(b); });
+  svUI();
 }
 function favToggle(){
   if(!cur) return; const r=pref(cur); if(!r) return;
@@ -2542,6 +2673,9 @@ document.addEventListener("fullscreenchange",()=>{ $("btnFull").textContent=docu
 if(midiOK) for(const id of ["midiGrp","btnAbleton","btnSilent"]){ const el=$(id); el.hidden=false; if(el._q) el._q.hidden=false; }
 on("btnAbleton","click",abToggle);
 on("btnSilent","click",silToggle);
+on("btnSvExport","click",svExport);
+on("btnSvImport","click",()=>$("svFileIn").click());
+on("svFileIn","change",e=>{ const f=e.target.files&&e.target.files[0]; if(f) svImport(f); e.target.value=""; });
   on("abPortSel","change",abPortChange);
   on("abClose","click",()=>$("abPanel").hidden=true);
 S.silent=STORE.get("silent","")==="1"; silUI();
