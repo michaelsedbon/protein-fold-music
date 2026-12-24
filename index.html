@@ -582,7 +582,11 @@ a{color:var(--ink)}
 .abStep h4{margin:0 0 4px;font:400 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .abStep.done h4{color:var(--mut)}
 .abStep b{font-weight:500}
-#btnAbleton[aria-pressed="true"]{background:var(--ink);color:#000;border-color:var(--ink)}
+.btn#btnAbleton,.btn#btnAbleton:hover{background:transparent!important}
+.btn#btnAbleton[aria-pressed="false"]:hover{color:var(--accent)!important}
+.btn#btnAbleton[aria-pressed="true"],.btn#btnAbleton[aria-pressed="true"]:hover{background:transparent!important;color:var(--ink)!important;border-color:var(--ink)}
+.btn#btnAbleton[aria-pressed="true"].beat,.btn#btnAbleton[aria-pressed="true"].beat:hover{color:var(--mut)!important}
+.btn#btnAbleton[aria-pressed="true"].beat{color:var(--mut);border-color:var(--mut);box-shadow:inset 0 0 0 1px var(--mut)}
 #cueRow{display:flex;gap:4px;flex-wrap:wrap}
 #cueRow button{background:#000;border:1px solid var(--line);color:var(--mute);min-width:30px;height:26px;padding:0 6px;font:400 11px var(--mono);letter-spacing:.06em}
 #cueRow button:hover{border-color:var(--ink);color:var(--ink)}
@@ -1130,7 +1134,12 @@ function silUI(){
   STORE.set("silent",S.silent?"1":"");
 }
 function silToggle(){ S.silent=!S.silent; silUI(); }
-function abFlash(){ if(!abOn) return; const d=$("abDot"); d.classList.add("beat"); setTimeout(()=>d.classList.remove("beat"),90); }
+function abFlash(){
+  if(!abOn) return;
+  const els=[$("abDot"),$("btnAbleton")];
+  for(const d of els) if(d) d.classList.add("beat");
+  setTimeout(()=>{ for(const d of els) if(d) d.classList.remove("beat"); },110);
+}
 async function abRestore(){
   if(!midiOK||!STORE.get("abPort2","")) return;
   try{
@@ -1945,6 +1954,11 @@ function mutFit(seq,mode){
   return f;
 }
 function mutFocus(){ const r=mut.reg||[0,0]; return (lastRes>=r[0]&&lastRes<=r[1])?lastRes:Math.round((r[0]+r[1])/2); }
+function mutRegionSet(){
+  const nr=mutRegion(), o=mut.reg;
+  if(o&&mut.log.length&&(o[0]!==nr[0]||o[1]!==nr[1])){ mutStop(); mut.pop=[]; mut.gen=0; mut.log=[]; mut.regMsg="the region changed, so the run started again"; }
+  mut.reg=nr;
+}
 function mutRegion(){ const n=cur?cur.n:1; return ($("selMutReg").value==="loop"&&region)?region.slice():[0,n-1]; }
 function mutMaxChanges(){ const r=mut.reg; return Math.max(1,Math.round((r[1]-r[0]+1)*(+$("rngMutMax").value)/100)); }
 function mutSeed(){ const P=mut.P0; return {seq:P.seq.split(""),muts:[],fit:0}; }
@@ -1984,13 +1998,26 @@ function mutStep(doPlay){
     txt:best.muts.slice(-3).map(m=>(AA3[m.from]||m.from)+(m.i+1)+(AA3[m.to]||m.to)).join(" ")||"none accepted"});
   mutLoad(best,doPlay);
 }
+function mutHear(muts){
+  if(!muts||!muts.length||!cur) return;
+  const sites=muts.map(m=>m.i).sort((a,b)=>a-b);
+  const inLoop=region?sites.filter(i=>i>=region[0]&&i<=region[1]):sites;
+  if(region&&!inLoop.length){
+    $("mutHead").textContent+=" · none of these changes fall inside the looped segment, so the loop sounds the same";
+    return;
+  }
+  const i=(inLoop.length?inLoop:sites)[0];
+  if(!region) seek(startBeat[i]);
+  else if(!playing) audition(i);
+  onResidue(i); drawAll();
+}
 function mutLoad(v,doPlay){
   const P=mut.P0, Q=Object.assign({},P);
   Q.seq=v.seq.join(""); Q.id=P.id+"#g"+mut.gen; Q.custom=true; Q.cls="Evolved"; Q.keepReg=true; Q.base=P;
   Q.name=P.name+" · generation "+mut.gen;
   Q.mutSet=new Set(v.muts.map(m=>m.i));
   Q.note="An invented variant of "+P.name+": "+v.muts.length+" change"+(v.muts.length===1?"":"s")+" after "+mut.gen+" generation"+(mut.gen===1?"":"s")+", each one kept only because the screen judged it credible. Nobody has made or folded this protein, and its shape here is the original's.";
-  mut.busy=true; load(Q,false); mut.busy=false; mutUI();
+  mut.busy=true; load(Q,false); mut.busy=false; mut.regMsg=""; mutUI();
   if(doPlay&&!playing) play();
 }
 function mutRun(n){
@@ -2008,15 +2035,15 @@ function mutStop(){ if(mut.timer) clearTimeout(mut.timer); mut.timer=0; mut.left
 function mutUI(){
   const L=$("mutLog"); L.textContent="";
   const r=mut.reg||[0,0];
-  $("mutHead").textContent="Region: residues "+(r[0]+1)+" to "+(r[1]+1)+" ("+(r[1]-r[0]+1)+" of "+(mut.P0?mut.P0.n:0)+") · at most "+mutMaxChanges()+" changed";
+  $("mutHead").textContent="Region: residues "+(r[0]+1)+" to "+(r[1]+1)+" ("+(r[1]-r[0]+1)+" of "+(mut.P0?mut.P0.n:0)+") · at most "+mutMaxChanges()+" changed"+(mut.regMsg?" · "+mut.regMsg:"");
   for(const e of mut.log.slice().reverse().slice(0,120)){
     const b=document.createElement("button"); b.className="mgen"; b.setAttribute("aria-current",String(e.gen===mut.gen));
     const g=document.createElement("i"); g.style.fontStyle="normal"; g.textContent="GEN "+e.gen;
     const t=document.createElement("b"); t.textContent=e.txt;
-    const id_=document.createElement("span"); id_.textContent=Math.round((1-e.n/(r[1]-r[0]+1))*100)+"% same";
+    const id_=document.createElement("span"); id_.textContent=Math.max(0,Math.min(100,Math.round((1-e.n/(r[1]-r[0]+1))*100)))+"% same";
     const f=document.createElement("span"); f.textContent=e.fit.toFixed(1);
     b.append(g,t,id_,f); b.title="Load this generation";
-    b.addEventListener("click",()=>{ mut.gen=e.gen; mutLoad({seq:e.seq.split(""),muts:e.muts},false); });
+    b.addEventListener("click",()=>{ mut.gen=e.gen; mutLoad({seq:e.seq.split(""),muts:e.muts},false); mutHear(e.muts); });
     L.append(b);
   }
   const ml=$("mutList"); ml.textContent="";
@@ -2054,7 +2081,7 @@ function mutSync(){
   if(mut.busy||!cur) return;
   const base=cur.base||cur, fresh=base!==mut.P0;
   if(fresh){ mutStop(); mut.P0=base; mut.pop=[]; mut.gen=0; mut.log=[]; mut.prof=null; mut.tgt=null; }
-  mut.reg=mutRegion();
+  if(fresh) mut.reg=mutRegion(); else mutRegionSet();
   const P=mut.P0, key=P.fam||(AT&&AT.famOf?AT.famOf[P.id]:null);
   $("mutProf").textContent=key?"Loading the family profile…":"No family tree for this protein, so changes are judged by chemistry and by the structure around each position.";
   mutUI(); mutTol(mutFocus());
@@ -2076,7 +2103,7 @@ function initMut(){
   on("rngMutN","input",e=>$("outMutN").textContent=e.target.value);
   on("rngMutPop","input",e=>$("outMutPop").textContent=e.target.value);
   on("rngMutMax","input",e=>{ $("outMutMax").textContent=e.target.value+"%"; mutUI(); });
-  on("selMutReg","change",()=>{ mut.reg=mutRegion(); mutUI(); });
+  on("selMutReg","change",()=>{ mutRegionSet(); mutUI(); });
   on("selMutStr","change",()=>mutTol(mutFocus()));
   on("selMutSel","change",e=>{ $("mutTgtWrap").hidden=e.target.value!=="dir"; });
   on("btnMutStep","click",()=>{ mutStop(); mut.reg=mutRegion(); mutStep($("chkMutPlay").checked); });

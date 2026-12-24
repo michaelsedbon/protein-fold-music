@@ -91,6 +91,10 @@ if [ "$HAVE_SWIFT" = 0 ]; then
   warn "double-click IAC Driver, tick 'Device is online'."
 elif iac_live; then
   ok "IAC Driver is online: $(midi list | grep -i '^in	.*iac' | head -1 | cut -f2)"
+  if [ "$CHECK_ONLY" = 1 ]; then
+    echo "  Every MIDI port this Mac offers right now:"
+    midi list | sed 's/^in	/    in   /; s/^out	/    out  /'
+  fi
 elif [ "$CHECK_ONLY" = 1 ]; then
   bad "IAC Driver is offline. Run without --check to turn it on."
 else
