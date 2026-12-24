@@ -445,14 +445,15 @@ header p{max-width:62ch}
 <section class="panel" id="savedSec">
   <div>
     <h2>Saved</h2>
-    <p class="mute small" style="max-width:85ch">Eight cues and as many favourites as you like, kept in this browser. A cue holds everything you were listening to: the protein, the looped stretch, the scale, the tempo and the note value. A favourite holds the protein alone. Keyboard: <b>1</b>–<b>8</b> jump to a cue, <b>Shift</b> and a digit saves over one.</p>
+    <p class="mute small" style="max-width:85ch">Cues mark stretches <em>on a protein</em>. Each protein keeps its own eight, and they come back whenever you load it. A cue holds the stretch alone, so pressing one moves the loop and leaves your scale, tempo, note value and synth exactly as they are. Favourites are the proteins themselves, and they are not tied to any one of them. Keyboard: <b>1</b>–<b>8</b> loop a cue, <b>Shift</b> and a digit saves over one.</p>
   </div>
   <h3 style="margin:18px 0 0;font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)">Cues</h3>
+  <p class="mute small" id="svWho" style="margin:6px 0 0"></p>
   <div id="svRows"></div>
   <h3 style="margin:22px 0 0;font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)">Favourites</h3>
   <div id="svFavs"></div>
   <h3 style="margin:22px 0 0;font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)">Carry them with you</h3>
-  <p class="mute small" style="max-width:85ch;margin:8px 0 0">A browser keeps this for one site on one machine, so the copy you run from a file and the copy on the web each have their own. Save them to a file to move them, or to keep them safe.</p>
+  <p class="mute small" style="max-width:85ch;margin:8px 0 0">A browser keeps this for one site on one machine, so the copy you run from a file and the copy on the web each have their own. Save every protein’s cues and all your favourites to a file to move them, or to keep them safe.</p>
   <div id="svFile">
     <button class="btn primary" id="btnSvExport">Save to a file</button>
     <button class="btn" id="btnSvImport">Load from a file</button>
@@ -1860,7 +1861,8 @@ function evoSync(){
 /* ---------- favourites and cues ---------- */
 const STORE={ get(k,d){ try{ const v=localStorage.getItem("pfm."+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
   set(k,v){ try{ localStorage.setItem("pfm."+k,JSON.stringify(v)); return true; }catch(e){ return false; } } };
-let favs=STORE.get("favs",[]), cues=STORE.get("cues",[]);
+let favs=STORE.get("favs",[]), cueMap=STORE.get("cues2",{});
+try{ localStorage.removeItem("pfm.cues"); }catch(e){}
 const NCUE=8;
 function pref(P){ // a small reference that can bring this protein back later
   P=P||cur; if(!P) return null;
@@ -1890,21 +1892,39 @@ function applyState(q){ if(!q) return; S.scale=q.s;S.root=q.r;S.order=q.o;S.temp
   if(q.y!=null){S.rhythm=q.y;S.bass=q.b;S.wander=q.w;}
   if(q.n!=null) S.rate=q.n; if(q.l!=null) S.loop=!!q.l;
   syncControls(); }
+// Cues belong to a protein: the same key is a different stretch on each one.
+function cueKey(P){
+  P=P||cur; if(!P) return null;
+  if(P.base) return cueKey(P.base);              // a variant marks the same chain
+  const r=pref(P); if(!r) return null;
+  if(r.k==="at") return "at:"+r.i;
+  if(r.k==="lib") return "lib:"+r.id;
+  if(r.k==="fam") return "fam:"+r.f+":"+r.i;
+  if(r.k==="raw") return "raw:"+((r.P&&r.P.id)||r.name);
+  return null;
+}
+function cueList(){ const k=cueKey(); return (k&&cueMap[k])||[]; }
+function cueOwner(){ return cur?(cur.base?cur.base.name:cur.name):""; }
+function cueStore(){
+  for(const k in cueMap){ const L=cueMap[k]; while(L.length&&!L[L.length-1]) L.pop(); if(!L.length) delete cueMap[k]; }
+  if(!STORE.set("cues2",cueMap)) $("midiMsg").textContent="This browser would not store the cue, so it will be lost when the page closes.";
+}
 function cueSave(slot){
-  if(!cur) return; const r=pref(cur); if(!r){ $("midiMsg").textContent="This protein cannot be saved as a cue."; return; }
-  let i=slot; if(i==null){ i=cues.findIndex(c=>!c); if(i<0) i=cues.length<NCUE?cues.length:0; }
-  cues[i]={ref:r,reg:region?region.slice():null,st:cueState(),
-    name:(r.name||cur.name)+(region?" "+(region[0]+1)+"\u2013"+(region[1]+1):"")};
-  if(!STORE.set("cues",cues)) $("midiMsg").textContent="This browser would not store the cue, so it will be lost when the page closes.";
-  cueUI();
+  const k=cueKey();
+  if(!k){ $("midiMsg").textContent="This protein cannot hold cues."; return; }
+  if(!region){ $("midiMsg").textContent="Loop a stretch first \u2014 shift-drag on the top strip of the score \u2014 then save it as a cue."; return; }
+  const L=cueMap[k]||(cueMap[k]=[]);
+  let i=slot; if(i==null){ i=L.findIndex(c=>!c); if(i<0||i>=NCUE) i=L.length<NCUE?L.length:0; }
+  L[i]={reg:region.slice(),name:(region[0]+1)+"\u2013"+(region[1]+1)};
+  cueStore(); cueUI();
 }
 function cueGo(i){
-  const c=cues[i]; if(!c) { cueSave(i); return; }
-  applyState(c.st);
-  loadRef(c.ref,()=>{ if(c.reg&&cur&&c.reg[1]<cur.n) setRegion(c.reg[0],c.reg[1]); else if(!c.reg){ setRegion(null); S.loop=!!S.loop; }
-    recompose(); cueUI(); });
+  const c=cueList()[i];
+  if(!c){ cueSave(i); return; }
+  if(!cur||c.reg[1]>=cur.n){ $("midiMsg").textContent="That cue falls outside this protein."; return; }
+  setRegion(c.reg[0],c.reg[1]);
 }
-function cueClear(i){ cues[i]=null; while(cues.length&&!cues[cues.length-1]) cues.pop(); STORE.set("cues",cues); cueUI(); }
+function cueClear(i){ const k=cueKey(); if(!k||!cueMap[k]) return; cueMap[k][i]=null; cueStore(); cueUI(); }
 function rateName(v){ const r=RATES.find(x=>+x[0]===+(v||1)); return r?r[1].split(" \u00b7 ")[0]:"Quarter note"; }
 function svBtn(txt,title,fn,cls){
   const b=document.createElement("button"); b.className="btn "+(cls||""); b.textContent=txt;
@@ -1919,12 +1939,8 @@ function svRename(holder,get,set){
   inp.addEventListener("blur",()=>fin(true));
 }
 function svDetail(c){
-  if(!c) return "press Save here to keep what is playing now";
-  const bits=[];
-  if(c.reg) bits.push("residues "+(c.reg[0]+1)+"\u2013"+(c.reg[1]+1)+(c.st&&c.st.l?", looping":""));
-  else bits.push("whole chain");
-  if(c.st){ bits.push(rateName(c.st.n)); bits.push(Math.round(c.st.t)+" BPM"); if(c.st.s) bits.push(c.st.s); }
-  return bits.join(" \u00b7 ");
+  if(!c) return "loop a stretch, then press Save here";
+  return "residues "+(c.reg[0]+1)+" to "+(c.reg[1]+1)+" \u00b7 "+(c.reg[1]-c.reg[0]+1)+" residues";
 }
 function svRow(n,title,detail,now,empty){
   const d=document.createElement("div"); d.className="svRow"+(empty?" empty":"");
@@ -1939,17 +1955,18 @@ function svUI(){
   const R=$("svRows");
   if(R){
     R.textContent="";
-    const now=cur?pref(cur):null;
+    const L=cueList(), k=cueKey(), who=cueOwner(), h=$("svWho");
+    if(h) h.textContent=k?("On "+who+" \u00b7 "+L.filter(Boolean).length+" of 8 used. Every protein keeps its own."):
+                          "This protein cannot hold cues.";
     for(let i=0;i<NCUE;i++){
-      const c=cues[i];
-      const live=c&&sameRef(c.ref,now)&&((!c.reg&&!region)||(c.reg&&region&&c.reg[0]===region[0]&&c.reg[1]===region[1]));
+      const c=L[i], live=!!(c&&region&&c.reg[0]===region[0]&&c.reg[1]===region[1]);
       const d=svRow(String(i+1),c?c.name:"Empty",svDetail(c),live,!c);
       if(c){
-        d.append(svBtn("Go","Load this cue",()=>cueGo(i),"primary"),
-                 svBtn("Rename","Give this cue a name of your own",()=>svRename(d,()=>cues[i].name,v=>{cues[i].name=v;STORE.set("cues",cues);})),
-                 svBtn("Save here","Replace it with what is playing now",()=>cueSave(i)),
+        d.append(svBtn("Go","Loop this stretch",()=>cueGo(i),"primary"),
+                 svBtn("Rename","Give this cue a name of your own",()=>svRename(d,()=>L[i].name,v=>{L[i].name=v;cueStore();})),
+                 svBtn("Save here","Replace it with the stretch looping now",()=>cueSave(i)),
                  svBtn("Clear","Empty this slot",()=>cueClear(i)));
-      } else d.append(svBtn("Save here","Keep what is playing now in this slot",()=>cueSave(i),"primary"));
+      } else d.append(svBtn("Save here","Keep the stretch looping now in this slot",()=>cueSave(i),"primary"));
       R.append(d);
     }
   }
@@ -1972,48 +1989,61 @@ function svUI(){
   }
 }
 function svExport(){
-  const data={app:"protein-fold-music",v:1,saved:new Date().toISOString(),cues:cues,favs:favs};
+  const data={app:"protein-fold-music",v:2,saved:new Date().toISOString(),cues:cueMap,favs:favs};
   const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
   const u=URL.createObjectURL(blob), a=document.createElement("a");
   a.href=u; a.download="protein-fold-music-saves.json"; document.body.append(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(u),2000);
-  const nc=cues.filter(Boolean).length;
-  $("svMsg").textContent=nc+" cue"+(nc===1?"":"s")+" and "+favs.length+" favourite"+(favs.length===1?"":"s")+" written to protein-fold-music-saves.json";
+  let nc=0, np=0; for(const k in cueMap){ const n=cueMap[k].filter(Boolean).length; if(n){ nc+=n; np++; } }
+  $("svMsg").textContent=nc+" cue"+(nc===1?"":"s")+" on "+np+" protein"+(np===1?"":"s")+
+    " and "+favs.length+" favourite"+(favs.length===1?"":"s")+" written to protein-fold-music-saves.json";
 }
 function svImport(file){
   const fr=new FileReader();
   fr.onerror=()=>{ $("svMsg").textContent="That file could not be read."; };
   fr.onload=()=>{
     let d; try{ d=JSON.parse(fr.result); }catch(e){ $("svMsg").textContent="That is not a saves file \u2014 it is not valid JSON."; return; }
-    if(!d||d.app!=="protein-fold-music"||!Array.isArray(d.cues)&&!Array.isArray(d.favs)){ $("svMsg").textContent="That file is not from this app."; return; }
-    const inC=Array.isArray(d.cues)?d.cues:[], inF=Array.isArray(d.favs)?d.favs:[];
-    let addedC=0, addedF=0;
-    if($("selSvMode").value==="replace"){
-      cues=inC.slice(0,NCUE); addedC=cues.filter(Boolean).length;
-      favs=inF.filter(f=>f&&f.ref); addedF=favs.length;
-    }else{
-      for(const c of inC){ if(!c||!c.ref) continue; let i=cues.findIndex(x=>!x); if(i<0){ if(cues.length>=NCUE) break; i=cues.length; } cues[i]=c; addedC++; }
-      for(const f of inF){ if(!f||!f.ref) continue; if(favs.some(x=>sameRef(x.ref,f.ref))) continue; favs.push(f); addedF++; }
+    if(!d||d.app!=="protein-fold-music"){ $("svMsg").textContent="That file is not from this app."; return; }
+    const old=Array.isArray(d.cues), inC=(!old&&d.cues&&typeof d.cues==="object")?d.cues:{}, inF=Array.isArray(d.favs)?d.favs:[];
+    const clean=L=>Array.isArray(L)?L.slice(0,NCUE).map(c=>(c&&Array.isArray(c.reg)&&c.reg.length===2)?{reg:[c.reg[0]|0,c.reg[1]|0],name:String(c.name||((c.reg[0]|0)+1)+"\u2013"+((c.reg[1]|0)+1))}:null):[];
+    let addedC=0, np=0, addedF=0, full=0;
+    if($("selSvMode").value==="replace"){ cueMap={}; favs=[]; }
+    for(const k in inC){
+      const L=clean(inC[k]); if(!L.filter(Boolean).length) continue;
+      const T=cueMap[k]||(cueMap[k]=[]); let any=0;
+      for(const c of L){
+        if(!c) continue;
+        if(T.some(x=>x&&x.reg[0]===c.reg[0]&&x.reg[1]===c.reg[1])) continue;
+        let i=T.findIndex(x=>!x); if(i<0){ if(T.length>=NCUE){ full++; continue; } i=T.length; }
+        T[i]=c; addedC++; any=1;
+      }
+      if(any) np++;
     }
-    STORE.set("cues",cues); STORE.set("favs",favs);
+    for(const f of inF){ if(!f||!f.ref) continue; if(favs.some(x=>sameRef(x.ref,f.ref))) continue; favs.push(f); addedF++; }
+    cueStore(); STORE.set("favs",favs);
     cueUI(); favUI(); svUI();
-    $("svMsg").textContent="Loaded "+addedC+" cue"+(addedC===1?"":"s")+" and "+addedF+" favourite"+(addedF===1?"":"s")+
-      (($("selSvMode").value==="merge"&&inC.filter(Boolean).length>addedC)?" \u2014 the rest would not fit in the eight slots":"");
+    $("svMsg").textContent=(old?"That file is from an older version, so only its favourites could be read. ":"")+
+      "Loaded "+addedC+" cue"+(addedC===1?"":"s")+" on "+np+" protein"+(np===1?"":"s")+
+      " and "+addedF+" favourite"+(addedF===1?"":"s")+(full?" \u2014 "+full+" would not fit in the eight slots":"");
   };
   fr.readAsText(file);
 }
 function cueUI(){
-  const R=$("cueRow"); if(!R){ svUI(); return; } R.textContent="";
-  const now=cur?pref(cur):null;
-  for(let i=0;i<NCUE;i++){
-    const c=cues[i], b=document.createElement("button");
-    b.textContent=String(i+1); b.className=c?"set":"";
-    const live=c&&sameRef(c.ref,now)&&((!c.reg&&!region)||(c.reg&&region&&c.reg[0]===region[0]&&c.reg[1]===region[1]));
-    b.setAttribute("aria-current",String(!!live));
-    b.title=c?c.name+" \u2014 click to go there, shift-click to clear":"Empty cue "+(i+1)+" \u2014 click to save what is playing now";
-    b.setAttribute("aria-label",c?"Cue "+(i+1)+": "+c.name:"Empty cue "+(i+1));
-    b.addEventListener("click",e=>{ if(e.shiftKey&&c) cueClear(i); else cueGo(i); });
-    R.append(b);
+  const L=cueList(), who=cueOwner();
+  const R=$("cueRow");
+  if(R){
+    R.textContent="";
+    for(let i=0;i<NCUE;i++){
+      const c=L[i], b=document.createElement("button");
+      b.textContent=String(i+1); b.className=c?"set":"";
+      const live=!!(c&&region&&c.reg[0]===region[0]&&c.reg[1]===region[1]);
+      b.setAttribute("aria-current",String(live));
+      b.title=c?(who+" residues "+c.name+" \u2014 click to loop it, shift-click to clear"):
+                ("Empty cue "+(i+1)+" \u2014 loop a stretch, then click to keep it on "+(who||"this protein"));
+      b.setAttribute("aria-label",c?"Cue "+(i+1)+": residues "+c.name:"Empty cue "+(i+1));
+      b.addEventListener("click",e=>{ if(e.shiftKey&&c) cueClear(i); else cueGo(i); });
+      R.append(b);
+    }
   }
   svUI();
 }

@@ -233,6 +233,30 @@ Run it with `--check` to look without changing anything.
 
 ---
 
+## Cues and favourites
+
+**Cues mark stretches on a protein.** Each protein keeps its own eight, and
+they come back whenever you load it — cue 3 on rhodopsin and cue 3 on a kinase
+are different places. Loop a stretch (shift-drag the top strip of the score),
+then press **Save cue** or **Shift** and a digit. Keys **1**–**8** loop them
+back, and shift-clicking a square clears it.
+
+A cue holds the stretch and nothing else, so pressing one moves the loop and
+leaves your scale, tempo, note value and synth exactly where they were. An
+evolved variant inherits the cues of the protein it came from, since the
+residue numbering is the same.
+
+**Favourites are proteins**, not places in them, so they are not tied to any
+one protein. The star beside the name adds one.
+
+Both live in the browser, which keeps them for one site on one machine — the
+copy you open from a file and the copy on the web each have their own. The
+**Saved** tab can write every protein's cues and all your favourites to
+`protein-fold-music-saves.json` and read them back, adding to what is there or
+replacing it. Loading the same file twice adds nothing the second time.
+
+---
+
 ## Troubleshooting
 
 **The Ableton mode button is not there.** It only appears when the browser
