@@ -124,8 +124,13 @@ header p{max-width:62ch}
     <button class="btn" id="btnCueSave">Save cue</button>
   </div>
   <div class="grp" id="grpIO" role="group" aria-label="Link and export" data-k="I/O">
+    <button class="btn primary" id="btnAbleton" type="button" aria-pressed="false" hidden>Ableton mode</button>
     <button class="btn" id="btnLink" type="button" aria-expanded="false" aria-controls="midiGrp">MIDI / audio link</button>
     <button class="btn" id="btnMidi" hidden>Save MIDI (.zip)</button>
+  </div>
+  <div id="abPanel" hidden>
+    <div class="abHead"><b>Ableton mode</b><i id="abDot" aria-hidden="true"></i><span id="abState" class="mute"></span><button class="btn" id="abClose" type="button">Close</button></div>
+    <div id="abSteps"></div>
   </div>
   <span id="midiMsg" class="mute" role="status"></span>
 </section>
@@ -559,6 +564,18 @@ a{color:var(--ink)}
 .tol.now{background:#fff;color:#000;border-color:#fff}
 .tol.now i{color:#000}
 #mutList{display:flex;flex-wrap:wrap;gap:4px 10px;max-height:150px;overflow:auto}
+#abPanel{grid-column:1/-1;border:1px solid var(--ink);padding:12px 14px;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.abHead{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.abHead b{font-weight:500}
+.abHead .btn{margin-left:auto}
+#abDot{width:9px;height:9px;background:var(--line);display:inline-block;flex:none}
+#abDot.beat{background:var(--accent)}
+#abSteps{display:flex;flex-wrap:wrap;gap:14px}
+.abStep{flex:1 1 260px;min-width:0;border-left:1px solid var(--line);padding-left:10px;font-size:11.5px;line-height:1.6}
+.abStep h4{margin:0 0 4px;font:400 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.abStep.done h4{color:var(--mut)}
+.abStep b{font-weight:500}
+#btnAbleton[aria-pressed="true"]{background:var(--ink);color:#000;border-color:var(--ink)}
 #cueRow{display:flex;gap:4px;flex-wrap:wrap}
 #cueRow button{background:#000;border:1px solid var(--line);color:var(--mute);min-width:30px;height:26px;padding:0 6px;font:400 11px var(--mono);letter-spacing:.06em}
 #cueRow button:hover{border-color:var(--ink);color:var(--ink)}
@@ -987,6 +1004,88 @@ const toMs=t=>performance.now()+Math.max(0,t-ctx.currentTime)*1000;
 function midiPanic(){ if(!midiOut) return; try{ midiOut.clear&&midiOut.clear(); for(const ch of [0,1,2,3,9]) midiOut.send([0xB0|ch,123,0]); if(clkRun){midiOut.send([0xFC]);clkRun=false;} }catch(e){} }
 function clockStart(at){ if(!midiOut||!S.midiClock||midiIn) return; try{ midiOut.send([pos<0.01||(region&&Math.abs(pos-loopBegin())<0.01)?0xFA:0xFB],toMs(at)); clkT=at; clkRun=true; }catch(e){} }
 function clockTick(now,s){ if(!clkRun||!midiOut) return; try{ while(clkT<now+0.2){ midiOut.send([0xF8],toMs(clkT)); clkT+=s/24; } }catch(e){} }
+/* ---------- Ableton mode: one button does everything on this side ---------- */
+const AB_PREFERRED=/IAC|loopMIDI|Network|Bus|LoopBe|virtual/i;
+let abOn=false, abBeat=0;
+function abPick(){
+  const outs=[...midiAccess.outputs.values()], ins=[...midiAccess.inputs.values()];
+  if(!ins.length) return null;
+  const saved=STORE.get("abPort",""), nm=o=>o.name||"";
+  const choose=list=>list.find(o=>nm(o)===saved)||list.find(o=>AB_PREFERRED.test(nm(o)))||(list.length===1?list[0]:null);
+  const i=choose(ins); if(!i) return null;
+  const o=outs.find(x=>nm(x)===nm(i))||choose(outs);
+  return {in:i,out:o||null,name:nm(i)};
+}
+function abSteps(portName){
+  const box=$("abSteps"); box.textContent="";
+  const add=(n,title,html,done)=>{
+    const d=document.createElement("div"); d.className="abStep"+(done?" done":"");
+    const h=document.createElement("h4"); h.textContent=n+"  "+title;
+    const p=document.createElement("div"); p.innerHTML=html;
+    d.append(h,p); box.append(d);
+  };
+  add("01","This app is ready","Listening for Ableton on <b>"+portName+"</b> and sending its notes back down the same cable. It reconnects by itself next time.",true);
+  add("02","Once in Ableton","Settings &rarr; Link, Tempo &amp; MIDI. In the MIDI Ports list switch on <b>Sync</b> for <b>Output: "+portName+"</b>, and <b>Track</b> for <b>Input: "+portName+"</b>. One cable does both directions.",false);
+  add("03","Every time","Just press play in Ableton. This app starts, stops and follows the tempo with it, and jumps when you move the playhead.",false);
+  add("04","To hear it in Live","Add a MIDI track, set its input to <b>"+portName+"</b> and its channel to 1 for the melody (2 chords, 3 bass, 10 drums), arm it and drop an instrument on it.",false);
+}
+function abSet(on,port){
+  abOn=on;
+  const b=$("btnAbleton");
+  b.setAttribute("aria-pressed",String(on));
+  b.textContent=on?"Ableton mode on":"Ableton mode";
+  $("abPanel").hidden=!on;
+  if(on){
+    // Ableton leads: we listen for its clock, and send our notes back down the same cable
+    midiOut=port.out||null;
+    $("selMidi").value=midiOut?midiOut.id:"";
+    S.midiClock=false; $("chkMidiClock").checked=false;
+    if(clkRun&&midiOut){ try{ midiOut.send([0xFC]); }catch(e){} clkRun=false; }
+    if(midiIn) midiIn.onmidimessage=null;
+    midiIn=port.in||null; ext.run=false; ext.ivs=[]; ext.last=0;
+    $("selMidiIn").value=midiIn?midiIn.id:"";
+    if(midiIn){ midiIn.onmidimessage=onExt; audio(); }
+    for(const t of S.mix.t) if(t.out==="synth") t.out="both";
+    buildMixer&&buildMixer();
+    STORE.set("abPort",port.name||"");
+    $("abState").textContent="waiting for Ableton on "+(port.name||"a MIDI port");
+    abSteps(port.name||"this port");
+  }else{
+    STORE.set("abPort","");
+    if(midiIn){ midiIn.onmidimessage=null; midiIn=null; }
+    $("selMidiIn").value=""; ext.run=false;
+    $("abState").textContent="";
+  }
+}
+async function abToggle(){
+  if(abOn){ abSet(false,null); return; }
+  try{
+    if(!midiAccess){ midiAccess=await navigator.requestMIDIAccess({sysex:false}); midiAccess.onstatechange=fillPorts; }
+    fillPorts();
+  }catch(e){ $("midiMsg").textContent="This browser would not give access to MIDI. Open the downloaded copy in Chrome or Edge."; return; }
+  const port=abPick();
+  if(!port){
+    $("abPanel").hidden=false; $("abState").textContent="no MIDI port yet";
+    const box=$("abSteps"); box.textContent="";
+    const d=document.createElement("div"); d.className="abStep";
+    const h=document.createElement("h4"); h.textContent="01  Make a MIDI cable, once";
+    const t=document.createElement("div");
+    t.innerHTML=[...midiAccess.inputs.values()].length
+      ? "More than one port and none obvious. Pick it by hand under <b>Follow transport from</b> in <b>MIDI / audio link</b>, then press Ableton mode again."
+      : "Open <b>Audio MIDI Setup</b> (Applications &rarr; Utilities), menu <b>Window &rarr; Show MIDI Studio</b>, double-click <b>IAC Driver</b> and tick <b>Device is online</b>. One bus is enough. Then press Ableton mode again.";
+    d.append(h,t); box.append(d);
+    return;
+  }
+  abSet(true,port);
+}
+function abFlash(){ if(!abOn) return; const d=$("abDot"); d.classList.add("beat"); setTimeout(()=>d.classList.remove("beat"),90); }
+async function abRestore(){
+  if(!midiOK||!STORE.get("abPort","")) return;
+  try{
+    midiAccess=await navigator.requestMIDIAccess({sysex:false}); midiAccess.onstatechange=fillPorts; fillPorts();
+    const port=abPick(); if(port) abSet(true,port);
+  }catch(e){}
+}
 function fillPorts(){
   const sel=$("selMidi"), keep=sel.value; sel.textContent=""; sel.add(new Option("Off",""));
   for(const o of midiAccess.outputs.values()) sel.add(new Option(o.name||o.id,o.id));
@@ -2170,6 +2269,7 @@ function buildMixer(){
 
 /* ---------- explainers ---------- */
 const HELP={
+  btnAbleton:"Hands control to Ableton in one press: this app finds your MIDI port, listens there for Live's play, stop, tempo and position, and sends its notes back down the same cable. It remembers the port for next time. The panel shows the two switches to turn on in Live.",
   btnCueSave:"Stores what is playing now \u2014 the protein, the looped segment and the sound settings \u2014 in the first free cue. Press a cue's number to go straight back to it, press 1 to 8 on the keyboard, or shift and a number to save into that slot.",
   btnFav:"Keeps this protein in your favourites, listed at the top of the fold library. They stay in this browser.",
   selMutReg:"Which part of the protein may change. The looped segment is the stretch you are looping now, so you hear the same bars evolve.",
@@ -2279,12 +2379,13 @@ function extPlay(){ audio(); if(ctx.state!=="running"){ ctx.resume(); } ext.lin=
 function onExt(e){
   const d=e.data, st=d[0];
   if(st===0xF8){
+    if(++abBeat%24===0){ abFlash(); if(abOn) $("abState").textContent=(ext.run?"following Ableton at ":"Ableton is here, stopped, at ")+S.tempo.toFixed(1)+" BPM"; }
     const t=e.timeStamp; if(ext.last){ ext.ivs.push(t-ext.last); if(ext.ivs.length>48) ext.ivs.shift(); } ext.last=t; if(ext.run) ext.clocks++;
     if(ext.ivs.length>=24&&ext.clocks%12===0){ const bpm=60000/(ext.ivs.reduce((a,b)=>a+b,0)/ext.ivs.length*24); if(bpm>30&&bpm<300&&Math.abs(bpm-S.tempo)>0.3) setTempo(Math.round(bpm*10)/10); }
   }
-  else if(st===0xFA){ pos=S.loop&&region?loopBegin():0; ext.clocks=0; ext.run=true; lastRes=-1; extPlay(); }
+  else if(st===0xFA){ if(abOn) $("abState").textContent="following Ableton"; pos=S.loop&&region?loopBegin():0; ext.clocks=0; ext.run=true; lastRes=-1; extPlay(); }
   else if(st===0xFB){ ext.run=true; extPlay(); }
-  else if(st===0xFC){ ext.run=false; if(playing) pause(); }
+  else if(st===0xFC){ ext.run=false; if(playing) pause(); if(abOn) $("abState").textContent="Ableton stopped"; }
   else if(st===0xF2&&d.length>=3){ const spp=d[1]|(d[2]<<7); ext.clocks=spp*6; pos=extMap(spp/4); ext.lin=ext.clocks/24; resync(); lastRes=-1; }
 }
 function extLock(now,s){ // keep in phase with the incoming clock by nudging, never by jumping unless far off
@@ -2345,7 +2446,10 @@ on("btnSweep","click",()=>{ if(!renderer) return; audio(); ctx.resume();
 on("rngPlane","input",e=>{ if(!renderer) return; audio(); ctx.resume(); if(!sw.active){beginSweep();$("btnSweep").textContent="Resume sweep";} sw.auto=false; movePlane(sw.lo+(sw.hi-sw.lo)*e.target.value/1000); if(!sw.auto) $("btnSweep").textContent=sw.d>=sw.hi-1e-3?"Close the plane":"Resume sweep"; });
 on("btnFull","click",async()=>{ try{ if(document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }catch(e){ $("midiMsg").textContent="Full screen is blocked in this view. Open the page in its own tab."; } });
 document.addEventListener("fullscreenchange",()=>{ $("btnFull").textContent=document.fullscreenElement?"Exit full screen":"Full screen"; });
-if(midiOK) $("midiGrp").hidden=false;
+if(midiOK){ $("midiGrp").hidden=false; $("btnAbleton").hidden=false; }
+on("btnAbleton","click",abToggle);
+on("abClose","click",()=>$("abPanel").hidden=true);
+abRestore();
 on("btnMidiOut","click",async()=>{ try{ midiAccess=await navigator.requestMIDIAccess(); fillPorts(); midiAccess.onstatechange=fillPorts; $("btnMidiOut").textContent="Rescan MIDI ports"; }catch(e){ $("midiMsg").textContent="The browser refused MIDI access. Allow it in the site permissions and try again."; } });
 on("selMidi","change",e=>{ midiPanic(); midiOut=midiAccess?midiAccess.outputs.get(e.target.value)||null:null; });
 on("chkMidiMute","change",e=>{S.midiMute=e.target.checked;});
