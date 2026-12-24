@@ -35,6 +35,9 @@ trap 'rm -rf "$TMP"' EXIT
 
 # ---------------------------------------------------------------- MIDI helper
 # CoreMIDI will not be driven from the shell, so a small Swift program does it.
+# Note: CoreMIDI calls the IAC endpoint "Bus 1"; only its parent device is
+# named "IAC Driver". The display name joins the two, which is what Live and
+# the browser show, so that is what we match on.
 HAVE_SWIFT=0
 if xcode-select -p >/dev/null 2>&1 && command -v swift >/dev/null 2>&1; then
   HAVE_SWIFT=1
@@ -45,22 +48,37 @@ import Foundation
 var client = MIDIClientRef()
 MIDIClientCreate("pfm-setup" as CFString, nil, nil, &client)
 
-func nameOf(_ o: MIDIObjectRef) -> String {
+func str(_ o: MIDIObjectRef, _ prop: CFString) -> String {
   var cf: Unmanaged<CFString>?
-  if MIDIObjectGetStringProperty(o, kMIDIPropertyName, &cf) == noErr, let cf = cf {
+  if MIDIObjectGetStringProperty(o, prop, &cf) == noErr, let cf = cf {
     return cf.takeRetainedValue() as String
   }
   return ""
 }
 
-let mode = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "list"
+// What a person sees: "IAC Driver Bus 1", not the bare endpoint name "Bus 1".
+func shown(_ e: MIDIEndpointRef) -> String {
+  let d = str(e, kMIDIPropertyDisplayName)
+  if !d.isEmpty { return d }
+  let n = str(e, kMIDIPropertyName)
+  var ent = MIDIEntityRef()
+  if MIDIEndpointGetEntity(e, &ent) == noErr {
+    var dev = MIDIDeviceRef()
+    if MIDIEntityGetDevice(ent, &dev) == noErr {
+      let dn = str(dev, kMIDIPropertyName)
+      if !dn.isEmpty && dn != n { return dn + " " + n }
+    }
+  }
+  return n
+}
 
+let mode = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "list"
 switch mode {
 case "enable":
   var touched = false
   for i in 0..<MIDIGetNumberOfDevices() {
     let dev = MIDIGetDevice(i)
-    if nameOf(dev).lowercased().contains("iac") {
+    if str(dev, kMIDIPropertyName).lowercased().contains("iac") {
       touched = true
       let st = MIDIObjectSetIntegerProperty(dev, kMIDIPropertyOffline, 0)
       print(st == noErr ? "enabled" : "refused \(st)")
@@ -68,8 +86,8 @@ case "enable":
   }
   if !touched { print("absent") }
 default:
-  for i in 0..<MIDIGetNumberOfSources()      { print("in\t"  + nameOf(MIDIGetSource(i))) }
-  for i in 0..<MIDIGetNumberOfDestinations() { print("out\t" + nameOf(MIDIGetDestination(i))) }
+  for i in 0..<MIDIGetNumberOfSources()      { print("in|"  + shown(MIDIGetSource(i))) }
+  for i in 0..<MIDIGetNumberOfDestinations() { print("out|" + shown(MIDIGetDestination(i))) }
 }
 SWIFTEOF
 fi
@@ -79,7 +97,19 @@ midi() {
   swift "$TMP/midi.swift" "$1" 2>/dev/null
 }
 
-iac_live() { midi list | grep -qi '^in	.*iac'; }
+iac_name() { midi list | grep -i '^in|' | grep -i iac | head -1 | cut -d'|' -f2; }
+iac_live() { [ -n "$(iac_name)" ]; }
+
+ports() {
+  echo "  Every MIDI port this Mac offers right now:"
+  local any=0
+  while IFS='|' read -r dir nm; do
+    [ -n "${nm:-}" ] || continue
+    any=1
+    printf '    %-4s %s\n' "$dir" "$nm"
+  done < <(midi list)
+  [ "$any" = 1 ] || echo "    (none)"
+}
 
 # -------------------------------------------------------------------- the MIDI
 say "1. The MIDI cable (IAC Driver)"
@@ -90,20 +120,20 @@ if [ "$HAVE_SWIFT" = 0 ]; then
   warn "Then do it by hand: Audio MIDI Setup, Window > Show MIDI Studio,"
   warn "double-click IAC Driver, tick 'Device is online'."
 elif iac_live; then
-  ok "IAC Driver is online: $(midi list | grep -i '^in	.*iac' | head -1 | cut -f2)"
-  if [ "$CHECK_ONLY" = 1 ]; then
-    echo "  Every MIDI port this Mac offers right now:"
-    midi list | sed 's/^in	/    in   /; s/^out	/    out  /'
-  fi
+  ok "IAC Driver is online: $(iac_name)"
+  [ "$CHECK_ONLY" = 1 ] && ports
 elif [ "$CHECK_ONLY" = 1 ]; then
-  bad "IAC Driver is offline. Run without --check to turn it on."
+  bad "No IAC input port. It is probably offline."
+  ports
+  warn "Run without --check to turn it on."
 else
   case "$(midi enable)" in
     enabled*)
       sleep 1
-      if iac_live; then ok "IAC Driver turned on."
+      if iac_live; then ok "IAC Driver turned on: $(iac_name)"
       else
-        warn "Asked it to come online, but it is still not listed."
+        warn "macOS accepted the change but no IAC port appeared."
+        ports
         warn "Do it by hand: Audio MIDI Setup, Window > Show MIDI Studio,"
         warn "double-click IAC Driver, tick 'Device is online'."
       fi ;;
