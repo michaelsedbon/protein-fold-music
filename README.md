@@ -71,29 +71,29 @@ folder) and open the Pages URL.
   and transport. Use a virtual or network MIDI port (IAC or Network Session on
   macOS, loopMIDI or rtpMIDI on Windows).
 
-## Use it with Ableton Live like a plugin
+## Use it with Ableton Live
 
-A browser page cannot be a real VST, but it can behave like one: Live drives the
-transport, and the app returns both its MIDI and its own sound.
+Live leads and the app follows. One MIDI cable does both directions: Live's
+clock comes in, the app's notes go back out.
 
-1. **Two MIDI buses.** In Audio MIDI Setup → MIDI Studio → IAC Driver, tick
-   "Device is online" and add a second bus. Use Bus 1 for notes going to Live
-   and Bus 2 for Live's clock coming back.
-2. **Notes into Live.** In the app: Connect MIDI out → Send notes to → IAC Bus 1.
-   In Live's MIDI settings turn Track on for the IAC Bus 1 input. Melody,
-   chords, bass and second protein arrive on channels 1 to 4, drums on 10.
-3. **Live drives the transport.** In Live's MIDI settings turn Sync on for the
-   IAC Bus 2 *output*. In the app: Follow transport from → IAC Bus 2. Live's
-   play, stop, tempo and song position now control the app. Leave "Send tempo
-   clock" off in this setup.
-4. **Sound into Live.** Install a virtual audio device such as BlackHole. In the
-   app: List audio outputs → Send sound to → BlackHole. In Live, create an audio
-   track with BlackHole as its input (Live's audio input device must be
-   BlackHole or an aggregate device that includes it) and set Monitor to In.
+1. Turn on the IAC Driver once (Audio MIDI Setup → Window → Show MIDI Studio →
+   double-click IAC Driver → tick "Device is online"). One bus is enough.
+2. In Live, Settings → Link, Tempo & MIDI → MIDI Ports: **Sync** on for
+   *Output: IAC Driver (Bus 1)*, **Track** on for *Input: IAC Driver (Bus 1)*.
+3. In the app, press **Ableton mode** once. It finds the port, follows Live's
+   play, stop, tempo and position, and remembers the port for next time.
+4. Add MIDI tracks in Live with that port as input: channel 1 melody,
+   2 chords, 3 bass, 4 second protein, 10 drums.
 
-Set each voice's Out in the mixer to "Synth + MIDI" to send both, or choose per
-voice. These controls only appear when the page is opened directly in Chrome or
-Edge, not inside Claude.
+**App sound** next to it silences the app's own synth while the MIDI keeps
+flowing, so Live's instruments are the only sound.
+
+These controls appear only when the page is opened directly in Chrome or Edge,
+which are the browsers that grant Web MIDI.
+
+**[SETUP.md](SETUP.md) has the whole thing step by step**, including getting the
+app's own synth into Live as audio and what to do when it goes wrong.
+`tools/mac-setup.sh` does the Mac side for you.
 
 ## Files
 
