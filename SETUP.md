@@ -178,6 +178,34 @@ is needed.
 **In**, Audio To **Main**. The app now appears on that track — effects work on
 it, and arming the track records it.
 
+> **BlackHole will not appear in the track's Audio From list, and should not.**
+> Live picks the input device once, globally, in Settings → Audio. A track only
+> chooses *which channels of it* to take. So **Ext. In is BlackHole**, once the
+> Audio Input Device is set to it. If the channel dropdown underneath is empty,
+> the pair is not enabled: click **Configure…** in that same list, or Input
+> Config in Settings → Audio, and tick **1/2**.
+
+### If you also need a real input
+
+Live has one input device at a time, so setting it to BlackHole takes your
+audio interface away — no microphone, no guitar, no line in. To keep both, join
+them into one device:
+
+1. **Audio MIDI Setup** → the **+** at the bottom left → **Create Aggregate
+   Device**
+2. Tick both your interface and **BlackHole 2ch**
+3. Set your interface as the **Clock Source**, and tick **Drift Correction** on
+   BlackHole (the one that is not the clock)
+4. Note the order of the list. It decides the channel numbers: a 2-in interface
+   listed first takes 1/2, and BlackHole becomes **3/4**
+
+Then in Live: **Audio Input Device → the aggregate device**, Input Config →
+enable both pairs. Your interface arrives on 1/2 and this app on 3/4.
+
+Both devices must run at the **same sample rate** or the aggregate will not
+work — set them to match in Audio MIDI Setup before you build it, and set Live
+to the same rate.
+
 Make sure **App sound** is back **on**, or there is nothing to capture.
 
 Monitoring adds one buffer of delay (about 14 ms at 512 samples), so the
