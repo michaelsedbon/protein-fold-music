@@ -93,6 +93,9 @@ flowing, so Live's instruments are the only sound.
 These controls appear only when the page is opened directly in Chrome or Edge,
 which are the browsers that grant Web MIDI.
 
+Several of these apps can share one Live set, each on its own MIDI channels:
+**[SEVERAL_APPS.md](SEVERAL_APPS.md)**.
+
 **[SETUP.md](SETUP.md) has the whole thing step by step**, including getting the
 app's own synth into Live as audio and what to do when it goes wrong.
 `tools/mac-setup.sh` does the Mac side for you.

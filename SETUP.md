@@ -233,6 +233,53 @@ Run it with `--check` to look without changing anything.
 
 ---
 
+## MIDI channels, and several apps at once
+
+This app and its siblings can all be open together, following the same Live
+set on the same IAC bus. Live is the only clock; the apps never talk to each
+other. What keeps them apart is the channel each one plays on.
+
+**MIDI channels** sits next to Ableton mode in the transport. The order is
+melody, chords, bass, second protein, drums.
+
+| Set | Melody | Chords | Bass | Second voice | Drums | Default for |
+|---|---|---|---|---|---|---|
+| **A** | 1 | 2 | 3 | 4 | 10 | **this app** |
+| **B** | 5 | 6 | 7 | 8 | 11 | i_follow_rivers |
+| **C** | 12 | 13 | 14 | 15 | 16 | a third app |
+
+There is also **All on 1** to **All on 16**, for a single instrument taking
+everything, and **Custom**. Custom gives each voice its own menu in the
+Ableton panel; changing any one of those switches the set to Custom.
+
+Three apps fill the 16 channels of one bus. For a fourth, add **Bus 2** in the
+IAC Driver, and in that app choose **Send notes on → Bus 2** in the Ableton
+panel. It still follows Live on Bus 1, and all 16 channels are free again.
+
+### Running several
+
+1. The two switches of step 4, once: **Sync** on the Output row and **Track**
+   on the Input row for the IAC bus. With a Bus 2, switch on Track for its
+   Input too.
+2. Open each app in Chrome or Edge, press **Ableton mode** in each, and click
+   once anywhere in each page so the browser lets it make sound.
+3. Give each app a different set under **MIDI channels**.
+4. In Live, one MIDI track per voice: MIDI From the IAC bus, the channel from
+   the table, Monitor **In**. Pick one channel per track, not All Channels.
+5. Press play in Live.
+
+The setting is kept per window as well as per browser, so two windows of this
+app can hold different sets. If two apps end up on the same channel, the MIDI
+channels box turns red and the Ableton panel names the channel: that warning
+comes from hearing a note on one of our channels that we did not send.
+
+**A hidden window keeps time.** Chrome slows a background tab's timers to once
+a second, which would drag every note behind the beat. The scheduler runs from
+a worker timer and from each clock message Live sends, neither of which Chrome
+slows, so you can leave the app behind Live and it stays on the grid.
+
+---
+
 ## Cues and favourites
 
 **Cues mark stretches on a protein.** Each protein keeps its own eight, and
