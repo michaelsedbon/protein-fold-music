@@ -321,6 +321,17 @@ header p{max-width:62ch}
     <div id="spView"><div id="spTip"></div></div>
     <div id="spSide">
       <div id="spCtl">
+        <label class="f">Arrange by<select id="selSpLayout">
+          <option value="tsne">Shape similarity (the islands)</option>
+          <option value="fold">Named fold, grouped</option>
+          <option value="meas">Size, confidence, water-shyness</option>
+          <option value="chem">Amino-acid chemistry</option>
+          <option value="custom">Axes of my own</option></select></label>
+        <span id="spAxes" hidden style="display:flex;gap:6px;flex-wrap:wrap">
+          <label class="f">Across<select id="selAxX"></select></label>
+          <label class="f">Up<select id="selAxY"></select></label>
+          <label class="f">Depth<select id="selAxZ"></select></label>
+        </span>
         <label class="f">Colour by<select id="selSpColor">
           <option value="lin">Lineage</option><option value="rg">Where the family occurs</option><option value="cl">Fold cluster</option><option value="ssc">Helix and sheet class</option>
           <option value="oz">Composition outlier score</option><option value="hy">Hydrophobic residues</option><option value="ch">Net charge per residue</option><option value="n">Chain length</option><option value="pm">AlphaFold confidence</option></select></label>
@@ -337,6 +348,7 @@ header p{max-width:62ch}
       <div id="spInfo"><span class="mute">Click a point to see what it is, where its family occurs across life, and its closest shapes.</span></div>
     </div>
   </div>
+  <p class="mute small" id="spAxisNote" style="margin:4px 0 0"></p>
   <div id="spLegend"></div>
   <div id="spFind"></div>
   <ul class="mute small" id="spNotes"></ul>
@@ -377,6 +389,13 @@ header p{max-width:62ch}
 @media (max-width:900px){#atlasGrid{grid-template-columns:minmax(0,1fr)}}
 #scatter{width:100%;aspect-ratio:1.15;cursor:pointer;background:#000000;border-radius:6px}
 #chips{display:flex;flex-wrap:wrap;gap:6px}
+#foldChips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+#foldBox{margin:10px 0 2px;border-top:1px solid var(--line);padding-top:9px}
+#foldBox>summary{cursor:pointer;font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);list-style:none}
+#foldBox>summary::-webkit-details-marker{display:none}
+#foldBox>summary::before{content:"+ ";color:var(--mute)}
+#foldBox[open]>summary::before{content:"\2212 "}
+#foldBox>summary:hover{color:var(--ink)}
 .chip{background:transparent;border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:13px;color:var(--mute)}
 .chip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
 .chip[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
@@ -472,13 +491,17 @@ header p{max-width:62ch}
 <section class="panel" id="atlas">
   <div>
     <h2>Explore fold space</h2>
-    <p class="mute small" style="max-width:80ch">61 hand-picked AlphaFold models (one per fold family, a Human health group and a Seven-helix family around rhodopsin), plus the atlas proteins grouped by lineage. The map places each by how much helix and sheet it has. Helix-rich proteins sit over a steady tonic bass with fast notes, sheet-rich ones move slower over the fifth with dense chords, and disordered proteins lose their chords and drift.</p>
+    <p class="mute small" style="max-width:80ch">61 hand-picked AlphaFold models (one per fold family, a Human health group and a Seven-helix family around rhodopsin), plus the atlas proteins grouped by lineage and by named fold — Rossmann, TIM barrel, OB fold, immunoglobulin and 40 others, under Famous folds. The map places each by how much helix and sheet it has. Helix-rich proteins sit over a steady tonic bass with fast notes, sheet-rich ones move slower over the fifth with dense chords, and disordered proteins lose their chords and drift.</p>
   </div>
   <div id="atlasGrid">
     <canvas id="scatter" aria-label="Fold map: helix fraction against sheet fraction"></canvas>
     <div>
       <div id="favRow"></div>
       <div id="chips"></div>
+      <details id="foldBox"><summary>Famous folds <span class="mute" id="foldCount"></span></summary>
+        <p class="mute small" style="margin:6px 0 8px">44 common architectures, each sampled from across the tree of life. Picking one loads its members, which can take a moment the first time.</p>
+        <div id="foldChips"></div>
+      </details>
       <div id="cards"></div>
     </div>
   </div>
@@ -1494,6 +1517,22 @@ function buildAtlas(){
     if(c==="All") b.title="The 61 hand-picked proteins"; if(c==="All"){b.append("Hand-picked");} else {const d=document.createElement("i");d.style.background=CLASSCOL[CLASSES.indexOf(c)];b.append(d);b.append(c);}
     b.addEventListener("click",()=>{ S.cls=c; const go=()=>{buildAtlas();drawScatter();fillCmp();}; if(AT&&AT.lineages.includes(c)&&c!=="Curated set"){ buildAtlas(); ensureLineage(c,go); } else go(); }); C.append(b);
   }
+  const F=$("foldChips");
+  if(F){
+    const fl=foldList();
+    $("foldCount").textContent=fl.length?("\u00b7 "+fl.length):"";
+    if(!F.childElementCount||F.dataset.now!==S.cls){
+      F.textContent=""; F.dataset.now=S.cls;
+      for(const [nm,k] of fl){
+        const b=document.createElement("button"); b.className="chip"; const key="fold:"+nm;
+        b.setAttribute("aria-pressed",String(S.cls===key));
+        b.append(nm); const q=document.createElement("span"); q.className="mute"; q.style.marginLeft="6px"; q.textContent=k; b.append(q);
+        b.title=nm+" \u2014 "+k+" proteins sampled from across the tree of life";
+        b.addEventListener("click",()=>{ S.cls=key; buildAtlas(); ensureFold(nm,()=>{buildAtlas();drawScatter();fillCmp();}); });
+        F.append(b);
+      }
+    }
+  }
   const G=$("cards"); G.textContent="";
   for(const P of LIB){
     if(!inCls(P,S.cls)) continue;
@@ -1516,7 +1555,7 @@ function thumb(cv,P){
   for(let i=0;i<n;i++) for(const j of P.thumb.list[i]) g.fillRect(i*s,j*s,r,r);
   g.globalAlpha=0.5; for(let i=0;i<n;i++) g.fillRect(i*s,i*s,r,r);
 }
-const inCls=(P,c)=>c==="All"?P.atlasK==null:P.cls===c||(P.also||[]).includes(c);
+const inCls=(P,c)=>c==="All"?P.atlasK==null:(c.slice(0,5)==="fold:"?P.fold===c.slice(5):P.cls===c||(P.also||[]).includes(c));
 let scPts=[], scHover=null;
 function drawScatter(){
   const [g,w,h]=fit($("scatter")); g.clearRect(0,0,w,h);
@@ -1708,17 +1747,89 @@ function atlasEntry(k){ // needs the lineage's coordinate file to be loaded alre
   const a=AT.p[k]; if(a.P) return a.P;
   if(a.cur){ a.P=LIB.find(p=>p.id===a.cur)||null; if(a.P) return a.P; }
   const c=a.seq?[a.seq,a.pl,a.ca,a.cb]:(window.ATLAS_COORDS&&ATLAS_COORDS[a.lin]||{})[a.id]; if(!c) return null;
-  a.P=prep({id:a.id,name:a.name,cls:a.lin,org:a.org,atlasK:k,note:a.fam||"",seq:c[0],plddt:Array.from(b64(c[1],Uint8Array)),ca:b64(c[2],Int16Array),cb:b64(c[3],Int16Array)});
+  a.P=prep({id:a.id,name:a.name,cls:a.lin,org:a.org,atlasK:k,fold:a.fd||null,note:a.fam||"",seq:c[0],plddt:Array.from(b64(c[1],Uint8Array)),ca:b64(c[2],Int16Array),cb:b64(c[3],Int16Array)});
   if(!LIB.includes(a.P)) LIB.push(a.P); return a.P;
 }
 function withAtlas(k,cb){ const a=AT.p[k]; if(a.P||a.cur||a.seq) return cb(atlasEntry(k)); needChunk(a.lin).then(()=>cb(atlasEntry(k))).catch(()=>{ $("spLead").textContent="The coordinate file for "+a.lin+" could not be loaded."; }); }
+function foldList(){
+  if(!AT) return [];
+  if(!AT._folds){
+    const c={}; for(const a of AT.p) if(a.fd) c[a.fd]=(c[a.fd]||0)+1;
+    AT._folds=Object.keys(c).sort((x,y)=>c[y]-c[x]||x.localeCompare(y)).map(n=>[n,c[n]]);
+  }
+  return AT._folds;
+}
+function ensureFold(fd,done){
+  if(!AT) return done();
+  const lins=[...new Set(AT.p.filter(a=>a.fd===fd&&a.lin!=="Curated set").map(a=>a.lin))];
+  let i=0;
+  const next=()=>{
+    if(i>=lins.length){
+      const ks=AT.p.map((a,k)=>(a.fd===fd&&!a.P)?k:-1).filter(k=>k>=0); let q=0;
+      const some=()=>{ const t=performance.now(); while(q<ks.length&&performance.now()-t<16) atlasEntry(ks[q++]);
+        if(q<ks.length){ $("cards").textContent="Preparing "+fd+": "+q+" of "+ks.length+"\u2026"; setTimeout(some,10); } else done(); };
+      some(); return;
+    }
+    $("cards").textContent="Fetching "+fd+": lineage "+(i+1)+" of "+lins.length+"\u2026";
+    needChunk(lins[i++]).then(next).catch(next);
+  };
+  next();
+}
 function ensureLineage(lin,done){ // prepare every atlas protein of one lineage, a few at a time
   if(!AT) return done(); (AT.p.some(a=>a.lin===lin&&!a.seq&&!a.cur&&!a.P)?needChunk(lin):Promise.resolve()).then(()=>{ const ks=AT.p.map((a,k)=>a.lin===lin&&!a.P?k:-1).filter(k=>k>=0); let q=0;
     const some=()=>{ const t=performance.now(); while(q<ks.length&&performance.now()-t<16) atlasEntry(ks[q++]); if(q<ks.length){ $("cards").textContent="Preparing "+lin+": "+q+" of "+ks.length+"…"; setTimeout(some,10); } else done(); }; some(); }).catch(()=>done());
 }
 const ramp=t=>{const s=[[70,70,70],[115,115,115],[160,160,160],[208,208,208],[255,255,255]],x=Math.max(0,Math.min(1,t))*4,i=Math.min(3,Math.floor(x)),f=x-i;return "rgb("+s[i].map((v,k)=>Math.round(v+(s[i+1][k]-v)*f)).join(",")+")";};
+const SPMEAS={n:"Chain length",pm:"AlphaFold confidence",hy:"Hydrophobic residues",ch:"Net charge per residue",oz:"Composition outlier score",xm:"Best shape match in another lineage"};
+const SPLAYOUT={tsne:null,fold:null,meas:["n","pm","hy"],chem:["hy","ch","oz"]};
+function spAxisKeys(){
+  const m=$("selSpLayout").value;
+  if(m==="custom") return [$("selAxX").value,$("selAxY").value,$("selAxZ").value];
+  return SPLAYOUT[m]||null;
+}
+function spHome(){ // the span the shape map occupies, so every layout fills the same box
+  if(AT._R) return AT._R;
+  let r=0; for(const a of AT.p) r=Math.max(r,Math.abs(a.tx),Math.abs(a.ty),Math.abs(a.tz));
+  return AT._R=(r||30);
+}
+function spLayout(){
+  if(!AT||!AT.p.length) return;
+  if(AT.p[0].tx===undefined) for(const a of AT.p){ a.tx=a.x; a.ty=a.y; a.tz=a.z; }
+  const mode=$("selSpLayout").value, R=spHome();
+  if(mode==="tsne"){ for(const a of AT.p){ a.x=a.tx; a.y=a.ty; a.z=a.tz; } }
+  else if(mode==="fold"){
+    const fl=foldList(), n=fl.length, at={}, gold=Math.PI*(3-Math.sqrt(5));
+    fl.forEach(([nm],i)=>{                        // centres spread evenly over a sphere
+      const y=1-(i/Math.max(1,n-1))*2, rr=Math.sqrt(Math.max(0,1-y*y)), th=gold*i;
+      at[nm]=[Math.cos(th)*rr*R, y*R, Math.sin(th)*rr*R];
+    });
+    let seed=1;
+    const rnd=()=>{ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff-0.5; };
+    for(const a of AT.p){
+      const c=a.fd&&at[a.fd];
+      if(!c){ a.x=a.y=a.z=9e4; continue; }
+      a.x=c[0]+rnd()*R*0.17; a.y=c[1]+rnd()*R*0.17; a.z=c[2]+rnd()*R*0.17;
+    }
+  }else{
+    const ks=spAxisKeys(), rs=ks.map(k=>spRange(k));
+    for(const a of AT.p) for(let d=0;d<3;d++){
+      const k=ks[d], r=rs[d], v=a[k];
+      const t=Number.isFinite(v)?(v-r[0])/((r[1]-r[0])||1):0.5;
+      a[d===0?"x":d===1?"y":"z"]=(Math.max(-0.1,Math.min(1.1,t))-0.5)*2*R;
+    }
+  }
+  const cap=$("spAxisNote");
+  if(cap){
+    const ks=spAxisKeys();
+    cap.textContent=mode==="tsne"?"The axes have no meaning here \u2014 only which points sit together. Islands are groups of proteins with the same fold.":
+      mode==="fold"?"Each cluster is one named fold, placed apart on purpose; distance between clusters means nothing. Only the "+AT.p.filter(a=>a.fd).length.toLocaleString()+" proteins from the 44 densely sampled folds are shown.":
+      "Across: "+SPMEAS[ks[0]]+" \u00b7 Up: "+SPMEAS[ks[1]]+" \u00b7 Depth: "+SPMEAS[ks[2]]+". Each axis is stretched to its 2nd\u201398th percentile.";
+  }
+  $("spAxes").hidden=mode!=="custom";
+}
 function spRange(key){const v=AT.p.map(a=>a[key]).filter(Number.isFinite).sort((a,b)=>a-b);return [v[Math.floor(v.length*0.02)],v[Math.floor(v.length*0.98)]];}
 function spPass(a){
+  if($("selSpLayout").value==="fold"&&!a.fd) return false;
   if(sp.off.has(a.lin)) return false;
   if($("chkSpGrp").checked&&a.cl<0) return false;
   if($("chkSpOwn").checked&&!a.own) return false;
@@ -1790,6 +1901,12 @@ function initSpace(){
   el.addEventListener("pointerleave",()=>{$("spTip").style.display="none";});
   const LB=$("spLin"); AT.lineages.forEach(l=>{const b=document.createElement("button"),i=document.createElement("i");b.className="chip";b.setAttribute("aria-pressed","true");i.style.background=LINCOL[l];b.append(i,LN(l));b.addEventListener("click",()=>{sp.off.has(l)?sp.off.delete(l):sp.off.add(l);b.setAttribute("aria-pressed",String(!sp.off.has(l)));spPaint();});LB.append(b);});
   for(const id of ["selSpColor","chkSpGrp","chkSpOwn","chkSpNovel","chkSpOut"]) $(id).addEventListener("change",spPaint); $("txtSp").addEventListener("input",spPaint);
+  for(const [id,def] of [["selAxX","n"],["selAxY","pm"],["selAxZ","hy"]]){
+    const el=$(id); for(const k in SPMEAS) el.add(new Option(SPMEAS[k],k)); el.value=def;
+    el.addEventListener("change",()=>{ spLayout(); spPaint(); });
+  }
+  $("selSpLayout").addEventListener("change",()=>{ spLayout(); spPaint(); });
+  spLayout();
   const F=$("spFind"); for(const blk of AT.find){ const d=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p"),l=document.createElement("div"); h.textContent=blk.title; p.className="mute small"; p.textContent=blk.text; l.className="list"; for(const [k,x] of blk.rows) l.append(spRow(k,x)); d.append(h,p,l); F.append(d); }
   const NL=$("spNotes"); for(const t of AT.meta.notes){const li=document.createElement("li");li.textContent=t;NL.append(li);}
   spPaint();
