@@ -1050,6 +1050,7 @@ function abSteps(portName){
   add("02","Once in Ableton","Settings &rarr; Link, Tempo &amp; MIDI. In the MIDI Ports list switch on <b>Sync</b> for <b>Output: "+portName+"</b>, and <b>Track</b> for <b>Input: "+portName+"</b>. One cable does both directions.",false);
   add("03","Every time","Just press play in Ableton. This app starts, stops and follows the tempo with it, and jumps when you move the playhead.",false);
   add("04","To hear it in Live","Add a MIDI track, set its input to <b>"+portName+"</b> and its channel to 1 for the melody (2 chords, 3 bass, 10 drums), arm it and drop an instrument on it.",false);
+  add("05","To record this app\'s own synth","Audio can\'t travel between apps on its own. Install <b>BlackHole 2ch</b>, set macOS Sound output to it, then in Live set <b>Audio Input Device</b> to BlackHole and leave Output on your interface. An audio track with input Ext. In 1/2 and Monitor <b>In</b> then carries this app.",false);
 }
 function abSet(on,port){
   abOn=on;
