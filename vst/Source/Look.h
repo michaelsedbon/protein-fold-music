@@ -15,7 +15,7 @@ namespace PFM
     const juce::Colour coil   { 0xff8a8a8a };
     const juce::Colour dis    { 0xffff3bd4};
 
-    inline juce::String dot() { return juce::String::charToString ((juce_wchar) 0x00B7); }
+    inline juce::String dot() { return juce::String::charToString ((juce::juce_wchar) 0x00B7); }
 }
 
 class PfmLook : public juce::LookAndFeel_V4
