@@ -95,6 +95,7 @@ header p{max-width:62ch}
   <div class="sep"></div>
   <div class="grp" id="grpM" role="group" aria-label="Mapping" data-k="Mapping">
     <label class="f">Tempo <output id="outTempo">132</output><input type="range" id="rngTempo" min="50" max="240" value="132"></label>
+    <label class="f">Note value<select id="selRate"></select></label>
     <label class="f">Contact distance <output id="outCut">8 Å</output><input type="range" id="rngCut" min="5" max="12" step="0.5" value="8"></label>
     <label class="f">Skip chain neighbours <output id="outSep">6</output><input type="range" id="rngSep" min="3" max="24" value="6"></label>
     <label class="f">Chord size<select id="selVoices"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
@@ -1184,11 +1185,14 @@ function drum(note,t,vel){
   else if(note===39){ const g=ctx.createGain(); g.gain.setValueAtTime(0.0001,t); for(const d of [0,0.011,0.023]){g.gain.setValueAtTime(vel*0.55,t+d);g.gain.exponentialRampToValueAtTime(vel*0.1,t+d+0.009);} g.gain.exponentialRampToValueAtTime(0.0001,t+0.2); g.connect(dst); noise("bandpass",1250,1.2,g,0.2); }
   else noise("highpass",7600,0.8,env(vel*0.3,note===46?0.3:0.05),note===46?0.3:0.05);
 }
-const spb=()=>60/S.tempo;
+const RATES=[["0.25","Whole note · 1 per 4 beats"],["0.5","Half note · 1 per 2 beats"],["1","Quarter note · 1 per beat"],["1.5","Dotted eighth · 3 per 2 beats"],["2","Eighth note · 2 per beat"],["3","Eighth triplet · 3 per beat"],["4","Sixteenth note · 4 per beat"],["6","Sixteenth triplet · 6 per beat"],["8","Thirty-second · 8 per beat"]];
+const rate=()=>S.rate||1;
+const lbs=()=>60/S.tempo;            // one of Ableton's beats, in seconds
+const spb=()=>60/S.tempo/rate();     // one step of the score, in seconds
 function resync(){ preWrap=false; if(ctx&&playing) t0=ctx.currentTime-pos*spb(); evPtr=0; while(evPtr<events.length&&events[evPtr].b<pos-0.01) evPtr++; }
 function tick(){
   if(!playing) return;
-  const now=ctx.currentTime, s=spb(); clockTick(now,s); extLock(now,s); pos=livePos();
+  const now=ctx.currentTime, s=spb(); clockTick(now,lbs()); extLock(now,s); pos=livePos();
   const emit=lim=>{ while(evPtr<events.length&&events[evPtr].b<lim){ const e=events[evPtr++]; voice(e.p,Math.max(now,t0+e.b*s),e.d*s,e.v,e.tr,e.dis); } };
   let sp=(now-t0)/s, horizon=sp+0.18/s;
   if(!S.loop){ emit(horizon); if(sp>=total+0.5) stop(false); return; }
@@ -2348,6 +2352,7 @@ function buildMixer(){
 
 /* ---------- explainers ---------- */
 const HELP={
+  selRate:"How much of a beat one residue takes. Quarter note is one residue per beat of Ableton\'s tempo; eighth is two, sixteenth four. The shape of the rhythm is unchanged \u2014 helices stay shorter than strands \u2014 it is the whole score that speeds up or slows down against the beat, so it stays in time with Ableton either way. Triplet values divide the beat in three.",
   btnSilent:"Switches this app\'s own synth off while the MIDI keeps flowing, so the sound comes from Ableton\'s instruments alone. Switch it back on to hear the app. The setting is remembered. To send the app\'s own sound into Ableton you need a virtual audio device such as BlackHole.",
   btnAbleton:"Hands control to Ableton in one press: this app finds your MIDI port, listens there for Live's play, stop, tempo and position, and sends its notes back down the same cable. It remembers the port for next time. The panel shows the two switches to turn on in Live.",
   btnCueSave:"Stores what is playing now \u2014 the protein, the looped segment and the sound settings \u2014 in the first free cue. Press a cue's number to go straight back to it, press 1 to 8 on the keyboard, or shift and a number to save into that slot.",
@@ -2453,8 +2458,12 @@ function addHelp(){
 
 /* ---------- following an external transport, and audio routing ---------- */
 let midiIn=null; const ext={run:false,clocks:0,last:0,ivs:[],lin:0,lastNow:0};
+function setRate(v){
+  S.rate=+v||1; $("selRate").value=String(S.rate);
+  resync(); showStats(); loopUI(); drawAll();
+}
 function setTempo(v){ S.tempo=Math.max(30,Math.min(300,v)); $("rngTempo").value=S.tempo; $("outTempo").textContent=S.tempo; resync(); showStats(); loopUI(); applyMix(); }
-function extMap(beats){ const a=S.loop?loopBegin():0, per=S.loop?loopEnd()-loopBegin():total; return a+(per>0?beats%per:0); }
+function extMap(beats){ const a=S.loop?loopBegin():0, per=S.loop?loopEnd()-loopBegin():total, b=beats*rate(); return a+(per>0?b%per:0); }
 function extPlay(){ audio(); if(ctx.state!=="running"){ ctx.resume(); } ext.lin=ext.clocks/24; ext.lastNow=0; play(); }
 function onExt(e){
   const d=e.data, st=d[0];
@@ -2471,9 +2480,10 @@ function onExt(e){
 }
 function extLock(now,s){ // keep in phase with the incoming clock by nudging, never by jumping unless far off
   if(!ext.run||!midiIn||!ext.ivs.length) return; if(!ext.lastNow){ ext.lastNow=now; return; }
-  ext.lin+=(now-ext.lastNow)/s; ext.lastNow=now;
+  const L=lbs();
+  ext.lin+=(now-ext.lastNow)/L; ext.lastNow=now;
   const iv=ext.ivs.reduce((a,b)=>a+b,0)/ext.ivs.length, want=ext.clocks/24+Math.min(1,(performance.now()-ext.last)/iv)/24, err=want-ext.lin;
-  if(Math.abs(err)>0.015){ const adj=Math.abs(err)>1?err:err*0.2; t0-=adj*s; ext.lin+=adj; }
+  if(Math.abs(err)>0.015){ const adj=Math.abs(err)>1?err:err*0.2; t0-=adj*L; ext.lin+=adj; }
 }
 async function fillAudioOuts(ask){
   const sel=$("selAudioOut");
@@ -2490,10 +2500,11 @@ function fillControls(){
   for(const k in SCALES) $("selScale").add(new Option(k,k));
   NOTE.forEach((n,i)=>$("selRoot").add(new Option(n,i)));
   for(const k in ORDERS) $("selOrder").add(new Option(k,k));
+  for(const [v,t] of RATES) $("selRate").add(new Option(t,v));
   syncControls();
 }
 function syncControls(){
-  $("selScale").value=S.scale;$("selRoot").value=S.root;$("selOrder").value=S.order;$("selVoices").value=S.voices;$("selColor").value=S.color;
+  $("selScale").value=S.scale;$("selRoot").value=S.root;$("selOrder").value=S.order;$("selRate").value=String(rate());$("selVoices").value=S.voices;$("selColor").value=S.color;
   $("rngTempo").value=S.tempo;$("rngCut").value=S.cut;$("rngSep").value=S.sep;$("rngVol").value=S.vol;
   $("chkLoop").checked=S.loop;$("chkRhythm").checked=S.rhythm;$("chkBass").checked=S.bass;$("chkWander").checked=S.wander;$("chkSpin").checked=S.spin;$("chkTouch").checked=!!S.touch;$("chkSnap").checked=!!S.snapBars;$("chkKeepLoop").checked=S.keepLoop!==false;$("chkMidiMute").checked=!!S.midiMute;$("chkMidiClock").checked=!!S.midiClock;
   $("outTempo").textContent=S.tempo;$("outCut").textContent=S.cut+" Å";$("outSep").textContent=S.sep;
@@ -2505,6 +2516,7 @@ on("btnStop","click",()=>{stop();tubeDirty=true;});
 on("selScale","change",e=>{S.scale=e.target.value;recompose();});
 on("selRoot","change",e=>{S.root=+e.target.value;recompose();});
 on("selOrder","change",e=>{S.order=e.target.value;recompose();});
+on("selRate","change",e=>setRate(e.target.value));
 on("selVoices","change",e=>{S.voices=+e.target.value;recompose();});
 on("rngTempo","input",e=>setTempo(+e.target.value));
 on("selMidiIn","change",e=>{ if(midiIn) midiIn.onmidimessage=null; midiIn=midiAccess?midiAccess.inputs.get(e.target.value)||null:null; ext.run=false; ext.ivs=[]; ext.last=0; if(midiIn){ midiIn.onmidimessage=onExt; audio(); ctx.resume(); $("midiMsg").textContent="Following "+(midiIn.name||"the selected port")+": start, stop and tempo now come from there."; } });

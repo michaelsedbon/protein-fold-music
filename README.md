@@ -27,7 +27,9 @@ folder) and open the Pages URL.
   contact distance (Cβ–Cβ, default 8 Å) that are far apart along the chain play
   their notes underneath.
 - **Rhythm and bass.** Helix residues are half beats, strand residues full
-  beats, loops three quarters. Each helix holds the root in the bass, each
+  beats, loops three quarters. **Note value** scales all of that against the
+  beat — quarter, eighth, sixteenth, triplets — so the same protein can run at
+  a walk or a sprint and stay in time with Ableton. Each helix holds the root in the bass, each
   strand the fifth. Helix and strand are estimated from Cα geometry.
 - **Disorder.** Where AlphaFold's confidence (pLDDT) is under 70, timing
   loosens, pitch drifts and reverb increases.
