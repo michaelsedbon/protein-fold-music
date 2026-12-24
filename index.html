@@ -564,6 +564,9 @@ a{color:var(--ink)}
 .tol.now{background:#fff;color:#000;border-color:#fff}
 .tol.now i{color:#000}
 #mutList{display:flex;flex-wrap:wrap;gap:4px 10px;max-height:150px;overflow:auto}
+#btnAbleton[aria-pressed="false"]{animation:abCall 1.4s steps(1,end) infinite}
+@keyframes abCall{0%,49.9%{border-color:var(--accent);color:var(--accent)}50%,100%{border-color:var(--ink);color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){#btnAbleton[aria-pressed="false"]{animation:none;border-color:var(--accent);color:var(--accent)}}
 #abPanel{grid-column:1/-1;border:1px solid var(--ink);padding:12px 14px;display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .abHead{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .abHead b{font-weight:500}
